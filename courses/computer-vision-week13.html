@@ -477,6 +477,7 @@ table.acc{min-width:0}
   <a href="#eval">07 평가 지표</a>
   <a href="#summary">핵심 정리</a>
   <a href="#next">과제 · 다음 주</a>
+  <a href="#pres">학생 논문 발표 3편</a>
 </nav>
 
 <div class="wrap">
@@ -501,6 +502,7 @@ table.acc{min-width:0}
   <p class="legend-t">내용이 어디에서 왔는지 <b>뱃지</b>로 구분했습니다</p>
   <i><span class="bdg bdg-gyo">교안</span><span>교수님 슬라이드에 있는 내용 (영어 교안을 한국어로 옮김)</span></i>
   <i><span class="bdg bdg-plus">보충설명</span><span>교안에 없거나 짧게 지나간 부분을 따로 찾아 정리한 내용</span></i>
+  <i><span class="bdg bdg-pres">학생발표</span><span>학생 논문 발표에서 다룬 내용 — <a class="ext" href="#pres">맨 아래 절</a>에 발표 자료 · 논문 원본과 함께 모아 두었습니다</span></i>
   <p class="legend-t2"><b>슬라이드를 누르면</b> 크게 볼 수 있고, <span class="hi">노란 형광펜</span>은 <b>꼭 기억할 문장</b>, <span class="term" tabindex="0" data-tip="이렇게 파란 점선이 있는 단어는 눌러 보세요. 용어 뜻이 바로 뜹니다.">파란 점선</span>은 누르면 뜻이 뜹니다. 쪽수는 <b>슬라이드 오른쪽 아래에 찍힌 번호</b>(= PDF 쪽수)다.</p>
 </div>
 
@@ -964,8 +966,324 @@ table.acc{min-width:0}
 
 <section class="sec" id="next">
   <div class="sec-head"><span class="sec-badge">NEXT</span><h2 class="sec-title">과제 · 다음 주<small>HW3 마감 12/2 · 14주차 Generative Model &amp; Wrap Up</small></h2></div>
+<div class="tip"><b>13주차 학생 발표 3편</b> &mdash; ViT-P · ZIM · YOLO-World(+ 음식 탐지 프로젝트). 이 페이지 맨 아래 <a class="ext" href="#pres">학생 논문 발표 절</a>에 발표 자료 · 논문 원본과 함께 정리했다.</div>
 <div class="warn"><b>HW3 마감 &mdash; 12월 2일(14주차 수업일)</b>. 범위 11~13주차(BoW-SVM, CNN). <a class="ext" href="computer-vision-assignments.html#hw3">과제 · 논문 발표</a></div>
 <div class="note-box"><b>14주차(12.2) &mdash; Image Generative Model &amp; Wrap Up</b>. 지금까지는 영상을 받아 &lsquo;무엇 · 어디 · 어떤 모양&rsquo;을 답했다. 다음 주는 반대로 <b>영상을 만들어 내는</b> 생성 모델(오토인코더 · GAN · 확산 모델)이다. 이번 주 FCN의 인코더-디코더와 전치 합성곱이 생성 모델의 디코더로 그대로 이어진다. &rarr; <a class="ext" href="computer-vision-week14.html">14주차 수업내용</a></div>
+</section>
+
+<!-- ===================== 학생 발표 ===================== -->
+<section class="sec" id="pres">
+  <div class="sec-head"><span class="sec-badge">발표</span><h2 class="sec-title">학생 논문 발표 3편 — 위치 · 모양 · 이름표, 셋 중 무엇을 고쳤나<small>13주차 발표 · 분할의 이름표(ViT-P) · 경계의 정밀도(ZIM) · 검출의 어휘(YOLO-World)</small></h2></div>
+
+<div class="oneline">
+  <p><b>세 발표를 한 줄로 꿰면</b></p>
+  <ul class="ul">
+    <li>오늘 교안의 검출 · 분할은 결국 <b>어디에(상자 · 마스크)</b>와 <b>무엇인가(클래스)</b> 두 질문이다. 세 편은 이 중 한쪽의 약점을 하나씩 겨눈다</li>
+    <li><b>ViT-P(CVPR 2026)</b> &mdash; 요즘 분할 모델은 마스크(가위질)는 잘 따는데 <b>이름표를 틀린다</b> &rarr; 마스크 안의 <b>가장 확실한 점 하나</b>를 ViT로 다시 분류해 이름표만 고친다</li>
+    <li><b>ZIM(ICCV 2025)</b> &mdash; SAM은 무엇이든 자르지만 <b>경계가 0/1 계단</b>이다 &rarr; 경계 픽셀의 섞인 비율 α를 내는 <b>matting</b>으로, 점 · 상자 하나만 주면 머리카락 한 올까지</li>
+    <li><b>YOLO-World(CVPR 2024)</b> &mdash; YOLO는 빠르지만 <b>배운 80개 클래스만</b> 찾는다 &rarr; 클래스를 <b>단어 임베딩</b>으로 바꿔, 단어만 바꾸면 새 물체를 찾는다(open-vocabulary). 발표자의 음식 탐지 프로젝트(YOLO + ResNet, 757종)가 그 동기다</li>
+  </ul>
+</div>
+
+<div class="docs">
+  <div class="doc">
+    <div class="doc-ico"><span>📕</span>발표</div>
+    <div class="doc-main">
+      <a class="doc-open" href="pdf-viewer.html?doc=cv-w13-pres-vitp">① 조은솔 — The Missing Point in Vision Transformers for Universal Image Segmentation (ViT-P)</a>
+      <p>발표 슬라이드 14쪽 · 저자 공개 가중치로 직접 돌려 본 데모 포함</p>
+    </div>
+    <a class="doc-dl" href="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/week13-presentation-cho-vitp.pdf" download="컴퓨터비전_13주차_학생발표_조은솔_ViT-P.pdf">⬇ 다운로드</a>
+  </div>
+  <div class="doc">
+    <div class="doc-ico"><span>📄</span>논문</div>
+    <div class="doc-main">
+      <a class="doc-open" href="pdf-viewer.html?doc=cv-w13-paper-vitp">① 논문 원본 — ViT-P</a>
+      <p>Shahabodini et al.(Concordia · Yazd · Toronto), <b>CVPR 2026</b> · <a class="ext" href="https://arxiv.org/abs/2505.19795" target="_blank" rel="noopener">arXiv 2505.19795</a> · 11쪽</p>
+    </div>
+    <a class="doc-dl" href="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/week13-paper-vitp.pdf" download="ViT-P_The_Missing_Point_CVPR2026.pdf">⬇ 다운로드</a>
+  </div>
+  <div class="doc">
+    <div class="doc-ico"><span>📕</span>발표</div>
+    <div class="doc-main">
+      <a class="doc-open" href="pdf-viewer.html?doc=cv-w13-pres-zim">② 송조셉낙형 — ZIM: Zero-Shot Image Matting for Anything</a>
+      <p>발표 슬라이드 20쪽 · 이번 주 FCN · Mask R-CNN과 SAM에서 출발</p>
+    </div>
+    <a class="doc-dl" href="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/week13-presentation-song-zim.pdf" download="컴퓨터비전_13주차_학생발표_송조셉낙형_ZIM.pdf">⬇ 다운로드</a>
+  </div>
+  <div class="doc">
+    <div class="doc-ico"><span>📄</span>논문</div>
+    <div class="doc-main">
+      <a class="doc-open" href="pdf-viewer.html?doc=cv-w13-paper-zim">② 논문 원본 — ZIM</a>
+      <p>Kim et al.(NAVER Cloud ImageVision), <b>ICCV 2025</b> Highlight · 코드 <a class="ext" href="https://github.com/naver-ai/ZIM" target="_blank" rel="noopener">naver-ai/ZIM</a> · 11쪽</p>
+    </div>
+    <a class="doc-dl" href="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/week13-paper-zim.pdf" download="ZIM_Zero-Shot_Image_Matting_ICCV2025.pdf">⬇ 다운로드</a>
+  </div>
+  <div class="doc">
+    <div class="doc-ico"><span>📕</span>발표</div>
+    <div class="doc-main">
+      <a class="doc-open" href="pdf-viewer.html?doc=cv-w13-pres-yoloworld">③ 김진하 — 음식 탐지 프로젝트 &amp; YOLO-World: Real-Time Open-Vocabulary Object Detection</a>
+      <p>발표 슬라이드 33쪽 · 앞부분(1~27쪽)은 발표자의 음식 추천 프로젝트, 뒷부분(28~32쪽)이 논문</p>
+    </div>
+    <a class="doc-dl" href="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/week13-presentation-kim-yoloworld.pdf" download="컴퓨터비전_13주차_학생발표_김진하_YOLO-World.pdf">⬇ 다운로드</a>
+  </div>
+  <div class="doc">
+    <div class="doc-ico"><span>📄</span>논문</div>
+    <div class="doc-main">
+      <a class="doc-open" href="pdf-viewer.html?doc=cv-w13-paper-yoloworld">③ 논문 원본 — YOLO-World</a>
+      <p>Cheng et al.(Tencent AI Lab · HUST), <b>CVPR 2024</b> · <a class="ext" href="https://arxiv.org/abs/2401.17270" target="_blank" rel="noopener">arXiv 2401.17270</a> · 15쪽</p>
+    </div>
+    <a class="doc-dl" href="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/week13-paper-yoloworld.pdf" download="YOLO-World_CVPR2024.pdf">⬇ 다운로드</a>
+  </div>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>세 발표를 한 표로 — 교안의 어디에서 출발해 무엇을 바꿨나</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>논문</th><th>교안의 출발점</th><th>고친 쪽</th><th>바꾼 것</th><th>핵심 숫자</th></tr></thead>
+    <tbody>
+      <tr><td><b>ViT-P</b> (2026)</td><td><a class="ext" href="#overview">01 판옵틱 분할</a> · <a class="ext" href="#maskrcnn">05 Mask R-CNN</a>의 &lsquo;클래스 · 마스크 분리&rsquo;</td><td><b>이름표</b>(무엇)</td><td>마스크 생성기는 그대로, 마스크마다 점 하나를 ViT로 재분류해 원래 확률과 섞음</td><td>ADE20K mIoU 58.4 → <b>59.7</b> · 상한선 87.0</td></tr>
+      <tr><td><b>ZIM</b> (2025)</td><td><a class="ext" href="#fcn">04 FCN</a>의 업샘플링 · U-Net skip · <a class="ext" href="#maskrcnn">05</a>의 28×28 마스크</td><td><b>모양</b>(경계)</td><td>0/1 마스크 대신 α matte · 고해상도 디코더 · 프롬프트 주변 어텐션 · 라벨 변환기로 데이터 확보</td><td>fine-grained MSE SAM 11.06 → <b>1.89</b></td></tr>
+      <tr><td><b>YOLO-World</b> (2024)</td><td><a class="ext" href="#onestage">03 YOLO</a>의 칸마다 클래스 확률</td><td><b>어휘</b>(무엇의 범위)</td><td>고정 클래스 분류층 → 텍스트 임베딩과의 유사도, 추론 땐 미리 계산한 어휘를 가중치로 넣음</td><td>LVIS zero-shot <b>35.4 AP · 52.0 FPS</b>(V100)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fx-note">세 편 모두 <span class="hi">&lsquo;어디&rsquo;와 &lsquo;무엇&rsquo;을 떼어 놓고 한쪽만 고친다</span>는 점이 같다 &mdash; 교안 05절 Mask R-CNN이 클래스 예측과 마스크 예측을 분리(decouple)해 성능을 올린 것과 같은 발상이다. 발표자 프로젝트의 &lsquo;YOLO가 상자, ResNet이 이름&rsquo;도 마찬가지다.</p>
+</div>
+
+<!-- ① ViT-P -->
+<h3 class="sub-title" id="pres-vitp">① 조은솔 — ViT-P (CVPR 2026) · 가위질은 잘하는데 이름표를 틀린다</h3>
+<div class="deck v2">
+  <div class="deck-h">발표 슬라이드 모아보기 <span>ViT-P · 2p · 3p · 4p · 5p · 6p · 7p · 8p · 9p · 10p · 11p · 12p · 13p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-02.jpg" alt="발표 2p — 분할 세 종류 = Universal"><figcaption><b>ViT-P 2p</b> 분할 세 종류 = Universal</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-03.jpg" alt="발표 3p — 분할 계보 FCN → ViT-P"><figcaption><b>ViT-P 3p</b> 분할 계보 FCN → ViT-P</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-04.jpg" alt="발표 4p — 문제 — 이름표를 틀린다"><figcaption><b>ViT-P 4p</b> 문제 — 이름표를 틀린다</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-05.jpg" alt="발표 5p — 핵심 아이디어 · 데모"><figcaption><b>ViT-P 5p</b> 핵심 아이디어 · 데모</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-06.jpg" alt="발표 6p — ViT-P 구조"><figcaption><b>ViT-P 6p</b> ViT-P 구조</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-07.jpg" alt="발표 7p — 싼 라벨로 학습"><figcaption><b>ViT-P 7p</b> 싼 라벨로 학습</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-08.jpg" alt="발표 8p — 두 심판 섞기 α = 0.4"><figcaption><b>ViT-P 8p</b> 두 심판 섞기 α = 0.4</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-09.jpg" alt="발표 9p — 실험 설정 · 지표"><figcaption><b>ViT-P 9p</b> 실험 설정 · 지표</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-10.jpg" alt="발표 10p — 결과 ① 성능 향상"><figcaption><b>ViT-P 10p</b> 결과 ① 성능 향상</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-11.jpg" alt="발표 11p — 결과 ② ablation"><figcaption><b>ViT-P 11p</b> 결과 ② ablation</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-12.jpg" alt="발표 12p — 결과 ③ 점 vs 마스크"><figcaption><b>ViT-P 12p</b> 결과 ③ 점 vs 마스크</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-cho-13.jpg" alt="발표 13p — 한계 4가지"><figcaption><b>ViT-P 13p</b> 한계 4가지</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt pres">
+  <h3 class="pt-h" data-sref="ViT-P 2p, ViT-P 3p, ViT-P 4p"><span class="bdg bdg-pres">학생발표</span>배경 — 분할의 계보와 &lsquo;이름표&rsquo; 문제 (2 · 3 · 4p)</h3>
+  <ul class="ul">
+    <li><b>Universal segmentation</b> = 의미 · 인스턴스 · 판옵틱 분할을 <b>모델 하나</b>로(교안 9쪽의 세 종류)</li>
+    <li>계보: <b>FCN</b>(픽셀마다 분류, 인스턴스 구분 ✗) &rarr; <b>Mask R-CNN</b>(상자 안에서 마스크, 상자가 필요해 하늘 · 도로 같은 stuff에 약함) &rarr; <b>MaskFormer · Mask2Former · OneFormer</b>(상자 없이 마스크 N개를 만들고 마스크마다 클래스 분류 = mask classification) &rarr; <b>ViT-P</b>(점으로 재분류)</li>
+    <li>문제: 최신 모델은 마스크를 사람 수준으로 따지만 <b>분류가 자주 틀린다</b>(경계가 애매한 물체, 드문 클래스). 마스크는 그대로 두고 이름표만 정답으로 바꾸면 ADE20K 의미 분할 mIoU가 <b>62.9% → 87.0%</b> &mdash; 약 24%p가 &lsquo;분류만 고치면 오를 여지&rsquo;다</li>
+  </ul>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>논문 Fig. 1</th><th>ADE20K 의미</th><th>ADE20K 인스턴스</th><th>ADE20K 판옵틱</th><th>Cityscapes 의미</th><th>Cityscapes 인스턴스</th><th>Cityscapes 판옵틱</th></tr></thead>
+    <tbody>
+      <tr><td>현재 모델</td><td>62.9</td><td>40.2</td><td>53.4</td><td>87.0</td><td>48.7</td><td>70.0</td></tr>
+      <tr><td>상한선(이름표만 정답)</td><td>87.0</td><td>52.8</td><td>68.6</td><td>90.6</td><td>53.9</td><td>75.2</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pt pres">
+  <h3 class="pt-h" data-sref="ViT-P 5p, ViT-P 6p, ViT-P 7p"><span class="bdg bdg-pres">학생발표</span>방법 — 오려 내기와 이름 붙이기를 나누고, 점 하나로 판단 (5 · 6 · 7p)</h3>
+  <div class="flow">
+    <div class="fl"><b>① 1단계: 마스크 생성</b><span>OneFormer 등 기존 모델이 이름 없는(class-agnostic) 마스크 N개를 만든다 &mdash; 학습 중 고정</span></div>
+    <div class="fl"><b>② 점 고르기</b><span>마스크마다 확신도가 가장 높은 점 하나 &mdash; 경계에서 멀어 덜 헷갈린다</span></div>
+    <div class="fl"><b>③ ViT-P</b><span>[점 토큰 N개; 패치 토큰]을 이어 붙여 ViT(DINOv2, 그대로)에 넣고, MLP 헤드가 점마다 클래스를 낸다 &mdash; 마스크 N개를 한 번에</span></div>
+    <div class="fl"><b>④ 섞기</b><span>마스크 생성기 확률 C<sub>m</sub>과 점 분류 확률 C<sub>p</sub>를 곱셈으로 섞어 최종 이름표</span></div>
+  </div>
+  <ul class="ul">
+    <li><b>새로 배우는 것은 점 인코더(선형층 1개) + MLP 헤드뿐</b> &mdash; 사전학습 없이 끼워 쓰는 어댑터(pre-training-free adapter). 어떤 ViT든 끼울 수 있다</li>
+    <li><b>싼 라벨로 학습</b>: ① 상자 라벨 [x, y, w, h]로 사전학습 &rarr; ② 대략(coarse) · 정밀(fine) 라벨에서 무작위로 뽑은 점을 폭 · 높이 0인 상자 <b>[x, y, 0, 0]</b>으로 미세 조정. 입력 형식이 같아 이어서 배운다. 점 하나의 이름만 맞히면 되니 정교한 경계가 필요 없다 &mdash; Cityscapes mIoU fine 84.4 · coarse <b>84.8</b></li>
+  </ul>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h" data-sref="ViT-P 8p"><span class="bdg bdg-plus">보충설명</span>두 심판 섞기를 숫자로 — 왜 덧셈이 아니라 곱셈(기하 평균)인가 (8p)</h3>
+  <div class="tex-d">C_{\text{fuse}}=C_m^{\,1-\alpha}\cdot C_p^{\,\alpha},\qquad \alpha=0.4</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>후보</th><th>C<sub>m</sub> (마스크 생성기)</th><th>C<sub>p</sub> (ViT-P)</th><th>C<sub>fuse</sub> 계산</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td>사람</td><td>0.40</td><td>0.90</td><td>0.40<sup>0.6</sup> × 0.90<sup>0.4</sup> = 0.577 × 0.959</td><td><b>0.55</b></td></tr>
+      <tr><td>동상</td><td>0.60</td><td>0.10</td><td>0.60<sup>0.6</sup> × 0.10<sup>0.4</sup> = 0.736 × 0.398</td><td>0.29</td></tr>
+    </tbody>
+  </table></div>
+  <p>마스크 생성기만 보면 &lsquo;동상&rsquo;, 섞으면 &lsquo;사람&rsquo; &mdash; 발표 8쪽 예와 같은 값이 나온다(직접 검산). 곱셈은 <b>둘 중 하나라도 아주 낮으면</b> 결과가 크게 깎인다: 동상의 C<sub>p</sub> 0.10이 0.398배로 끌어내린다. 같은 비율의 덧셈이면 동상 0.6 × 0.60 + 0.4 × 0.10 = 0.40, 사람 0.6 × 0.40 + 0.4 × 0.90 = 0.60으로 순위는 같지만 &lsquo;한쪽이 강하게 반대하면 탈락&rsquo;이라는 성질은 곱셈이 더 세다.</p>
+  <p class="fx-note">왜 ViT-P 혼자 쓰지 않나: 점 분류기는 <b>그 마스크가 잘 만들어졌는지</b> 모른다. 마스크 품질을 아는 C<sub>m</sub>과 섞어야 최고 성능이 나온다(발표 13쪽 한계 ③).</p>
+</div>
+
+<div class="pt pres">
+  <h3 class="pt-h" data-sref="ViT-P 10p, ViT-P 11p, ViT-P 12p, ViT-P 13p"><span class="bdg bdg-pres">학생발표</span>결과와 한계 (10 · 11 · 12 · 13p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>ADE20K · OneFormer†(DiNAT-L)</th><th>PQ</th><th>AP</th><th>mIoU</th></tr></thead>
+    <tbody>
+      <tr><td>붙이기 전</td><td>53.4</td><td>40.2</td><td>58.4</td></tr>
+      <tr><td>+ ViT-P</td><td><b>54.0</b> (+0.6)</td><td>40.7 (+0.5)</td><td><b>59.7</b> (+1.3)</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="ul">
+    <li><b>Ablation</b>: 점 고르기 &mdash; 무작위 58.7 · 중심점 59.7 · 가장 확실한 점 59.7(경계에서 먼 점이 +1.0%p) / 점 개수 250개면 충분 / 분류 ViT &mdash; DINOv2가 최고(59.7) / 라벨 &mdash; coarse만으로 fine 이상</li>
+    <li><b>점 하나 vs 마스크 전체</b>로 이름 붙이기(상한선): 차이 약 1%p. 마스크를 통째로 넣는 MAFT보다 점 방식이 더 단순하면서 PQ · AP · mIoU 모두 높다</li>
+    <li><b>한계</b>(저자 + 발표자): ① 상한선과 격차 여전(63.6 vs 87.0) ② 인스턴스 · 판옵틱 향상은 미미(PQ +0.0~0.6) ③ 섞어야 성능이 나옴 ④ 더 무거움(223M → 309M, +39% · FLOPs +11%), 1단계가 마스크를 안 만들면 손을 못 쓰고, 배운 클래스(COCO 133개) 밖의 물체는 이름을 못 낸다 &mdash; 발표자가 직접 돌려 보니 &lsquo;드로잉 태블릿&rsquo;에 붙은 잘못된 &lsquo;cell phone&rsquo;은 걸러졌지만 맞는 이름은 못 붙였다</li>
+  </ul>
+  <p class="fx-note">교안 연결: 지표 PQ는 &lsquo;제대로 찾았나(인식) × 잘 겹치나(IoU)&rsquo;, mIoU는 <a class="ext" href="#eval">07절</a>의 IoU를 클래스마다 구해 평균한 것이다. 한계 ④의 &lsquo;배운 단어만&rsquo;은 ③ YOLO-World가 푸는 바로 그 문제다.</p>
+</div>
+
+<!-- ② ZIM -->
+<h3 class="sub-title" id="pres-zim">② 송조셉낙형 — ZIM (ICCV 2025) · 점 하나로 머리카락 한 올까지</h3>
+<div class="deck v2">
+  <div class="deck-h">발표 슬라이드 모아보기 <span>ZIM · 3p · 4p · 5p · 6p · 7p · 8p · 9p · 10p · 11p · 12p · 13p · 14p · 15p · 16p · 17p · 18p · 19p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-03.jpg" alt="발표 3p — SAM의 거친 경계"><figcaption><b>ZIM 3p</b> SAM의 거친 경계</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-04.jpg" alt="발표 4p — 기여 — 데이터 · 모델 · 평가셋"><figcaption><b>ZIM 4p</b> 기여 — 데이터 · 모델 · 평가셋</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-05.jpg" alt="발표 5p — FCN · Mask R-CNN의 해상도"><figcaption><b>ZIM 5p</b> FCN · Mask R-CNN의 해상도</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-06.jpg" alt="발표 6p — matting과 α"><figcaption><b>ZIM 6p</b> matting과 α</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-07.jpg" alt="발표 7p — SAM 디코더"><figcaption><b>ZIM 7p</b> SAM 디코더</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-08.jpg" alt="발표 8p — 후속 연구 비교"><figcaption><b>ZIM 8p</b> 후속 연구 비교</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-09.jpg" alt="발표 9p — SA-1B vs matting 데이터"><figcaption><b>ZIM 9p</b> SA-1B vs matting 데이터</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-10.jpg" alt="발표 10p — Label Converter"><figcaption><b>ZIM 10p</b> Label Converter</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-11.jpg" alt="발표 11p — ZIM 구조"><figcaption><b>ZIM 11p</b> ZIM 구조</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-12.jpg" alt="발표 12p — 계층적 픽셀 디코더"><figcaption><b>ZIM 12p</b> 계층적 픽셀 디코더</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-13.jpg" alt="발표 13p — 프롬프트 인식 어텐션"><figcaption><b>ZIM 13p</b> 프롬프트 인식 어텐션</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-14.jpg" alt="발표 14p — 실험 설정 MicroMat-3K"><figcaption><b>ZIM 14p</b> 실험 설정 MicroMat-3K</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-15.jpg" alt="발표 15p — 결과 표"><figcaption><b>ZIM 15p</b> 결과 표</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-16.jpg" alt="발표 16p — Ablation"><figcaption><b>ZIM 16p</b> Ablation</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-17.jpg" alt="발표 17p — 응용 6가지"><figcaption><b>ZIM 17p</b> 응용 6가지</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-18.jpg" alt="발표 18p — Domain shift"><figcaption><b>ZIM 18p</b> Domain shift</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-song-19.jpg" alt="발표 19p — 장점 · 한계"><figcaption><b>ZIM 19p</b> 장점 · 한계</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt pres">
+  <h3 class="pt-h" data-sref="ZIM 3p, ZIM 5p, ZIM 6p, ZIM 7p"><span class="bdg bdg-pres">학생발표</span>배경 — 0/1로 답하면 경계를 잃는다 (3 · 5 · 6 · 7p)</h3>
+  <ul class="ul">
+    <li>이번 주 모델들은 해상도를 <b>줄였다 키우고</b>(FCN 인코더-디코더) 마지막에 확률을 잘라 픽셀마다 <b>0/1</b>로 답한다. Mask R-CNN은 RoI마다 <b>28×28</b> 마스크를 상자 크기로 늘린다 &rarr; 큰 물체도 경계는 28칸</li>
+    <li><b>SAM</b>(Segment Anything, 2023): 점 · 상자로 지정한 물체의 마스크를 낸다. SA-1B 11억 개 마스크로 학습. 인코더 출력 64×64(원본의 1/16) &rarr; 전치 합성곱 두 번 &rarr; 1/4 해상도 &rarr; 0/1. 가는 가지가 뭉개지고 격자 무늬가 생긴다(SAM 논문도 한계로 인정)</li>
+    <li>후속 연구가 matting 데이터로 더 학습하면 경계는 부드러워지지만, 셔츠를 가리켰는데 <b>사람 전체</b>를 잡는다 &mdash; 공개 matting 데이터는 사람 · 말처럼 <b>통째로만</b> 라벨이 있어서 부분 단위 능력을 잊는다(catastrophic forgetting)</li>
+  </ul>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>task</th><th>출력</th><th>묻는 것</th></tr></thead>
+    <tbody>
+      <tr><td>Segmentation</td><td>0/1</td><td>물체인가?</td></tr>
+      <tr><td><b>Matting</b></td><td>α (0~1)</td><td>물체가 <b>얼마나 덮었나</b>? &mdash; 확신도가 아니다</td></tr>
+    </tbody>
+  </table></div>
+  <p>기존 matting은 사람이 <b>trimap</b>(흰 물체 · 검정 배경 · 회색 모름)을 그려 줘야 했다. ZIM의 과제는 trimap 없이 <b>점 · 상자만으로</b> matting.</p>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>α를 숫자로 — 합성 방정식과 &lsquo;0.5로 자르면&rsquo; 생기는 일</h3>
+  <p>경계 픽셀의 색은 물체 색 F와 배경 색 B가 α 비율로 섞인 것이다.</p>
+  <div class="tex-d">I=\alpha F+(1-\alpha)B</div>
+  <p>예: 머리카락 한 올이 픽셀의 30%를 덮고(α = 0.3) 머리 밝기 F = 200, 배경 B = 50이면 I = 0.3 × 200 + 0.7 × 50 = 60 + 35 = <b>95</b>. 분할처럼 0.5로 잘라 α = 0으로 만들면 이 픽셀은 배경이 되고, 새 배경에 합성할 때 머리카락이 <b>사라진다</b>. 반대로 α = 1로 올리면 원래 배경색이 섞인 95가 그대로 남아 테두리에 <b>후광</b>이 생긴다.</p>
+  <p class="fx-note">IoU는 면적 비율이라 이런 가장자리 오차에 둔감하다(발표 6쪽). 그래서 matting은 MSE · SAD(오차 합) · Grad(경계 기울기) · Conn(연결성)처럼 α 값 자체의 오차를 잰다 &mdash; 모두 낮을수록 좋다.</p>
+</div>
+
+<div class="pt pres">
+  <h3 class="pt-h" data-sref="ZIM 9p, ZIM 10p"><span class="bdg bdg-pres">학생발표</span>방법 ① 데이터 — Label Converter로 SA1B-Matte (9 · 10p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>데이터</th><th>단위</th><th>경계</th></tr></thead>
+    <tbody>
+      <tr><td>SA-1B</td><td>부분 단위(머리카락 · 얼굴 · 어깨띠)</td><td>거침(다각형)</td></tr>
+      <tr><td>공개 matting</td><td>통째로만(사람 · 말), 양도 적음</td><td>정교</td></tr>
+      <tr><td><b>SA1B-Matte</b> (ZIM)</td><td><b>부분 단위</b></td><td><b>정교</b></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="ul">
+    <li><b>Label Converter</b>: 거친 마스크 + 이미지를 받아 matte로 바꾸는 모델. <b>SGA</b>(일부를 잘라 낯선 부분 모양에 대응) · <b>STL</b>(차 · 책상처럼 딱딱한 물체는 그대로 둠)</li>
+    <li>SA-1B 라벨을 변환해 사람 주석 없이 대규모 데이터 확보. <b>1%(약 220만 개)만</b> 학습, 10%로 늘려도 이득 미미</li>
+  </ul>
+</div>
+
+<div class="pt pres">
+  <h3 class="pt-h" data-sref="ZIM 11p, ZIM 12p, ZIM 13p"><span class="bdg bdg-pres">학생발표</span>방법 ② 모델 — SAM 인코더는 그대로, 디코더 쪽 두 곳만 (11 · 12 · 13p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>바꾼 곳</th><th>무엇을</th><th>교안 연결</th></tr></thead>
+    <tbody>
+      <tr><td>① <b>Hierarchical Pixel Decoder</b></td><td>ViT 인코더는 모든 층이 64×64라 가져올 고해상도 층이 없다 &rarr; 원본 이미지에서 1/2 · 1/4 · 1/8 특징을 따로 뽑아 2배씩 키울 때마다 연결(ViTMatte에서 영감). 마스크 해상도 1/4 → <b>1/2</b>, 격자 무늬 감소, 속도 +15 ms</td><td><a class="ext" href="#fcn">04절</a> U-Net의 skip connection</td></tr>
+      <tr><td>② <b>Prompt-Aware Masked Attention</b></td><td>SAM의 mask token은 이미지 전체를 본다 &rarr; 상자를 주면 상자 밖을 <b>차단</b>, 점을 주면 점 주변에 <b>가중</b>(Mask2Former의 masked attention에서)</td><td><a class="ext" href="#maskrcnn">05절</a> RoI Align &mdash; 특징 대신 어텐션을 제한</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pt pres">
+  <h3 class="pt-h" data-sref="ZIM 14p, ZIM 15p, ZIM 16p, ZIM 17p, ZIM 18p"><span class="bdg bdg-pres">학생발표</span>실험 — 오차 감소의 대부분은 데이터, 남은 격차는 구조 (14~18p)</h3>
+  <ul class="ul">
+    <li>평가셋 <b>MicroMat-3K</b>(새로 제안): 3,000장 = fine-grained 750 + coarse-grained 2,250, 프롬프트는 정답에서 자동 생성, 비교 모델 모두 ViT-B, zero-shot(평가 데이터로 학습 안 함)</li>
+    <li>fine-grained · 상자 MSE: SAM <b>11.06 → ZIM 1.89</b>(약 1/6). coarse-grained: Matting-Any 23.78(SAM 1.04의 20배 이상) vs ZIM <b>0.45</b></li>
+    <li><b>Ablation</b>: SAM 11.06 → SA1B-Matte로 학습만 해도 <b>2.72</b> → + 디코더 2.09 → + 어텐션 1.89. ZIM 구조도 공개 matting 데이터로 학습하면 38.33 &mdash; <span class="hi">데이터가 대부분, 구조가 마무리</span></li>
+    <li><b>응용</b>: SAM 자리에 ZIM을 넣으면 inpainting · 3D · 의료 영상 분할 등 6가지 설정 모두 개선(예: inpainting CLIP distance 68.17 → 73.11)</li>
+    <li><b>Domain shift</b>: 기존 테스트셋(AIM · P3M)은 대상 전체가 정답이라 상자 하나로는 불리 &rarr; 점을 늘리면(AIM 약 5개 · P3M 약 7개부터) 앞선다</li>
+  </ul>
+  <p class="fx-note">발표자 비판(19쪽): 평가 정답도 같은 Converter로 만들었다(자기 채점 위험) · 투명 물체는 15.55로 trimap을 쓰는 전용 모델 4.02보다 크게 뒤짐 · Converter · SA1B-Matte · 학습 코드는 미공개, 추론 코드만 공개. 장점: 지연 172.5 → 187.8 ms로 SAM을 그대로 대체할 수 있다.</p>
+</div>
+
+<!-- ③ YOLO-World -->
+<h3 class="sub-title" id="pres-yoloworld">③ 김진하 — 음식 탐지 프로젝트 &amp; YOLO-World (CVPR 2024) · 단어만 바꾸면 새 물체를 찾는다</h3>
+<div class="deck v2">
+  <div class="deck-h">발표 슬라이드 모아보기 <span>YOLO-World · 1p · 5p · 15p · 16p · 17p · 19p · 20p · 22p · 25p · 26p · 29p · 30p · 31p · 32p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-01.jpg" alt="발표 1p — 프로젝트 주제 14 → 757종"><figcaption><b>YOLO-World 1p</b> 프로젝트 주제 14 → 757종</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-05.jpg" alt="발표 5p — 기여 요약"><figcaption><b>YOLO-World 5p</b> 기여 요약</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-15.jpg" alt="발표 15p — 문제 — 전부 BLT 샌드위치"><figcaption><b>YOLO-World 15p</b> 문제 — 전부 BLT 샌드위치</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-16.jpg" alt="발표 16p — 시스템 파이프라인"><figcaption><b>YOLO-World 16p</b> 시스템 파이프라인</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-17.jpg" alt="발표 17p — YOLO → ResNet 흐름"><figcaption><b>YOLO-World 17p</b> YOLO → ResNet 흐름</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-19.jpg" alt="발표 19p — 미세 조정 전후 (1)"><figcaption><b>YOLO-World 19p</b> 미세 조정 전후 (1)</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-20.jpg" alt="발표 20p — 미세 조정 전후 (2)"><figcaption><b>YOLO-World 20p</b> 미세 조정 전후 (2)</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-22.jpg" alt="발표 22p — 탐지 결과 예시"><figcaption><b>YOLO-World 22p</b> 탐지 결과 예시</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-25.jpg" alt="발표 25p — 데이터 전처리"><figcaption><b>YOLO-World 25p</b> 데이터 전처리</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-26.jpg" alt="발표 26p — 분류기 선정 실험"><figcaption><b>YOLO-World 26p</b> 분류기 선정 실험</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-29.jpg" alt="발표 29p — YOLO-World 동기"><figcaption><b>YOLO-World 29p</b> YOLO-World 동기</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-30.jpg" alt="발표 30p — 구조 · prompt-then-detect"><figcaption><b>YOLO-World 30p</b> 구조 · prompt-then-detect</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-31.jpg" alt="발표 31p — RepVL-PAN"><figcaption><b>YOLO-World 31p</b> RepVL-PAN</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-pres-kim-32.jpg" alt="발표 32p — 문구로 검출"><figcaption><b>YOLO-World 32p</b> 문구로 검출</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt pres">
+  <h3 class="pt-h" data-sref="YOLO-World 1p, YOLO-World 5p, YOLO-World 15p, YOLO-World 16p, YOLO-World 17p, YOLO-World 18p, YOLO-World 19p, YOLO-World 20p, YOLO-World 21p, YOLO-World 22p, YOLO-World 23p, YOLO-World 24p, YOLO-World 25p, YOLO-World 26p"><span class="bdg bdg-pres">학생발표</span>발표자 프로젝트 — YOLO + ResNet 음식 필터링 시스템 (1 · 5 · 15~26p)</h3>
+  <ul class="ul">
+    <li><b>목표</b>: 사진 한 장으로 음식을 인식해 영양 · 취향 조건에 맞는 메뉴를 걸러 추천(ChatGPT API로 2차 필터링). 추천 시스템의 &lsquo;개인 선호 데이터 부재&rsquo; 문제를 푼다는 제안</li>
+    <li><b>데이터</b>: AI Hub 음식 이미지(800종, 이미지 + json 2D 좌표) &rarr; 7,696장을 YOLO 라벨 형식 <code>&lt;class_id&gt; &lt;x_center&gt; &lt;y_center&gt; &lt;width&gt; &lt;height&gt;</code>로 변환, train 90% / valid 10%. 기존 14종 &rarr; <b>757종</b>으로 확장</li>
+    <li><b>중간 문제</b>: 클래스를 늘려 학습했더니 탐지는 되는데 분류가 전부 yaml의 첫 클래스 &lsquo;0: BLT 샌드위치&rsquo;로만 나왔다</li>
+    <li><b>해결 구조</b>: YOLO가 <b>상자를 찾고 잘라 내면</b> &rarr; ResNet이 <b>이름을 붙인다</b>. 미세 조정 전 YOLO는 숟가락만 잡거나 아예 못 잡았고, YOLO + ResNet은 음식만 정확히 잡아 분류했다</li>
+    <li><b>분류기 비교</b>(정확도): ResNet <b>0.94</b> · ViT 0.93 · DenseNet 0.92 · Inception v3 0.90 · MobileNet 0.90 · EfficientNet 0.88 · VGG16 0.80. 탐지 mAP 0.99(YOLO). 설문 만족도: ChatGPT 단독 2.54 → 시스템 V4 4.65</li>
+  </ul>
+  <p class="fx-note">구조가 교안 <a class="ext" href="#rcnn">02절 R-CNN</a>과 같다 &mdash; 영역을 먼저 정하고(여기선 YOLO 상자) 그 안을 따로 분류기(R-CNN은 SVM, 여기선 ResNet)가 맡는 <b>2단계</b>다. 정확도는 오르지만 상자마다 분류기를 한 번 더 돌리니 그만큼 느려진다.</p>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>&lsquo;전부 0번 클래스&rsquo;가 나올 때 먼저 의심할 곳</h3>
+  <p>발표에서 원인은 따로 밝히지 않았다. YOLO(ultralytics)에서 이 증상이 흔히 나오는 경우를 점검 순서대로 적어 둔다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>점검</th><th>왜</th></tr></thead>
+    <tbody>
+      <tr><td>라벨 txt의 첫 숫자(class_id)가 정말 0~756으로 다양한가</td><td>json → txt 변환에서 클래스 번호를 못 찾아 기본값 0으로 쓰면 모델은 &lsquo;모든 물체 = 0번&rsquo;을 정답으로 배운다</td></tr>
+      <tr><td>data.yaml의 <code>nc</code>와 <code>names</code> 개수 · 순서가 라벨 번호와 맞는가</td><td>번호와 이름이 어긋나면 학습은 돼도 이름이 엉뚱하게 붙는다</td></tr>
+      <tr><td>클래스당 이미지 수</td><td>7,696장 ÷ 757종 ≈ <b>10장</b>. 클래스당 10장 안팎이면 탐지(물체냐 아니냐)는 배워도 세부 분류는 못 배우고 가장 흔한 쪽으로 쏠린다 &mdash; 분류를 따로 떼어 사전학습된 ResNet에 맡긴 것이 효과를 본 이유로 보인다</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pt pres">
+  <h3 class="pt-h" data-sref="YOLO-World 28p, YOLO-World 29p, YOLO-World 30p, YOLO-World 31p, YOLO-World 32p"><span class="bdg bdg-pres">학생발표</span>YOLO-World — 가벼운 YOLO에 open-vocabulary 능력을 (28~32p)</h3>
+  <ul class="ul">
+    <li><b>문제</b>: 전통 YOLO는 빠르지만 <b>고정 어휘</b>(COCO 80개 클래스)만 탐지 &mdash; 어휘에 없는 물체는 라벨링 + 재학습이 필요. 기존 open-vocab 검출기(GLIP, Grounding DINO)는 유연하지만 backbone이 무거워 느리고 배포가 어렵다</li>
+    <li><b>구조</b>: 이미지는 일반 YOLO처럼 backbone으로 특징을, 단어는 <b>텍스트 인코더</b>(CLIP)로 벡터를 만든다. 두 갈래가 가운데 <b>RepVL-PAN</b>(Re-parameterizable Vision-Language PAN)에서 만나 정보를 주고받는다 &mdash; T-CSPLayer(텍스트로 이미지 특징 강화) · I-Pooling Attention(이미지로 텍스트 임베딩 갱신)</li>
+    <li><b>prompt-then-detect</b>: 찾고 싶은 단어 목록을 한 번만 인코딩해 <b>오프라인 어휘</b>로 만들고, 재매개변수화(re-parameterization)로 모델 가중치에 넣는다 &rarr; 추론 때 텍스트 인코더를 매번 돌리지 않아 일반 YOLO처럼 빠르다</li>
+    <li><b>추론</b>: &lsquo;the person in red&rsquo;, &lsquo;the brown animal&rsquo;, &lsquo;person holding a baseball bat&rsquo;처럼 입력한 문구로 검출 &mdash; 단어만 바꾸면 된다</li>
+  </ul>
+  <p class="fx-note">논문 숫자: LVIS(1,203개 클래스) zero-shot <b>35.4 AP · 52.0 FPS</b>(V100), 같은 정확도대의 기존 방법보다 약 <b>20배</b> 빠르다(Fig. 1). 사전학습 데이터는 Objects365 · GoldG(GQA · Flickr30k) · CC3M 일부(246k장 자동 라벨). 학습 손실은 상자 회귀 + <b>영역-텍스트 대조 손실</b>(region-text contrastive loss).</p>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>분류층을 단어 벡터로 바꾸면 무엇이 달라지나 — 숫자로</h3>
+  <p>일반 YOLO의 분류는 상자 특징 r에 <b>학습된</b> 가중치 행렬 W(80행)를 곱해 80개 점수를 낸다. YOLO-World는 W의 행 자리에 <b>단어 임베딩</b>을 놓고 유사도를 점수로 쓴다.</p>
+  <div class="tex-d">s_k=\frac{r\cdot t_k}{\lVert r\rVert\,\lVert t_k\rVert}\quad(t_k=\text{TextEncoder}(\text{단어}_k))</div>
+  <p>예: 상자 특징 r = (0.8, 0.6), 단어 &lsquo;떡볶이&rsquo; t₁ = (1, 0), &lsquo;숟가락&rsquo; t₂ = (0, 1)이면 s₁ = 0.8, s₂ = 0.6 &rarr; 떡볶이. 새 음식 &lsquo;황태해장국&rsquo;을 찾고 싶으면 t₃ = TextEncoder(&lsquo;황태해장국&rsquo;)만 <b>행 하나로 추가</b>하면 되고 재학습이 없다. 고정 W였다면 행을 추가하고 라벨을 모아 다시 학습해야 한다.</p>
+  <p class="fx-note">그래서 발표자 프로젝트의 &lsquo;757종 확장&rsquo;과 연결된다 &mdash; 클래스가 수백 개로 늘고 계속 추가되는 음식 도메인이야말로 고정 어휘 YOLO보다 open-vocabulary가 맞는 곳이다. 단, 텍스트 인코더가 &lsquo;황태해장국&rsquo;과 &lsquo;북엇국&rsquo;을 구분할 만큼 그 단어를 알아야 한다(한국 음식 이름은 CLIP 학습 데이터에 드물다).</p>
+</div>
 </section>
 
 <p class="src">출처 — 컴퓨터비전 13. Detection &amp; Segmentation (2026-2학기, 59페이지)<br>
@@ -1208,7 +1526,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
-<script src="slide-ref.js?v=2"></script>
+<script src="slide-ref.js?v=3"></script>
 <script src="../vendor/katex/katex.min.js"></script>
 <script>
 // .tex(인라인) / .tex-d(별행) 안의 TeX 원문을 수식으로 그린다.
