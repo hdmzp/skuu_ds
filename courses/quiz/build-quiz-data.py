@@ -96,6 +96,21 @@ TERMS = {
    'BoW','문서 벡터','임베딩','단어 임베딩','분포 가설','Word2Vec','CBOW','Skip-gram','윈도우','네거티브 샘플링','서브샘플링',
    'FastText','OOV','전이 학습','유추','Doc2Vec','SBERT','정적 임베딩','문맥 임베딩','ELMo','BERT','다의어',
  ],
+ 'ml-w14': [
+   '객체 검출','사물 탐지','Object detection','이미지 분류','경계 박스','bounding box','중심점','자율주행','보행자','로봇','보안',
+   '영역 제안','region proposal','ROI','Region of interest','물체 존재 확신도','objectness','선택적 탐색','selective search','선택적 탐지',
+   '특징 추출','소프트맥스','비 최대 억제','non-maximum suppression','NMS','신뢰 임계값','confidence threshold','중첩률','NMS 임계값',
+   'mAP','PR curve','IOU','IoU','FPS','초당 프레임 수','auc',
+   'R-CNN','Ross Girshick','Fast R-CNN','Faster R-CNN','ROI 추출기','특징 추출 모듈','분류 모듈','위치 특정 모듈','서포트 벡터 머신','SVM',
+   '경계 박스 회귀','bounding-box regressor','미세 조정','ROI 풀링','최대 풀링','전결합층','multi-task loss','다중 과업 손실','K+1','배경',
+   'RPN','영역 제안 신경망','앵커 박스','2k','4k','분류 로스','위치 로스','회귀 로스','PASCAL','2 stage','2단계 탐지기',
+   '단일 단계','Single-shot detector','SSD','YOLO','피드 포워드','VGG16','다중 스케일 특징층','DataGenerator','build_model','조기 종료','체크포인트','학습률 감쇠',
+   '생성형 AI','MIDJOURNEY','DALL-E 2','STABLEDIFFUSION','챗봇','자연어 처리','규칙 기반','1980년대','형식 언어','코퍼스','Corpus','말뭉치',
+   '단어 임베딩','Word embedding','정수 인코딩','임베딩 층','밀집 벡터','dense vector','Lookup Table','룩업 테이블','1,918',
+   '기계 번역','구글 번역기','파파고','기사 요약','음성 인식','STT','시리','빅스비','Alexa','스팸 필터',
+   'GPT','GPT-2','transformer','15억','40GB','8백만','다음 단어','LLM','LLMs','거대 언어 모델','Llama3','Llama 3','지도 학습','A → B',
+   'GERD','Sparkles','작문 파트너','웹 검색','학습정리',
+ ],
  'ml-w13': [
    '생성 모델','생성모델','결정론적','GAN','적대적 훈련','adversarial','생성자','판별자','generator','discriminator','무작위 노이즈','노이즈',
    '위조지폐범','경찰','CNN','1차원','업샘플링','다운 샘플링','UpSampling2D','풀링','시그모이드','sigmoid','LeakyReLU','Dropout','Dense','Reshape',
@@ -366,3 +381,5 @@ build('nlp-w13', 'materials/자연어처리/week13-quiz100.html', 'courses/quiz/
       {'title': '13주차 · 형태소 · 품사 태깅 · 의미 · 개체명', 'quiz': '../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/week13-quiz100.html'})
 build('nlp-w14', 'materials/자연어처리/week14-quiz100.html', 'courses/quiz/nlp-w14.js',
       {'title': '14주차 · 질의 응답 · 기계 번역 · 문장 생성', 'quiz': '../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/week14-quiz100.html'})
+build('ml-w14', 'materials/기계학습특론/week14-quiz100.html', 'courses/quiz/ml-w14.js',
+      {'title': '14주차 · 객체 검출 · 생성형 텍스트', 'quiz': '../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/week14-quiz100.html'})

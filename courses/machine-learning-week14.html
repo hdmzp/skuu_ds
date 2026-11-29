@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기계학습특론 | 14주차 수업내용</title>
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0c1a3a">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef; --surface:#fff; --border:#e2ddd6;
+  --ink:#1a1a2e; --muted:#6b7280;
+  --accent:#1b3f8b; --accent-light:#eef2fb;
+  --red:#b91c1c; --gold:#7c5c1e; --lime:#c9f24b; --green:#166534;
+  --radius:10px; --max:820px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans KR',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+.tab-bar{
+  background:var(--ink);padding:0 16px;overflow-x:auto;white-space:nowrap;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-bar a{
+  display:inline-block;color:rgba(255,255,255,.55);text-decoration:none;
+  font-size:13px;font-weight:500;padding:13px 12px;
+  border-bottom:2.5px solid transparent;transition:.15s;
+}
+.tab-bar a:hover,.tab-bar a.active{color:#fff;border-color:#7eb3ff}
+.wrap{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
+.backlink{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;
+  color:var(--accent);text-decoration:none;margin-bottom:14px;
+  border:1px solid var(--border);background:var(--surface);
+  padding:6px 12px;border-radius:999px;
+}
+.backlink:hover{background:var(--accent-light)}
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#122250,#24407f);
+  color:#fff;border-radius:14px;padding:22px 22px 20px;margin-bottom:26px;
+  box-shadow:0 8px 24px rgba(18,34,80,.16);
+}
+.hero .kicker{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.hero h1{font-size:clamp(20px,5vw,27px);font-weight:700;line-height:1.25;margin:6px 0 4px}
+.hero p{font-size:13px;color:#c9d3ee;line-height:1.6}
+.hero .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hero .chip{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  color:#eef2ff;font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:999px;
+}
+/* section */
+.sec{margin-bottom:44px}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:11px;margin-bottom:18px}
+.sec-badge{background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:4px;white-space:nowrap}
+.sec-title{font-size:clamp(16px,3.5vw,20px);font-weight:700;line-height:1.2}
+.sec-title small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
+.sub-title{font-size:14px;font-weight:700;margin:22px 0 10px;padding-left:10px;border-left:3px solid var(--accent)}
+.fig{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px}
+.fig figcaption{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px;text-align:center}
+.svgfig{padding:11px 11px 9px}
+.svg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svg-scroll svg{display:block;width:100%;min-width:560px;height:auto;font-family:'Noto Sans KR',system-ui,sans-serif}
+.alg-h{font-size:14.5px;font-weight:700;margin:24px 0 10px;padding:9px 13px;border-radius:8px}
+.alg-h.hi-x{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
+.alg-h.lo-x{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+/* boxes */
+.note-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.8;color:#2d3748}
+.note-box + .note-box{margin-top:10px}
+.note-box b{color:var(--ink)}
+/* 수식 카드 */
+.fx{background:#f8faff;border:1px solid #cfdcf5;border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;padding:12px 15px;margin:10px 0}
+.fx + .fx{margin-top:8px}
+.fx-lab{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.fx-note{font-size:12px;color:#4b5563;line-height:1.7;margin-top:7px}
+.fx-note b{color:var(--ink)}
+.tex-d{position:relative;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:9px 2px 5px;text-align:center}
+.tex-d .katex{font-size:1.12em}
+.tex{white-space:nowrap}
+/* 풀이 예제 */
+.ex{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;margin:10px 0}
+.ex-q{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.65;
+  background:#f1f0ec;border-radius:7px;padding:9px 12px;margin-bottom:4px}
+.ex-q em{font-style:normal;color:var(--red);font-size:11px;font-weight:700;display:block;margin-bottom:3px}
+.step{display:grid;grid-template-columns:20px 1fr;gap:9px;align-items:baseline;
+  font-size:12.5px;color:#4b5563;line-height:1.75;padding:5px 0}
+.step i{font-style:normal;font-weight:700;color:var(--accent);font-size:11.5px}
+.step .katex{font-size:1em}
+.ex-ans{margin-top:8px;background:#f0fdf4;border:1px solid #22c55e;border-radius:8px;
+  padding:9px 12px;font-size:12.5px;color:#14532d;line-height:1.7}
+.ex-ans b{color:var(--green)}
+.tip{background:#fffbeb;border:1px solid #f59e0b;border-radius:var(--radius);padding:12px 15px;font-size:13px;color:#78350f;line-height:1.75;margin:12px 0}
+.tip b{color:#92400e}
+.warn{background:#fef2f2;border:1px solid #ef4444;border-radius:var(--radius);padding:12px 15px;font-size:13px;color:#7f1d1d;line-height:1.75;margin:12px 0}
+.warn b{color:#b91c1c}
+.good{background:#f0fdf4;border:1px solid #22c55e;border-radius:var(--radius);padding:12px 15px;font-size:13px;color:#14532d;line-height:1.75;margin:12px 0}
+.good b{color:var(--green)}
+/* lists */
+.ul{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.ul li{font-size:13px;color:#4b5563;line-height:1.7;padding-left:13px;position:relative}
+.ul li::before{content:'';position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.6}
+.ul li b{color:var(--ink)}
+/* info rows */
+.info{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;background:var(--surface)}
+.info-row{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-key{background:#f8f7f4;padding:11px 14px;font-size:12.5px;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;line-height:1.35}
+.info-val{padding:11px 14px;font-size:13px;color:#374151;line-height:1.65}
+@media(max-width:440px){
+  .info-row{grid-template-columns:1fr}
+  .info-key{border-right:none;border-bottom:1px solid var(--border);background:var(--accent-light)}
+}
+/* concept cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.card2{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--radius);padding:13px 15px}
+.card2 h4{font-size:13.5px;font-weight:700;margin-bottom:5px}
+.card2 h4 em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500;display:block;margin-top:1px}
+.card2 p{font-size:12.5px;color:#4b5563;line-height:1.7}
+/* nesting diagram */
+.nest{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:12px 0}
+.nest-l{border:2px solid var(--accent);border-radius:10px;padding:12px 12px 12px;position:relative}
+.nest-l + .nest-l{margin-top:0}
+.nest-l > b{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.nest-l.l2{border-color:#4a72c9}
+.nest-l.l2 > b{color:#4a72c9}
+.nest-l.l3{border-color:#7c9fe0}
+.nest-l.l3 > b{color:#5b81cc}
+.nest-l.l4{border-color:var(--red);background:#fdf3f3}
+.nest-l.l4 > b{color:var(--red)}
+.nest-l.l4 p{font-size:12px;color:#7f1d1d;line-height:1.6}
+/* pipeline */
+.flow{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.fl{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 15px}
+.fl-n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fl h4{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.fl p{font-size:12.5px;color:#4b5563;line-height:1.7}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:0;margin:12px 0}
+.tlx{display:grid;grid-template-columns:70px 1fr;gap:0}
+.tl-era{
+  position:relative;padding:14px 12px 14px 0;text-align:right;
+  border-right:2px solid var(--border);
+}
+.tl-era b{font-size:13px;font-weight:700;color:var(--accent);line-height:1.2;display:block}
+.tl-era::after{
+  content:'';position:absolute;right:-6px;top:19px;width:10px;height:10px;
+  border-radius:50%;background:var(--accent);border:2px solid var(--bg);
+}
+.tlx.cold .tl-era b{color:#64748b}
+.tlx.cold .tl-era::after{background:#94a3b8}
+.tl-body{padding:12px 0 14px 16px}
+.tl-body h4{font-size:13.5px;font-weight:700;line-height:1.4}
+.tl-who{font-size:11.5px;color:var(--muted);margin-top:2px}
+@media(max-width:440px){
+  .tlx{grid-template-columns:56px 1fr}
+  .tl-era b{font-size:11.5px}
+}
+/* table */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:12.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+th{background:#f8f7f4;font-weight:700;font-size:12px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td:first-child,th:first-child{font-weight:700;white-space:nowrap;background:#fcfbf9}
+/* links */
+a.ext{color:var(--accent);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(27,63,139,.3)}
+a.ext:hover{border-bottom-color:var(--accent)}
+.link-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.link-list a{
+  display:block;background:var(--surface);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  padding:10px 14px;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;line-height:1.5;
+}
+.link-list a:hover{background:var(--accent-light)}
+.link-list a small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
+.docs{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.doc{
+  display:grid;grid-template-columns:44px 1fr auto;gap:13px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);
+  border-radius:0 var(--radius) var(--radius) 0;padding:13px 15px;
+}
+.doc-ico{
+  width:44px;height:52px;border-radius:5px;background:#fdecec;border:1px solid #f3c7c7;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:9px;font-weight:700;color:var(--red);letter-spacing:.04em;
+}
+.doc-ico span{font-size:16px;line-height:1}
+.doc-main{min-width:0}
+.doc-main a.doc-open{
+  display:block;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.45;
+}
+.doc-main a.doc-open:hover{color:var(--accent);text-decoration:underline}
+.doc-main p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.doc-dl{
+  display:inline-flex;align-items:center;gap:5px;background:var(--accent);color:#fff;
+  font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:8px;text-decoration:none;white-space:nowrap;
+}
+.doc-dl:hover{background:#16336f}
+@media(max-width:480px){
+  .doc{grid-template-columns:44px 1fr;row-gap:10px}
+  .doc-dl{grid-column:1 / -1;justify-content:center}
+}
+.src{font-size:11.5px;color:var(--muted);text-align:center;margin-top:36px;line-height:1.7}
+.top-btn{position:fixed;bottom:24px;right:20px;background:var(--ink);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}
+.top-btn:hover{transform:translateY(-3px)}
+
+/* 주차 내비 */
+.weeknav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.weeknav a,.weeknav span{
+  font-size:12.5px;font-weight:700;text-decoration:none;border-radius:999px;
+  padding:6px 13px;border:1px solid var(--border);background:var(--surface);color:var(--accent);
+}
+.weeknav a:hover{background:var(--accent-light)}
+.weeknav .cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.weeknav .plan{color:var(--muted)}
+
+/* 노트북 주석 */
+.nbc{color:#b45309;font-weight:700;background:#fff7ed;border-radius:3px;padding:0 3px}
+/* 코드 블록 */
+pre.code{
+  background:#16233f;color:#e7edf9;border-radius:10px;padding:13px 15px;margin:10px 0;
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;font-size:12.5px;line-height:1.75;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:pre;
+}
+pre.code .cm{color:#8fa8d8}
+pre.code .out{color:#c9f24b}
+code{background:#eef2fb;border:1px solid #dbe3f5;border-radius:4px;padding:1px 5px;font-size:12.5px;
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;color:#1b3f8b;word-break:break-all}
+/* 함수 카드 */
+.fnc{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);
+  border-radius:var(--radius);padding:13px 15px;margin:11px 0}
+.fnc h4{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.fnc .sig{
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;font-size:12.5px;color:#1b3f8b;
+  background:#eef2fb;border:1px solid #dbe3f5;border-radius:6px;padding:7px 10px;margin:7px 0 9px;
+  overflow-x:auto;white-space:pre;
+}
+.fnc dl{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:5px 12px;font-size:12.5px;line-height:1.65}
+.fnc dt{font-weight:700;color:var(--ink)}
+.fnc dd{color:#4b5563}
+@media(max-width:440px){.fnc dl{grid-template-columns:1fr;gap:2px}.fnc dd{margin-bottom:6px}}
+/* 개념 하이라이트 + 툴팁 */
+
+/* ===== 4주차 개편: 슬라이드 모아보기 · 출처 뱃지 ===== */
+/* ===== 출처 뱃지 ===== */
+.bdg{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.bdg-gyo{background:#eef2fb;color:#1b3f8b;border:1px solid #c4d2ee}
+.bdg-flip{background:#fff7ed;color:#b45309;border:1px solid #f0c48a}
+.bdg-live{background:#fdf0f5;color:#9d174d;border:1px solid #f3bcd2}
+.bdg-plus{background:#f0fdfa;color:#0f766e;border:1px solid #99e0d6}
+.bdg-quiz{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.tbl-wrap{position:relative}
+/* ===== 대면 강의 상자: 핑크(필기) · 초록(팩트체크) · 네온(트렌드) ===== */
+.lec,.fix,.neon{border-radius:var(--radius);padding:13px 16px;margin:12px 0;font-size:13px;line-height:1.85}
+.lec::before,.fix::before,.neon::before{display:table;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;margin-bottom:8px}
+.lec{background:#fdf2f8;border:1px solid #f9a8d4;border-left:4px solid #db2777;color:#4a1d36}
+.lec::before{content:'🎙 대면 강의 필기';background:#db2777;color:#fff}
+.lec b{color:#831843}
+.lec .ul li{color:#4a1d36}.lec .ul li::before{background:#db2777}
+.fix{background:#f0fdf4;border:1px solid #86efac;border-left:4px solid #16a34a;color:#14532d}
+.fix::before{content:'🌿 개념 정리';background:#16a34a;color:#fff}
+.fix b{color:#14532d}
+.fix .ul li{color:#14532d}.fix .ul li::before{background:#16a34a}
+.neon{background:#0b1224;border:1px solid #39ff88;border-left:4px solid #39ff88;color:#dbe7ff;
+  box-shadow:0 0 0 1px rgba(57,255,136,.15),0 0 18px rgba(57,255,136,.18),inset 0 0 22px rgba(125,249,255,.05)}
+.neon::before{content:'⚡ 최근 트렌드';background:#39ff88;color:#04120a;box-shadow:0 0 10px rgba(57,255,136,.7)}
+.neon b{color:#7df9ff}
+.neon .ul li{color:#dbe7ff}.neon .ul li b{color:#7df9ff}.neon .ul li::before{background:#39ff88;opacity:1;box-shadow:0 0 6px #39ff88}
+.neon a.ext{color:#ff7ad9}
+.boxkey{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:12.5px;color:var(--muted);margin:4px 0 12px}
+.bk{font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.lec-k{background:#db2777;color:#fff}.fix-k{background:#16a34a;color:#fff}
+.neon-k{background:#0b1224;color:#39ff88;border:1px solid #39ff88;box-shadow:0 0 8px rgba(57,255,136,.45)}
+.deep-k{background:#6d28d9;color:#fff}
+.bigmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:12px 0 16px}
+.bigmap a{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;align-items:start;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;color:var(--ink)}
+.bigmap a:hover{border-color:#db2777;box-shadow:0 4px 12px rgba(219,39,119,.12)}
+.bigmap i{grid-row:span 2;font-style:normal;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(135deg,#db2777,#16a34a);width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.bigmap b{font-size:12.5px}.bigmap span{font-size:11.5px;color:var(--muted);line-height:1.5}
+table.folds td.te{background:#fce7f3;color:#9d174d;font-weight:700;text-align:center}
+table.folds td.tr{background:#ecfdf5;color:#166534;text-align:center}
+.sub-title[id^="lec-"]{scroll-margin-top:64px}
+.fix[id]{scroll-margin-top:64px}
+
+.pt[id],.sub-title[id],.pt p[id]{scroll-margin-top:64px}
+.bdg-pres{background:#f5f0fd;color:#6d28d9;border:1px solid #d6c7f5}
+
+/* ===== 개념 카드 ===== */
+.pt{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px;margin:11px 0}
+.pt-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.45;margin-bottom:7px}
+.pt > p{font-size:13.5px;color:#3f4854;line-height:1.85}
+.pt > p + p{margin-top:9px}
+.pt > p b{color:var(--ink)}
+.pt.gyo{border-left-color:#1b3f8b}
+.pt.flip{border-left-color:#b45309}
+.pt.live{border-left-color:#9d174d}
+.pt.plus{border-left-color:#0f766e}
+.pt.lab{border-left-color:#6d28d9}
+.bdg-lab{background:#f5f0fd;color:#6d28d9;border:1px solid #d6c7f5}
+.hi{background:linear-gradient(transparent 58%,#ffe9a8 58%);font-weight:700;color:var(--ink);padding:0 1px}
+.pt pre.code{margin:9px 0}
+
+/* 본문 속 짧은 보충 설명 상자 */
+.qa{background:#f0fdfa;border:1px solid #99e0d6;border-left:4px solid #0f766e;
+  border-radius:0 var(--radius) var(--radius) 0;padding:12px 15px;margin:11px 0;
+  font-size:13px;line-height:1.85;color:#134e4a}
+.qa::before{content:'보충설명';display:table;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  padding:3px 9px;border-radius:999px;margin-bottom:7px;background:#e3f7f3;color:#0f766e;border:1px solid #99e0d6}
+.qa b{color:#0f3d3a}
+.qa .ul li{color:#134e4a}
+.qa .ul li::before{background:#0f766e;opacity:.8}
+
+/* ===== 슬라이드 모아보기 ===== */
+.deck{background:#efeeea;border:1px solid var(--border);border-radius:var(--radius);padding:12px 12px 14px;margin-bottom:20px}
+.deck-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.deck-h span{font-size:11px;font-weight:400;color:var(--muted)}
+.deck-t{font-size:12px;font-weight:700;color:var(--accent);margin:13px 0 7px;padding-left:8px;border-left:3px solid var(--accent)}
+.deck-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.sld{background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;margin:0;cursor:zoom-in;transition:box-shadow .15s,transform .15s}
+.sld:hover{box-shadow:0 6px 16px rgba(18,34,80,.13);transform:translateY(-2px)}
+.sld img{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
+.sld figcaption{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px;text-align:center}
+.sld figcaption b{color:var(--accent)}
+
+/* ===== 한 줄 요약 ===== */
+.oneline{background:#16233f;color:#e7edf9;border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+.oneline > p{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--lime)}
+.oneline .ul li{color:#c5d0e8;font-size:13px}
+.oneline .ul li b{color:#fff}
+.oneline .ul li::before{background:var(--lime);opacity:.9}
+
+/* ===== 슬라이드 확대 보기 ===== */
+#lb{position:fixed;inset:0;background:rgba(9,15,31,.94);display:none;align-items:center;justify-content:center;
+  z-index:400;padding:52px 60px 64px;cursor:zoom-out;-webkit-user-select:none;user-select:none}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45);cursor:default}
+#lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#d9e1f3;font-size:12.5px;line-height:1.6;padding:0 20px;cursor:default}
+#lb .cap b{color:#fff}
+#lb .cap .num{display:block;font-size:11px;color:#9fb0d4;margin-top:4px;letter-spacing:.04em}
+#lb button{
+  position:absolute;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;
+  border-radius:50%;width:44px;height:44px;font-size:20px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .15s;
+  font-family:inherit;padding:0;
+}
+#lb button:hover{background:rgba(255,255,255,.22)}
+#lb button:disabled{opacity:.25;cursor:default}
+#lb .prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb .next{right:12px;top:50%;transform:translateY(-50%)}
+#lb .x{right:12px;top:12px;width:38px;height:38px;font-size:17px}
+@media(max-width:560px){
+  #lb{padding:48px 10px 92px}
+  #lb .prev{left:50%;top:auto;bottom:16px;transform:translateX(-64px)}
+  #lb .next{right:50%;top:auto;bottom:16px;transform:translateX(64px)}
+  #lb .cap{bottom:70px}
+}
+
+.kg{display:block;width:108px;height:42px;margin:0 auto}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:10px}
+.mapgrid a{
+  display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:9px;padding:10px 13px;transition:.15s;
+}
+.mapgrid a:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(18,34,80,.1)}
+.mapgrid b{display:block;font-size:12.5px;color:var(--ink)}
+.mapgrid span{font-size:11.5px;color:var(--muted);line-height:1.55}
+.legend{
+  display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center;
+  background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);
+  padding:13px 15px;margin:0 0 24px;font-size:12px;color:var(--muted);line-height:1.6;
+}
+.legend i{font-style:normal;display:flex;align-items:center;gap:7px}
+.legend .legend-t{flex:0 0 100%;font-size:12.5px;font-weight:700;color:var(--ink)}
+.legend .legend-t2{flex:0 0 100%;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--border);padding-top:10px;margin-top:1px}
+
+.term{
+  color:var(--accent);font-weight:700;cursor:help;
+  background:#eef6ff;border-bottom:2px dotted var(--accent);border-radius:3px;padding:0 2px;
+}
+.term:hover,.term.on{background:#dce9fb}
+#tipbox{
+  position:fixed;z-index:999;max-width:min(330px,90vw);
+  background:#16233f;color:#f2f5fb;font-size:12.5px;font-weight:400;line-height:1.7;
+  padding:11px 13px;border-radius:10px;box-shadow:0 10px 26px rgba(12,26,58,.34);
+  opacity:0;visibility:hidden;transition:opacity .13s;pointer-events:none;left:0;top:0;
+}
+#tipbox.on{opacity:1;visibility:visible}
+/* 퀴즈 목록 */
+.qz{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 15px;margin-bottom:9px}
+.qz h4{font-size:13px;font-weight:700;margin-bottom:5px}
+.qz .ans{
+  display:block;margin-top:7px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;
+  padding:8px 11px;font-size:12.5px;color:#14532d;line-height:1.7;
+}
+.qz .ans summary{cursor:pointer;font-weight:700;color:#166534;list-style:none}
+.qz .ans summary::-webkit-details-marker{display:none}
+.qz .ans summary::before{content:'▸ ';font-weight:700}
+.qz .ans[open] summary::before{content:'▾ '}
+.qz .ans pre.code{margin:8px 0 0}
+
+/* 교안 캡처 */
+.fig{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px}
+.fig img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.fig figcaption{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px;text-align:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.figs .fig{margin:0}
+/* 실시간 강의 강조 */
+.live{
+  background:#fffaf3;border:1px solid #f0c48a;border-left:4px solid #b45309;
+  border-radius:var(--radius);padding:12px 15px;margin:12px 0;
+  font-size:13px;line-height:1.85;color:#7c2d12;
+}
+.live::before{
+  content:'🎙 실시간 강의 강조';display:inline-block;background:#b45309;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;margin-bottom:7px;
+}
+.live b{color:#7c2d12}
+.live .ul li{color:#7c2d12}
+.live .ul li::before{background:#b45309;opacity:.75}
+/* 본인 복습 필기 — 공부하다 헷갈려 찾아본 내용 */
+.mynote{
+  background:#f7f5ff;border:1px solid #cfc4f5;border-left:4px solid #6d28d9;
+  border-radius:var(--radius);padding:12px 15px;margin:12px 0;
+  font-size:13px;line-height:1.85;color:#3b2a6b;
+}
+.mynote::before{
+  content:'📝 내 복습 필기 · 헷갈려서 찾아본 것';display:inline-block;background:#6d28d9;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;margin-bottom:7px;
+}
+.mynote b{color:#2e1065}
+.mynote p + p{margin-top:7px}
+.mynote .ul li{color:#3b2a6b}
+.mynote .ul li::before{background:#6d28d9;opacity:.75}
+.mynote .tbl-wrap{margin:8px 0 4px;background:#fff}
+.mynote table{min-width:0}
+.mynote .fx{background:#fff;margin:9px 0}
+/* 100문제 해설 포인트 */
+.qexp{
+  background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid #16a34a;
+  border-radius:var(--radius);padding:12px 15px;margin:12px 0;font-size:13px;line-height:1.8;color:#14532d;
+}
+.qexp::before{
+  content:'✅ 100문제 해설에서 짚어 준 것';display:inline-block;background:#16a34a;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;margin-bottom:7px;
+}
+.qexp b{color:#14532d}
+.qexp .ul li{color:#166534}
+.qexp .ul li::before{background:#16a34a;opacity:.8}
+.fml{
+  display:block;background:#eef2fb;border:1px solid #dbe3f5;border-radius:8px;
+  padding:9px 12px;margin:8px 0;font-size:13px;color:#1b3f8b;text-align:center;
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;overflow-x:auto;white-space:nowrap;
+}
+
+/* 계산으로 채운 수업시간 도식 (SVG) — 좁은 화면에서는 가로 스크롤 */
+.svgfig{padding:11px 11px 9px}
+.svg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svg-scroll svg{display:block;width:100%;min-width:560px;height:auto;font-family:'Noto Sans KR',system-ui,sans-serif}
+.figs > .note-box{margin:0}
+/* 7주차 추가: 심화 · 함정 · 복습 상자 (자연어처리 페이지와 같은 모양) */
+.deep{
+  background:#f7f5ff;border:1px solid #cfc4f5;border-left:4px solid #6d28d9;
+  border-radius:var(--radius);padding:13px 16px;margin:12px 0;
+  font-size:13px;line-height:1.85;color:#3b2a6b;
+}
+.deep::before{
+  content:'🔎 한 걸음 더 — 심화 개념';display:table;background:#6d28d9;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;margin-bottom:8px;
+}
+.deep b{color:#2e1065}
+.deep .ul li{color:#3b2a6b}
+.deep .ul li::before{background:#6d28d9;opacity:.75}
+.deep .tbl-wrap{margin:9px 0 4px;background:#fff}
+.deep pre.code{margin:9px 0}
+.deep .fx{background:#fff;border-color:#d8cdf7;border-left-color:#6d28d9;margin:9px 0}
+.deep .fx-lab{color:#6d28d9}
+.deep .term{background:#ede7ff;color:#5b21b6;border-bottom-color:#6d28d9}
+.deep .term:hover,.deep .term.on{background:#ddd2fb}
+.pit{
+  background:#fff7ed;border:1px solid #f0c48a;border-left:4px solid #b45309;
+  border-radius:var(--radius);padding:12px 15px;margin:12px 0;
+  font-size:12.5px;line-height:1.8;color:#7c2d12;
+}
+.pit::before{
+  content:'⚠ 여기서 갈린다';display:table;background:#b45309;color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;margin-bottom:7px;
+}
+.pit b{color:#7c2d12}
+.pit .ul li{color:#7c2d12}
+.pit .ul li::before{background:#b45309;opacity:.8}
+.pit table{min-width:0}
+.pit .tbl-wrap{margin:8px 0 4px;background:#fff}
+.rv{background:var(--surface);border:1px solid var(--border);border-left:4px solid #0f766e;border-radius:var(--radius);margin:10px 0;overflow:hidden}
+.rv summary{cursor:pointer;list-style:none;padding:12px 15px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.6;display:flex;gap:9px;align-items:baseline}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary i{font-style:normal;flex:none;font-size:11px;font-weight:800;color:#fff;background:#0f766e;border-radius:999px;padding:1px 8px}
+.rv summary::after{content:'답 보기 ▾';margin-left:auto;flex:none;font-size:11px;font-weight:700;color:#0f766e}
+.rv[open] summary::after{content:'접기 ▴'}
+.rv .ans{border-top:1px dashed #99e0d6;background:#f0fdfa;padding:12px 15px;font-size:13px;line-height:1.85;color:#134e4a}
+.rv .ans b{color:#0f3d3a}
+.rv .ans .ul li{color:#134e4a}
+.rv .ans .tbl-wrap{background:#fff;margin:8px 0}
+.rv .ans table{min-width:0}
+.rv .ans pre.code{margin:8px 0}
+.rv .one{display:block;background:#fff;border:1px solid #99e0d6;border-radius:7px;padding:7px 11px;margin-bottom:8px;font-weight:700;color:#0f3d3a}
+
+/* 13주차 개정: 기말 공지 · 업샘플링 격자 · 연대기 색 */
+.exam{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#fff7ed;border:1px solid #fdba74;border-left:5px solid #ea580c;border-radius:var(--radius);padding:12px 16px;margin:0 0 16px;font-size:13.5px;color:#7c2d12}
+.exam b{color:#9a3412}
+.exam .ex-t{font-weight:800;color:#c2410c}
+.upc{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:12px 0 4px}
+.upc .ug{display:grid;gap:3px}
+.upc .ug i{font-style:normal;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border-radius:5px;border:1px solid rgba(0,0,0,.08)}
+.upc .u1{background:#dbeafe;color:#1e3a8a}.upc .u2{background:#dcfce7;color:#14532d}.upc .u3{background:#ffedd5;color:#7c2d12}.upc .u4{background:#ede9fe;color:#4c1d95}
+.upc .arr{font-size:12px;color:var(--muted);text-align:center;line-height:1.4}
+.upc .arr b{display:block;font-size:20px;color:var(--accent)}
+.upc figcaption,.upc .cap{font-size:11.5px;color:var(--muted);text-align:center;margin-top:5px}
+.upc-card{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--radius);padding:12px 15px;margin:10px 0}
+.upc-card h4{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.tlx.f-vae .tl-era b{color:#2563eb}.tlx.f-vae .tl-era::after{background:#2563eb}
+.tlx.f-gan .tl-era b{color:#ea580c}.tlx.f-gan .tl-era::after{background:#ea580c}
+.tlx.f-dif .tl-era b{color:#16a34a}.tlx.f-dif .tl-era::after{background:#16a34a}
+.tlx.f-mm .tl-era b{color:#7c3aed}.tlx.f-mm .tl-era::after{background:#7c3aed}
+.tl-tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.tg-vae{background:#dbeafe;color:#1e3a8a}.tg-gan{background:#ffedd5;color:#7c2d12}.tg-dif{background:#dcfce7;color:#14532d}.tg-mm{background:#ede9fe;color:#4c1d95}
+.tl-era-band{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin:10px 0 0 86px;padding:3px 0;border-bottom:1px dashed var(--border)}
+@media(max-width:440px){.tl-era-band{margin-left:70px}}
+
+</style>
+</head>
+<body id="top">
+
+<nav class="tab-bar" id="tabbar">
+  <a href="#map">한눈에 보기</a>
+  <a href="#docs">강의자료</a>
+  <a href="#detect">14.1 객체 검출이란</a>
+  <a href="#frame">14.2 프레임워크 · 지표</a>
+  <a href="#rcnn">14.3 R-CNN · Fast R-CNN</a>
+  <a href="#faster">14.4 Faster R-CNN · 2단계</a>
+  <a href="#ssd">14.5 단일 단계 · SSD</a>
+  <a href="#gentext">14.6 생성형 AI · 자연어 처리</a>
+  <a href="#llm">14.7 GPT · LLM 텍스트 생성</a>
+  <a href="#summary">핵심 정리</a>
+  <a href="#next">다음 주</a>
+</nav>
+
+<div class="wrap">
+
+<div class="weeknav">
+  <a href="machine-learning.html" class="plan">← 강의계획서</a>
+  <a href="machine-learning-week11.html">11주차 · 이미지 분류</a>
+  <a href="machine-learning-week12.html">12주차 · 이미지 분할</a>
+  <a href="machine-learning-week13.html">13주차 · 이미지 생성</a>
+  <span class="cur">14주차 · 객체 검출 · 생성형 텍스트</span>
+</div>
+
+<section class="hero">
+  <p class="kicker">14주차 · 2026-2학기</p>
+  <h1>14. 객체 검출과 생성형 텍스트 — 어디에 무엇이 있나, 그리고 다음 단어는 무엇인가</h1>
+  <p>이번 주 자료는 둘이다. <b>생성형 텍스트</b>(23p)는 생성형 AI 중 글을 만드는 쪽 &mdash; 자연어 처리의 역사 · 코퍼스 · <b>단어 임베딩</b> · 응용 분야를 거쳐, <b>GPT-2</b>와 <b>Llama 3</b>가 &lsquo;<b>다음 단어를 반복해서 예측</b>&rsquo;하는 것만으로 답변 · 이야기 · 레시피를 써 내는 모습을 본다. <b>객체 검출</b>(43p)은 이미지 분류에서 한 걸음 더 나가 물체마다 <b>경계 박스 (x, y, w, h)</b>와 클래스를 함께 맞히는 과업이다. 일반 프레임워크(영역 제안 → 특징 추출 · 예측 → <b>비 최대 억제</b> → 평가 지표), 2단계 탐지기 <b>R-CNN → Fast R-CNN → Faster R-CNN</b>(50초 → 2초 → 0.2초), 단일 단계 탐지기 <b>SSD</b>와 자율주행 실습 흐름까지 다룬다.</p>
+  <div class="chips"><span class="chip">최승호 교수</span><span class="chip">교안 &lsquo;생성형 AI 텍스트&rsquo; 23p</span><span class="chip">교안 &lsquo;객체 검출&rsquo; 43p</span><span class="chip">100문제 14.1~14.7</span><span class="chip">단어 임베딩 · GPT-2 · Llama 3</span><span class="chip">ROI · NMS · mAP · FPS</span><span class="chip">R-CNN 계열 · SSD</span></div>
+</section>
+
+<div class="exam" id="exam"><span class="ex-t">📅 기말고사</span><span><b>12월 10일(목)</b> 예정</span><span>시험 범위 <b>9~14주차</b> &mdash; 이번 주가 마지막 범위</span></div>
+<div class="legend">
+  <p class="legend-t">내용이 어디에서 왔는지 <b>뱃지</b>로 구분했습니다</p>
+  <i><span class="bdg bdg-gyo">교안</span><span>교수님 슬라이드에 있는 내용</span></i>
+  <i><span class="bdg bdg-plus">보충설명</span><span>교안에 없거나 짧게 지나간 부분을 따로 풀어 쓴 내용 &mdash; 직접 계산한 숫자 예 · 그림 읽는 법</span></i>
+  <p class="legend-t2"><b>슬라이드를 누르면</b> 크게 볼 수 있고(← → 로 넘기기), <span class="hi">노란 형광펜</span>은 꼭 기억할 문장, 빨간 줄 상자(정정 · 주의)는 교안 문장과 실제가 다른 곳이다.</p>
+</div>
+
+<section class="sec" id="map">
+  <div class="sec-head"><span class="sec-badge">MAP</span><h2 class="sec-title">한눈에 보기<small>위치 + 클래스 → 프레임워크 → 2단계(R-CNN 계열) → 1단계(SSD) · 생성형 AI → 임베딩 → LLM</small></h2></div>
+
+<div class="oneline">
+  <p><b>이번 주 한 줄 요약</b></p>
+  <ul class="ul">
+    <li><b>생성형 AI</b> = 텍스트 · 이미지 · 오디오를 <b>생성</b>하는 AI. 자연어 처리는 <b>규칙 기반</b> &rarr; 1980년대부터 <b>머신러닝</b> &rarr; 오늘날 <b>딥러닝</b>. 학습 데이터는 <b>코퍼스(말뭉치)</b>, 품질이 성능을 좌우한다</li>
+    <li><b>단어 임베딩</b>: <span class="hi">Word &rarr; Integer &rarr; Lookup Table &rarr; Embedding vector</span>. 임베딩 층의 표는 가중치처럼 학습되고, 비슷한 단어는 가까이 놓인다(성별 · 시제 · 국가-수도)</li>
+    <li><b>GPT-2</b> = 15억 매개 변수 트랜스포머, 40GB · 8백만 웹페이지로 &lsquo;<b>이전 단어가 모두 주어지면 다음 단어 예측</b>&rsquo;. <b>Llama 3</b>도 지도 학습(A &rarr; B)으로 다음 단어를 <b>반복</b> 예측 &rarr; 답변 · 작문 · 정보 찾기. 단, 그럴듯한 거짓도 만든다</li>
+    <li><b>객체 검출</b> = 위치 특정(경계 박스 (x, y, w, h), x · y는 <b>중심점</b>) + 분류. 분류는 확률만, 탐지는 <b>박스 좌표 + 클래스</b></li>
+    <li>프레임워크 4요소: <b>영역 제안</b>(ROI, 물체 존재 확신도) &rarr; <b>특징 추출 · 예측</b>(박스 회귀 + 소프트맥스) &rarr; <b>비 최대 억제</b>(물체당 박스 하나) &rarr; <b>평가 지표</b>(mAP · IoU · PR curve · FPS)</li>
+    <li><b>R-CNN</b>(2014): 선택적 탐색 ROI마다 CNN &rarr; SVM 분류 + 박스 회귀, 느리고 다단계. <b>Fast R-CNN</b>(2015): 전체 이미지에 CNN 한 번 + ROI 풀링 + 소프트맥스, 손실 = 분류 + 회귀. <b>Faster R-CNN</b>: 선택적 탐색 대신 <b>RPN</b>(앵커 박스) &rarr; 50초 → 2초 → 0.2초</li>
+    <li><b>2단계</b>(ROI 추출 → 분류) vs <b>단일 단계</b>(SSD · YOLO, 모든 위치를 한 번에): 단일 단계가 <span class="hi">정확도는 조금 낮고 속도는 훨씬 빠르다</span>. SSD = 기본 신경망(VGG16) + 다중 스케일 특징층 + NMS, 박스마다 4 + 1 + C개 출력</li>
+  </ul>
+</div>
+<div class="mapgrid">
+  <a href="#detect"><b>14.1 객체 검출의 정의와 분야</b><span>위치 특정 + 분류 · 분류 vs 탐지 비교표 · (x, y, w, h) · 자율주행 · 로봇 · 보안</span></a>
+  <a href="#frame"><b>14.2 프레임워크와 평가 지표</b><span>영역 제안 · ROI · objectness · 박스 회귀 · 소프트맥스 · NMS 4단계 · mAP · IoU · FPS</span></a>
+  <a href="#rcnn"><b>14.3 R-CNN과 Fast R-CNN</b><span>4개 모듈 · 학습 순서 · 단점 · 전체 이미지 CNN · ROI 풀링 · 다중 과업 손실 K+1</span></a>
+  <a href="#faster"><b>14.4 Faster R-CNN과 2단계 탐지기</b><span>RPN · 앵커 박스 2k · 4k · 발전 비교표 50 → 2 → 0.2초 · 2 stage</span></a>
+  <a href="#ssd"><b>14.5 단일 단계 탐지기 SSD · 실습</b><span>영역 제안 생략 · VGG16 · 다중 스케일 · 4 + 1 + C · 자율주행 SSD 실습 6단계 · 결론</span></a>
+  <a href="#gentext"><b>14.6 생성형 AI와 자연어 처리 기초</b><span>챗봇 · 역사 · NLU / NLG · 코퍼스 · 단어 임베딩 · great = 1,918 · 응용 분야</span></a>
+  <a href="#llm"><b>14.7 GPT와 LLM 텍스트 생성</b><span>GPT-2 15억 · 40GB · 다음 단어 예측 · Llama 3 출력 4가지 · 웹 검색 vs LLM · 학습정리</span></a>
+</div>
+
+<div class="pit" id="srcmap"><b>교안이 둘이다 &mdash; 무엇이 어디로 갔나</b>
+<p>100문제는 <b>객체 검출</b>(14.1~14.5)을 앞에, <b>생성형 텍스트</b>(14.6 · 14.7)를 뒤에 묶었다. 이 페이지의 절 번호도 100문제를 따른다. 생성형 텍스트부터 읽으려면 <a href="#gentext">14.6</a>으로 바로 가면 된다.</p>
+<div class="tbl-wrap"><table>
+  <thead><tr><th>자료</th><th>교안 표지 · 쪽</th><th>100문제</th><th>이 페이지</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="5">14주차_딥러닝_객체검출.pdf (43p)</td><td>객체 검출 정의 · 비교 · 응용 (2~6p)</td><td>14.1 (11문항)</td><td><a href="#detect">14.1</a></td></tr>
+    <tr><td>일반 프레임워크 · NMS · 평가 지표 (7~13p)</td><td>14.2 (14문항)</td><td><a href="#frame">14.2</a></td></tr>
+    <tr><td>R-CNN · Fast R-CNN (14~22p)</td><td>14.3 (20문항)</td><td><a href="#rcnn">14.3</a></td></tr>
+    <tr><td>Fast R-CNN 단점 · Faster R-CNN · 2 stage (23~27p)</td><td>14.4 (9문항)</td><td><a href="#faster">14.4</a></td></tr>
+    <tr><td>단일 단계 · SSD · 자율주행 실습 · 결론 (28~42p)</td><td>14.5 (9문항)</td><td><a href="#ssd">14.5</a></td></tr>
+    <tr><td rowspan="2">생성형텍스트.pdf (23p, 표지 &lsquo;01 생성형 AI 텍스트&rsquo;)</td><td>생성형 AI · 자연어 처리 · 코퍼스 · 임베딩 · 응용 (2~12p)</td><td>14.6 (20문항)</td><td><a href="#gentext">14.6</a></td></tr>
+    <tr><td>GPT-2 · LLM · Llama 3 출력 예시 · 학습정리 (13~20p)</td><td>14.7 (17문항)</td><td><a href="#llm">14.7</a></td></tr>
+    <tr><td>14주차_딥러닝 객체 검출모델_실습 (YOLOv8 · KerasCV)</td><td>&mdash;</td><td>&mdash;</td><td>실습은 따로 정리한다</td></tr>
+  </tbody>
+</table></div>
+</div>
+</section>
+
+<section class="sec" id="docs">
+  <div class="sec-head"><span class="sec-badge">DOC</span><h2 class="sec-title">14주차 강의자료<small>제목을 누르면 앱 실행 없이 화면에서 바로 열립니다</small></h2></div>
+<div class="docs">
+  <div class="doc">
+    <div class="doc-ico"><span>✍️</span>PDF</div>
+    <div class="doc-main">
+      <a class="doc-open" href="pdf-viewer.html?doc=ml-w14-gentext">생성형 AI 텍스트</a>
+      <p>생성형 AI · 챗봇 · 자연어 처리 역사 · 코퍼스 · 단어 임베딩 · 응용 분야 · GPT-2 · 스케일링 · Llama 3 텍스트 생성 · 정보 찾기 · 작문 파트너 · 웹 검색 vs LLM · <b>23페이지</b></p>
+    </div>
+    <a class="doc-dl" href="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/week14-gentext.pdf" download="기계학습특론_14주차_생성형텍스트.pdf">⬇ 다운로드</a>
+  </div>
+  <div class="doc">
+    <div class="doc-ico"><span>📘</span>PDF</div>
+    <div class="doc-main">
+      <a class="doc-open" href="pdf-viewer.html?doc=ml-w14-detection">객체 검출</a>
+      <p>분류 vs 탐지 · 영역 제안 · 특징 추출 · 비 최대 억제 · 평가 지표 · R-CNN · Fast R-CNN · Faster R-CNN · RPN · SSD · 자율주행 SSD 실습 · 결론 · <b>43페이지</b></p>
+    </div>
+    <a class="doc-dl" href="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/week14-detection.pdf" download="기계학습특론_14주차_딥러닝_객체검출.pdf">⬇ 다운로드</a>
+  </div>
+  <div class="doc">
+    <div class="doc-ico"><span>📝</span>HTML</div>
+    <div class="doc-main">
+      <a class="doc-open" href="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/week14-quiz100.html" target="_blank" rel="noopener">14주차 객체 검출 · 생성형 텍스트 100문제 ↗</a>
+      <p>브라우저에서 바로 푸는 문제지 · 절별 문제는 아래 각 절 제목 옆 버튼으로도 열립니다 · <b>14.3 R-CNN · Fast R-CNN과 14.6 생성형 AI가 20문항씩으로 가장 많습니다</b></p>
+    </div>
+    <a class="doc-dl" href="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/week14-quiz100.html" download="기계학습특론_14주차_객체검출_생성형텍스트_100문제.html">⬇ 다운로드</a>
+  </div>
+  <div class="doc">
+    <div class="doc-ico"><span>✨</span>Claude</div>
+    <div class="doc-main">
+      <a class="doc-open" href="https://claude.ai/artifact/C2vBtb8BQo2a68XDRXry6Y" target="_blank" rel="noopener">100문제 Claude 버전 ↗</a>
+      <p>폰 · 태블릿 · PC 어디서 풀어도 진행이 이어진다(Claude 계정 동기화) · 해설 아래 <b>📘 개념 바로가기</b>로 이 페이지의 해당 상자로 연결 · 북마크 · 단원 접기 · 결과 화면은 원본 문제지와 같다</p>
+    </div>
+    <a class="doc-dl" href="https://claude.ai/artifact/C2vBtb8BQo2a68XDRXry6Y" target="_blank" rel="noopener">열기 ↗</a>
+  </div>
+</div>
+</section>
+
+<!-- ===================== 14.1 ===================== -->
+<section class="sec" id="detect">
+  <div class="sec-head"><span class="sec-badge">14.1</span><h2 class="sec-title">객체 검출의 정의와 응용 분야<small>교안 &lsquo;객체 검출&rsquo; 2~6p</small></h2></div>
+<div class="deck">
+  <div class="deck-h">교안 &lsquo;객체 검출&rsquo; 슬라이드 모아보기 <span>2p · 3p · 4p · 5p · 6p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-02.jpg" alt="교안 2p — 학습 목표"><figcaption><b>2p</b> 학습 목표</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-03.jpg" alt="교안 3p — 객체 검출의 정의"><figcaption><b>3p</b> 객체 검출의 정의</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-04.jpg" alt="교안 4p — 분류 vs 탐지 그림"><figcaption><b>4p</b> 분류 vs 탐지 그림</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-05.jpg" alt="교안 5p — 분류 vs 탐지 비교표"><figcaption><b>5p</b> 분류 vs 탐지 비교표</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-06.jpg" alt="교안 6p — 응용 분야"><figcaption><b>6p</b> 응용 분야</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt gyo" id="od-def">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>객체 검출 = 위치 특정 + 분류 (2 · 3p)</h3>
+  <p>학습 목표는 <b>객체 검출에 대해 알아본다</b>. 이미지 위에서 <b>대상의 위치를 특정해야 할 때</b> 쓰는 것이 <b>Object detection(객체 검출 · 사물 탐지)</b>이다. 두 가지 분야로 정의한다.</p>
+  <ul class="ul">
+    <li><span class="hi">① 물체의 이미지 내 <b>위치를 특정</b>하는 것 ② 각 물체를 <b>분류</b>하는 것</span></li>
+    <li>결과는 물체의 영역을 나타내는 <b>박스</b>와 함께, 그 영역에 있는 <b>물체의 종류</b>를 표시하는 형태다</li>
+    <li>이미지의 카테고리만 맞히면 되는 이미지 분류와 달리, 대상의 위치를 나타내는 <b>박스의 좌표를 함께 예측</b>해야 한다</li>
+  </ul>
+</div>
+
+<div class="pt gyo" id="cls-vs-det">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>이미지 분류 vs 사물 탐지 (4 · 5p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>이미지 분류</th><th>사물 탐지</th></tr></thead>
+    <tbody>
+      <tr><td>목표</td><td>이미지에 있는 (하나뿐인) 대상의 클래스를 예측</td><td>이미지에 있는 (하나 이상의) 대상의 <b>위치</b>를 나타내는 박스와 각 물체의 <b>클래스</b>를 예측</td></tr>
+      <tr><td>입력</td><td><b>하나</b>의 대상이 있는 이미지</td><td><b>하나 이상</b>의 대상이 있는 이미지</td></tr>
+      <tr><td>출력</td><td>클래스 레이블(고양이, 개 등)</td><td>각 대상의 위치를 특정하는 <b>경계 박스(좌표)</b>와 해당 물체의 클래스 레이블</td></tr>
+      <tr><td>출력 예</td><td>각 클래스에 속할 확률 &mdash; <b>고양이 84%</b></td><td>box1의 좌표 (x, y, w, h)와 클래스에 속할 확률, box2의 좌표와 확률 &hellip;</td></tr>
+    </tbody>
+  </table></div>
+  <p>교안 4p 그림: 왼쪽은 고양이 한 마리 사진 &rarr; &lsquo;고양이&rsquo;, 오른쪽은 고양이 두 마리 · 오리 · 개가 있는 사진 &rarr; 네 물체 각각에 박스와 레이블(&lsquo;고양이, 고양이, 오리, 개&rsquo;).</p>
+</div>
+
+<div class="pt plus" id="box-format">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>(x, y, w, h)는 중심점 기준이다 &mdash; 숫자로 바꿔 보기</h3>
+  <p>교안은 경계 박스를 튜플 <b>(x, y, w, h)</b>로 쓰고 <span class="hi"><b>x, y = 박스의 중심점</b>, w, h = 너비와 높이</span>라고 한다(10 · 16p). 왼쪽 위 꼭짓점이 아니다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>표기</th><th>같은 박스</th><th>바꾸는 법</th></tr></thead>
+    <tbody>
+      <tr><td>중심 (x, y, w, h)</td><td>(150, 100, 80, 60)</td><td>&mdash;</td></tr>
+      <tr><td>모서리 (x₁, y₁, x₂, y₂)</td><td>(110, 70, 190, 130)</td><td>x₁ = x − w/2 = 150 − 40, y₁ = y − h/2 = 100 − 30, x₂ = x + w/2, y₂ = y + h/2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fx-note">박스 하나에 숫자 <b>4개</b> &mdash; 그래서 박스 회귀의 출력은 &lsquo;4개의 실수값&rsquo;(18p), RPN은 앵커마다 4k, SSD는 박스마다 4개다. 라이브러리마다 표기가 다르니(KerasCV는 <code>bounding_box_format="xyxy"</code> 등) 데이터를 넣을 때 꼭 확인한다.</p>
+</div>
+
+<div class="pt gyo" id="od-apps">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>사물 탐지 응용 분야 (6p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>분야</th><th>무엇을 찾나</th></tr></thead>
+    <tbody>
+      <tr><td><b>자율주행차</b></td><td>주변 영상에서 가까이 있는 <b>차량 · 보행자 · 도로 및 장애물의 위치</b>를 인식</td></tr>
+      <tr><td><b>로봇</b></td><td><b>필요로 하는 대상</b>을 찾기 위해</td></tr>
+      <tr><td><b>보안</b></td><td><b>침입자나 폭탄</b> 등 비정상적인 대상을 발견</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fx-note">12주차 <a class="ext" href="machine-learning-week12.html#inst">인스턴스 분할</a>은 박스 대신 <b>픽셀 단위 마스크</b>까지 그린다 &mdash; 분류(무엇) &lt; 탐지(무엇 + 어디, 박스) &lt; 분할(무엇 + 어디, 픽셀) 순으로 자세해진다.</p>
+</div>
+</section>
+
+<!-- ===================== 14.2 ===================== -->
+<section class="sec" id="frame">
+  <div class="sec-head"><span class="sec-badge">14.2</span><h2 class="sec-title">사물 탐지 프레임워크와 평가 지표<small>교안 7~13p</small></h2></div>
+<div class="deck">
+  <div class="deck-h">교안 &lsquo;객체 검출&rsquo; 슬라이드 모아보기 <span>7p · 8p · 9p · 10p · 11p · 12p · 13p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-07.jpg" alt="교안 7p — 프레임워크 4요소"><figcaption><b>7p</b> 프레임워크 4요소</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-08.jpg" alt="교안 8p — 영역 제안 · ROI"><figcaption><b>8p</b> 영역 제안 · ROI</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-09.jpg" alt="교안 9p — 물체 존재 확신도"><figcaption><b>9p</b> 물체 존재 확신도</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-10.jpg" alt="교안 10p — 특징 추출 · 예측"><figcaption><b>10p</b> 특징 추출 · 예측</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-11.jpg" alt="교안 11p — 한 사물에 여러 박스"><figcaption><b>11p</b> 한 사물에 여러 박스</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-12.jpg" alt="교안 12p — 비 최대 억제 4단계"><figcaption><b>12p</b> 비 최대 억제 4단계</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-13.jpg" alt="교안 13p — 평가 지표 · FPS"><figcaption><b>13p</b> 평가 지표 · FPS</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt gyo" id="od-frame">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>사물 탐지 프레임워크의 4요소 (7p)</h3>
+  <p>딥러닝 시스템이 사물 탐지를 어떻게 하는지, 탐지 성능을 어떤 지표로 평가하는지를 본다.</p>
+  <div class="flow">
+    <div class="fl"><b>① 영역 제안 (region proposal)</b><span>물체가 있을 법한 영역(ROI)을 고른다</span></div>
+    <div class="fl"><b>② 특징 추출 및 예측</b><span>영역마다 박스 좌표 + 클래스 확률</span></div>
+    <div class="fl"><b>③ 비 최대 억제 (non-maximum suppression)</b><span>같은 물체의 중복 박스를 하나로</span></div>
+    <div class="fl"><b>④ 평가 지표</b><span>mAP · PR curve · IoU · FPS</span></div>
+  </div>
+</div>
+
+<div class="pt gyo" id="roi">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>영역 제안 &mdash; ROI와 물체 존재 확신도 (8 · 9p)</h3>
+  <ul class="ul">
+    <li>영역 제안 = 이미지 안에서 시스템이 처리할 영역인 <b>ROI(Region of Interest)</b>를 제안하는 딥러닝 모델 혹은 알고리즘</li>
+    <li><span class="hi">ROI = 이미지 내 <b>물체가 존재할 것이라 예상되는 영역</b></span></li>
+    <li>이 컴포넌트는 각각 <b>물체 존재 확신도(objectness score)</b>가 매겨진 <b>많은 수의 박스</b>를 출력하고, 그중 확신도가 높은 박스만 다음 처리로 넘긴다</li>
+    <li>영역 제안 방법의 예: <b>선택적 탐색 알고리즘(selective search)</b></li>
+  </ul>
+  <p id="objectness">9p 그림(셰퍼드 두 마리): <b>확신도가 높은 영역은 물체를 포함하고 있을 확률이 높고</b>, 확신도가 낮은 영역은 <b>배경</b>일 확률이 높다.</p>
+  <p class="fx-note">교안은 같은 알고리즘을 &lsquo;선택적 탐색&rsquo;(8 · 15p)과 &lsquo;선택적 탐지&rsquo;(21 · 23p)로 섞어 쓴다 &mdash; 둘 다 selective search다. 색 · 질감이 비슷한 작은 영역을 계속 합쳐 가며 물체 후보를 약 2,000개 만든다.</p>
+</div>
+
+<div class="pt gyo" id="feat-pred">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>특징 추출 및 예측 &mdash; 박스 회귀 + 클래스 (10 · 11p)</h3>
+  <p>각 박스 영역의 <b>시각적 특징</b>을 추출하고, 그 특징으로 물체가 있는지와 클래스를 판단한다. 물체를 포함했을 가능성이 높은 모든 영역을 신경망이 분석해 <b>영역마다 두 가지</b>를 예측한다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>예측</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td><b>경계 박스 예측</b></td><td>물체를 감싸는 박스의 좌표 &mdash; 튜플 (x, y, w, h), x · y는 <b>중심점</b>, w · h는 너비 · 높이</td></tr>
+      <tr><td><b>클래스 예측</b></td><td>해당 영역의 물체가 각 클래스에 속할 확률을 내는 <b>소프트맥스 함수</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>11p: 그 결과 <b>사물 1개에 여러 개의 경계 박스</b>가 예측된다. 같은 사물을 포함하는 여러 박스를 사물을 가장 잘 포함하는 박스로 <b>통합</b>해야 한다 &rarr; 다음 단계 NMS.</p>
+</div>
+
+<div class="pt gyo" id="nms">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>비 최대 억제(NMS) &mdash; 물체 하나에 박스 하나 (12p)</h3>
+  <p>모델은 같은 물체에 대해 <b>복수의 박스</b>를 찾았을 가능성이 높다. <span class="hi">NMS는 같은 물체에 대한 <b>중복 박스를 탐지 · 통합</b>해 <b>물체 하나마다 박스 하나</b>만 남긴다.</span></p>
+  <div class="flow">
+    <div class="fl"><b>1. 신뢰 임계값 미달 박스 폐기</b><span>예측 확률 &lt; confidence threshold (임계값은 수정 가능)</span></div>
+    <div class="fl"><b>2. 남은 박스 중 예측 확률이 가장 높은 것 선택</b><span>하나씩 살펴본다</span></div>
+    <div class="fl"><b>3. 선택된 박스와 예측 클래스가 같은 박스의 중복 영역 계산</b><span>클래스가 다르면 같은 물체로 보지 않는다</span></div>
+    <div class="fl"><b>4. 중첩률 기준으로 박스 배제</b><span>NMS 임계값과 비교</span></div>
+  </div>
+  <div class="fix"><b>정정 · 주의</b> 교안 4단계는 &ldquo;중첩률이 NMS 임계값에 <b>미치지 못하는</b> 박스를 배제&rdquo;라고 적었지만, 실제 NMS는 반대다. 선택된 박스와 <b>많이 겹치는</b>(IoU가 임계값 <b>이상</b>인) 박스가 &lsquo;같은 물체를 또 잡은 중복&rsquo;이라 지우고, 적게 겹치는 박스는 <b>다른 물체</b>일 수 있으니 남긴다. 아래 숫자 예를 보면 바로 보인다. 시험 문항(21번)은 교안의 순서(폐기 → 선택 → 중복 계산 → 배제)를 묻는다.</div>
+</div>
+
+<div class="pt plus" id="nms-num">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>NMS를 숫자로 한 번 돌려 보기</h3>
+  <p>개 두 마리 사진에서 &lsquo;개&rsquo; 클래스 박스 4개가 나왔다. 신뢰 임계값 0.5, NMS(IoU) 임계값 0.5.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>박스</th><th>확률</th><th>A와의 IoU</th><th>처리</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>0.92</td><td>&mdash;</td><td>2단계: 가장 높다 &rarr; <b>선택(남김)</b></td></tr>
+      <tr><td>B</td><td>0.85</td><td>0.70</td><td>0.70 ≥ 0.5 &rarr; A와 같은 개를 또 잡았다 &rarr; <b>삭제</b></td></tr>
+      <tr><td>D</td><td>0.80</td><td>0.05</td><td>0.05 &lt; 0.5 &rarr; 다른 개 &rarr; 남겨 두고 다음 차례에 <b>선택</b></td></tr>
+      <tr><td>C</td><td>0.40</td><td>&mdash;</td><td>1단계: 0.40 &lt; 0.5 &rarr; 처음부터 <b>폐기</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>결과: <b>A, D</b> &mdash; 개 두 마리에 박스 하나씩. 남은 박스가 없을 때까지 2~4단계를 반복한다. IoU 임계값을 너무 낮추면(예: 0.03) 옆에 붙어 있는 다른 개 D까지 지워진다.</p>
+</div>
+
+<div class="pt gyo" id="metrics">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>평가 지표 &mdash; 정확도는 mAP, 속도는 FPS (13p)</h3>
+  <ul class="ul">
+    <li>이미지 분류의 정확도 · 정밀도 · 재현율처럼 사물 탐지에도 고유의 지표가 있다: <b>mAP, PR curve, IOU, 초당 프레임 수(FPS), auc</b></li>
+    <li><b>초당 프레임 수(FPS)</b> = 탐지 <b>속도</b>의 평가 지표</li>
+    <li>보고 형식: <span class="hi">&lsquo;신경망 X는 <b>Z FPS</b>의 속도에서 <b>mAP Y%</b>를 달성&rsquo;</span> &mdash; X 신경망 종류, Y mAP 값, Z 초당 프레임 수</li>
+  </ul>
+</div>
+
+<div class="pt plus" id="iou-num">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>IoU와 mAP를 숫자로</h3>
+  <p><b>IoU(Intersection over Union)</b> = 두 박스가 겹친 넓이 ÷ 합친 넓이. 0이면 안 겹침, 1이면 완전히 같다.</p>
+  <div class="tex-d">\text{IoU}=\frac{|A\cap B|}{|A\cup B|}</div>
+  <p>예: A = 모서리 (0, 0)~(4, 4), B = (2, 2)~(6, 6). 각각 넓이 16, 겹친 부분 (2~4)×(2~4) = <b>4</b>, 합친 넓이 16 + 16 − 4 = <b>28</b> &rarr; IoU = 4/28 ≈ <b>0.14</b>. 같은 크기 박스가 한 변의 절반씩 어긋나도 IoU는 0.5에 한참 못 미친다.</p>
+  <ul class="ul">
+    <li><b>정답 판정</b>: 예측 박스와 정답 박스의 IoU가 기준(PASCAL VOC는 0.5) 이상이고 클래스가 맞으면 TP, 아니면 FP</li>
+    <li><b>AP</b>: 한 클래스에서 확신도 순으로 예측을 늘려 가며 그린 <b>정밀도-재현율(PR) 곡선 아래 넓이</b></li>
+    <li><b>mAP</b>: 클래스별 AP의 <b>평균</b>. 예: 개 0.80, 고양이 0.70, 오리 0.60 &rarr; mAP = 2.10 / 3 = <b>0.70</b>(70%)</li>
+  </ul>
+</div>
+</section>
+
+<!-- ===================== 14.3 ===================== -->
+<section class="sec" id="rcnn">
+  <div class="sec-head"><span class="sec-badge">14.3</span><h2 class="sec-title">R-CNN과 Fast R-CNN<small>교안 14~22p</small></h2></div>
+<div class="deck">
+  <div class="deck-h">교안 &lsquo;객체 검출&rsquo; 슬라이드 모아보기 <span>14p · 15p · 16p · 17p · 18p · 19p · 20p · 21p · 22p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-14.jpg" alt="교안 14p — R-CNN이란"><figcaption><b>14p</b> R-CNN이란</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-15.jpg" alt="교안 15p — R-CNN 구조 (1)"><figcaption><b>15p</b> R-CNN 구조 (1)</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-16.jpg" alt="교안 16p — R-CNN 구조 (2)"><figcaption><b>16p</b> R-CNN 구조 (2)</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-17.jpg" alt="교안 17p — R-CNN 그림"><figcaption><b>17p</b> R-CNN 그림</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-18.jpg" alt="교안 18p — R-CNN 학습 순서"><figcaption><b>18p</b> R-CNN 학습 순서</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-19.jpg" alt="교안 19p — R-CNN 단점 · Fast R-CNN"><figcaption><b>19p</b> R-CNN 단점 · Fast R-CNN</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-20.jpg" alt="교안 20p — Fast R-CNN 구성"><figcaption><b>20p</b> Fast R-CNN 구성</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-21.jpg" alt="교안 21p — Fast R-CNN 세부"><figcaption><b>21p</b> Fast R-CNN 세부</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-22.jpg" alt="교안 22p — 다중 과업 손실"><figcaption><b>22p</b> 다중 과업 손실</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt gyo" id="rcnn-hist">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>영역 기반 합성곱 신경망(R-CNN)이란 (14p)</h3>
+  <ul class="ul">
+    <li><b>R-CNN</b>(Region-based CNN) = <b>2014년 Ross Girshick</b>이 제안. 2015년 <b>Fast R-CNN</b>, 2016년 <b>Faster R-CNN</b>이 나왔고 이후에도 연구가 이어졌다</li>
+    <li>영역 기반 신경망 중 <b>가장 기본적인 구조</b> &mdash; 모든 다중 물체 인식 알고리즘의 동작을 이해하는 밑바탕</li>
+    <li><span class="hi">합성곱 신경망이 물체 인식 및 위치 특정 문제에 <b>대규모로 응용된 최초의 사례</b></span></li>
+  </ul>
+  <div class="fix"><b>연도 주의</b> Faster R-CNN 논문은 2015년(arXiv 6월 · NeurIPS 2015)에 먼저 나왔고, 학술지판(TPAMI)이 2016~2017년이다. 교안은 2016년으로 적었으니 시험(27번)은 교안대로 &lsquo;Fast 2015 · Faster 2016&rsquo;으로 답한다.</div>
+</div>
+
+<div class="pt gyo" id="rcnn-arch">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>R-CNN의 4개 모듈 (15 · 16 · 17p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>모듈</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td><b>ROI 추출기</b> (영역 제안 모듈)</td><td><b>선택적 탐색</b>으로 입력 이미지를 스캔해 <b>얼룩 패턴</b>이 있는 영역을 찾아 ROI를 제안. 제안된 ROI는 <b>고정된 크기</b>로 추출</td></tr>
+      <tr><td><b>특징 추출 모듈</b></td><td><b>사전 학습된 CNN</b>에 ROI 영역을 넣어 특징 추출 &mdash; CNN이 특징 추출 역할</td></tr>
+      <tr><td><b>분류 모듈</b></td><td><b>서포트 벡터 머신(SVM)</b> 등 기존 머신러닝 알고리즘으로 분류기를 학습한 뒤, 추출된 특징으로 물체가 무엇인지 분류</td></tr>
+      <tr><td><b>위치 특정 모듈</b></td><td><b>경계 박스 회귀 모듈</b>(bounding-box regressor) &mdash; 박스의 위치와 크기 (x, y, w, h)를 예측</td></tr>
+    </tbody>
+  </table></div>
+  <p>17p 그림: ① 선택적 탐색으로 ROI 제안 &rarr; ② 제안 영역을 잘라 크기를 맞춰 CNN에 입력 &rarr; ③ 영역마다 CNN으로 특징 추출 &rarr; ④ 영역마다 박스 회귀 + SVM 분류 결과를 전체 예측으로 삼는다. <b>ROI마다 CNN이 따로</b> 돈다는 점이 핵심이다(그림에 CNN 상자가 여러 개).</p>
+</div>
+
+<div class="pt gyo" id="rcnn-train">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>R-CNN의 학습 순서 (18p)</h3>
+  <p><b>ROI 추출기를 제외한</b> 특징 추출 모듈 · 분류 모듈 · 경계 박스 회귀 모듈은 모두 학습이 필요하다(선택적 탐색은 규칙 기반 알고리즘이라 학습할 가중치가 없다).</p>
+  <div class="flow">
+    <div class="fl"><b>① 특징 추출용 CNN 학습</b><span>처음부터 학습해도 되고, 사전 학습된 신경망을 미세 조정해도 된다</span></div>
+    <div class="fl"><b>② SVM 분류기 학습</b><span>CNN 특징을 입력으로</span></div>
+    <div class="fl"><b>③ 경계 박스 회귀 모듈 학습</b><span>출력 = K가지 클래스에 속하는 물체의 박스를 나타내는 <b>4개의 실수값</b></span></div>
+  </div>
+</div>
+
+<div class="pt gyo" id="rcnn-cons">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>R-CNN의 단점 (19p)</h3>
+  <ul class="ul">
+    <li>사물 탐지 <b>속도가 느리다</b> &middot; 학습 과정이 <b>다단계</b> &middot; 학습의 <b>공간 및 시간 복잡도가 높다</b></li>
+    <li>&rarr; 느린 속도와 정확도를 개선하면서 <b>딥러닝만으로 구성되는</b> 방법이 필요하다</li>
+  </ul>
+  <p class="fx-note">왜 느린가: ROI가 약 2,000개면 CNN을 <b>2,000번</b> 돌린다. 겹치는 영역의 특징도 매번 새로 계산한다. 비교표(26p) 기준 이미지 한 장에 <b>50초</b>.</p>
+</div>
+
+<div class="pt gyo" id="fast-idea">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>Fast R-CNN &mdash; 두 가지 설계 수정 (19p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>R-CNN</th><th>Fast R-CNN</th></tr></thead>
+    <tbody>
+      <tr><td>① 순서</td><td>영역 제안 → (영역마다) 특징 추출</td><td><b>특징 추출 모듈을 맨 앞</b>에 &mdash; 전체 입력 이미지를 <b>하나의 CNN</b>으로 한 번 처리하고 그 위에서 영역을 제안</td></tr>
+      <tr><td>② 분류</td><td>SVM(별도 모델)</td><td><b>SVM 대신 CNN에 소프트맥스 층</b> &mdash; 하나의 모듈이 특징 추출 + 사물 분류 두 가지 일</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pt gyo" id="fast-arch">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>Fast R-CNN의 구성요소 (20 · 21p)</h3>
+  <p>특징 추출 모듈(CNN), ROI 추출기, ROI 풀링층, 전결합층, 2개의 출력층으로 구성된다. R-CNN과의 차이: <span class="hi">영역 제안 모듈을 적용하기 <b>전에 전체 이미지에 특징 추출기</b>를 적용</span>한다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>구성요소</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td>특징 추출 모듈</td><td>ConvNet으로 시작해 <b>전체 이미지</b>에서 특징 추출</td></tr>
+      <tr><td>ROI 추출기</td><td>선택적 탐지(탐색) 알고리즘으로 <b>2,000개</b> 영역 제안</td></tr>
+      <tr id="roi-pool"><td><b>ROI 풀링층</b></td><td>특징 맵에서 전결합층에 넣을 <b>고정 크기</b> 영역을 추출 &mdash; ROI에 해당하는 특징을 <b>최대 풀링</b>으로 고정 크기(H×W)로</td></tr>
+      <tr><td>2개의 출력층</td><td>① ROI의 각 클래스 확률을 내는 <b>소프트맥스 층</b> ② ROI와의 차이를 내는 <b>경계 박스 Regression 층</b></td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pt plus" id="roi-pool-num">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>ROI 풀링 &mdash; 크기가 제각각인 영역을 같은 크기로</h3>
+  <p>전결합층은 입력 크기가 정해져 있다. 그런데 ROI는 크고 작다. ROI 풀링은 <b>어떤 ROI든 H×W 칸으로 나눈 뒤 칸마다 최댓값 하나</b>만 뽑아 같은 크기로 만든다.</p>
+  <ul class="ul">
+    <li>특징 맵 위의 ROI가 14×21이고 출력이 7×7이면 &rarr; 한 칸 = 2×3 영역, 칸마다 max &rarr; 7×7</li>
+    <li>ROI가 7×14면 한 칸 = 1×2 영역 &rarr; 역시 7×7. VGG16 기반 Fast R-CNN은 실제로 7×7×512를 전결합층에 넣는다</li>
+  </ul>
+  <p class="fx-note">R-CNN은 원본 이미지 조각을 고정 크기로 <b>잘라 늘린</b> 뒤 CNN에 넣었고(15p &lsquo;고정된 크기로 추출&rsquo;), Fast R-CNN은 CNN을 한 번 돌린 <b>특징 맵</b>에서 영역을 고정 크기로 <b>풀링</b>한다. 이 차이가 속도 25배의 핵심이다.</p>
+</div>
+
+<div class="pt gyo" id="multitask">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>다중 과업 손실 함수 (22p)</h3>
+  <p>Fast R-CNN은 클래스 분류와 박스 위치 · 크기를 <b>함께 학습하는 완결된 신경망</b>이라, 손실도 둘을 함께 다루는 <b>multi-task loss</b>여야 한다.</p>
+  <ul class="ul">
+    <li><b>분류 로스</b>: 첫 번째 출력 = ROI마다 <span class="hi"><b>K+1개 카테고리</b>에 대한 이산 확률 분포(추가된 하나는 <b>배경</b>)</span></li>
+    <li><b>회귀 로스</b>: 두 번째 출력 = <b>K가지 클래스</b>에 대한 경계 박스 값</li>
+    <li><b>전체 손실 = 분류 로스 + 회귀 로스</b></li>
+  </ul>
+  <div class="tex-d">L=L_{\text{cls}}(p,u)+\lambda\,[u\ge 1]\,L_{\text{loc}}(t^{u},v)</div>
+  <p class="fx-note">숫자로: PASCAL VOC는 K = 20 &rarr; 소프트맥스 출력 <b>21개</b>(배경 포함), 박스 출력 4 × 20 = <b>80개</b>. 정답이 배경(u = 0)인 ROI는 맞힐 박스가 없으니 <span class="tex">[u\ge1]=0</span>으로 회귀 로스를 끈다. 원 논문은 회귀에 smooth L1을 쓰고 λ = 1이다.</p>
+</div>
+</section>
+
+<!-- ===================== 14.4 ===================== -->
+<section class="sec" id="faster">
+  <div class="sec-head"><span class="sec-badge">14.4</span><h2 class="sec-title">Faster R-CNN과 2단계 탐지기<small>교안 23~27p</small></h2></div>
+<div class="deck">
+  <div class="deck-h">교안 &lsquo;객체 검출&rsquo; 슬라이드 모아보기 <span>23p · 24p · 25p · 26p · 27p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-23.jpg" alt="교안 23p — Fast 단점 · Faster R-CNN"><figcaption><b>23p</b> Fast 단점 · Faster R-CNN</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-24.jpg" alt="교안 24p — Faster R-CNN 구조"><figcaption><b>24p</b> Faster R-CNN 구조</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-25.jpg" alt="교안 25p — RPN 세부"><figcaption><b>25p</b> RPN 세부</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-26.jpg" alt="교안 26p — 발전 과정 비교표"><figcaption><b>26p</b> 발전 과정 비교표</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-27.jpg" alt="교안 27p — 2 stage 탐지기"><figcaption><b>27p</b> 2 stage 탐지기</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt gyo" id="fast-cons">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>Fast R-CNN의 단점 → Faster R-CNN (23p)</h3>
+  <ul class="ul">
+    <li>Fast R-CNN은 성능 측정 시점에서는 매우 빠르지만, 영역 제안을 만드는 <b>선택적 탐지 알고리즘이 여전히 느리고 별도의 모델</b>에 들어 있다</li>
+    <li><b>Faster R-CNN</b> = 딥러닝만으로 완결된 물체 인식 시스템. <span class="hi">선택적 탐지 대신 <b>영역 제안 신경망(RPN)</b>을 도입해 영역 제안 과정을 <b>학습 과정에 포함</b></span>. 예측된 영역 제안은 ROI 풀링층으로 재구성되어 분류와 박스 예측에 쓰인다</li>
+    <li>두 개선 모두 <b>영역 제안 수를 줄여</b> 성능 측정 시점의 연산량을 줄이고 <b>실시간에 가까운</b> 처리로 최고 성능을 얻었다</li>
+  </ul>
+</div>
+
+<div class="pt gyo" id="faster-arch">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>Faster R-CNN 구조 = RPN + Fast R-CNN (24p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>요소</th><th>역할</th></tr></thead>
+    <tbody>
+      <tr><td><b>RPN</b> (영역 제안 신경망)</td><td>물체가 있을 수 있는 <b>대략적인 위치</b>의 영역을 식별</td></tr>
+      <tr><td><b>Fast R-CNN</b></td><td>물체를 <b>분류</b>하고 경계 박스로 위치를 <b>정밀하게</b> 잡는다</td></tr>
+    </tbody>
+  </table></div>
+  <p>24p 그림: 사전 학습된 VGG16이 만든 특징 맵을 RPN과 Fast R-CNN이 <b>함께 쓴다</b>. RPN이 고른 영역만 ROI 풀링을 거쳐 분류 + 박스 회귀로 간다.</p>
+</div>
+
+<div class="pt gyo" id="rpn">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>RPN 세부 &mdash; 앵커 박스 (25p)</h3>
+  <ul class="ul">
+    <li>RPN은 <b>앵커 박스</b>의 물체 존재 확신도를 출력할지 결정하고, <b>물체 좌표 값의 네 가지 요소</b>를 예측하도록 학습한다</li>
+    <li><b>손실 함수 = 분류 로스 + 위치 로스</b></li>
+  </ul>
+  <p>25p 그림: 합성곱층이 출력한 특징 맵 위를 <b>슬라이딩 윈도</b>가 지나가며 <b>256차원 중간층</b>을 거쳐 두 전결합층으로 나뉜다 &mdash; 앵커 박스 k개에 대해 <span class="hi">물체 유무 예측 점수 <b>2k</b>개, 경계 박스 오프셋 좌표 <b>4k</b>개</span>.</p>
+</div>
+
+<div class="pt plus" id="rpn-num">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>2k · 4k를 숫자로 &mdash; 앵커 9개면?</h3>
+  <ul class="ul">
+    <li>원 논문은 위치마다 <b>앵커 k = 9개</b>(크기 3가지 128² · 256² · 512² × 가로세로비 3가지 1:1 · 1:2 · 2:1)</li>
+    <li>위치 하나의 출력: 점수 2k = <b>18개</b>(앵커마다 물체 · 배경 2개), 좌표 4k = <b>36개</b>(앵커마다 4개)</li>
+    <li>특징 맵이 약 40×60이면 위치 2,400개 × 9 = 앵커 약 <b>21,600개</b> &rarr; 확신도 순 + NMS로 추려 약 300개만 Fast R-CNN 부분에 넘긴다(선택적 탐색 2,000개보다 적다 &mdash; 23p &lsquo;영역 제안 수 감소&rsquo;)</li>
+  </ul>
+  <p class="fx-note">그림의 &lsquo;256차원&rsquo;은 작은 백본(ZF net) 기준이다. VGG16 백본이면 중간층이 512차원이다.</p>
+</div>
+
+<div class="pt gyo" id="rcnn-compare">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>R-CNN → Fast R-CNN → Faster R-CNN 발전 과정 (26p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>R-CNN</th><th>Fast R-CNN</th><th>Faster R-CNN</th></tr></thead>
+    <tbody>
+      <tr><td>영역 제안</td><td>선택적 탐색</td><td>선택적 탐색(2,000개)</td><td><b>RPN</b>(학습)</td></tr>
+      <tr><td>특징 추출</td><td>ROI마다 CNN</td><td>전체 이미지에 CNN 한 번 + ROI 풀링</td><td>같음 (RPN과 공유)</td></tr>
+      <tr><td>분류</td><td>SVM</td><td>소프트맥스</td><td>소프트맥스</td></tr>
+      <tr><td>2007 PASCAL mAP</td><td>66.0%</td><td>66.9%</td><td>66.9%</td></tr>
+      <tr><td><b>이미지당 처리 시간</b></td><td><b>50초</b></td><td><b>2초</b></td><td><b>0.2초</b></td></tr>
+      <tr><td>R-CNN 대비 속도</td><td>1배</td><td><b>25배</b></td><td><b>250배</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fx-note">검산: 50 ÷ 2 = 25, 50 ÷ 0.2 = 250. mAP는 거의 그대로이고 <b>속도</b>가 바뀐 역사다. 0.2초 = 5 FPS라 &lsquo;실시간에 가까운&rsquo;이지 실시간(보통 30 FPS)은 아니다.</p>
+</div>
+
+<div class="pt gyo" id="two-stage">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>2 stage 탐지기 (27p)</h3>
+  <ul class="ul">
+    <li>R-CNN의 단점(다시): 학습이 번잡하고 오래 걸림 · 학습이 여러 단계 · 추론 단계 속도가 느림 &rarr; 개선판: <b>Single-shot detector, YOLO 계열</b></li>
+    <li>기존 R-CNN 계열은 물체 검출이 두 단계로 나뉘므로 <b>2 stage 탐지기</b>라 한다</li>
+  </ul>
+  <div class="flow">
+    <div class="fl"><b>1단계: ROI 추출</b><span>선택적 탐지 또는 RPN. 가능한 박스 수는 무한대라 제안 수는 <b>희소</b>하다</span></div>
+    <div class="fl"><b>2단계: 분류</b><span>분류기는 <b>제안된 영역만</b> 처리</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== 14.5 ===================== -->
+<section class="sec" id="ssd">
+  <div class="sec-head"><span class="sec-badge">14.5</span><h2 class="sec-title">단일 단계 탐지기(SSD)와 자율주행 실습<small>교안 28~42p</small></h2></div>
+<div class="deck">
+  <div class="deck-h">교안 &lsquo;객체 검출&rsquo; 슬라이드 모아보기 <span>28p · 29p · 30p · 31p · 32p · 33p · 34p · 35p · 36p · 37p · 38p · 39p · 40p · 41p · 42p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-28.jpg" alt="교안 28p — 단일 단계 · SSD"><figcaption><b>28p</b> 단일 단계 · SSD</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-29.jpg" alt="교안 29p — SSD 세 요소"><figcaption><b>29p</b> SSD 세 요소</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-30.jpg" alt="교안 30p — SSD 출력"><figcaption><b>30p</b> SSD 출력</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-31.jpg" alt="교안 31p — 기본 신경망 VGG16"><figcaption><b>31p</b> 기본 신경망 VGG16</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-32.jpg" alt="교안 32p — 다중 스케일 특징층"><figcaption><b>32p</b> 다중 스케일 특징층</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-33.jpg" alt="교안 33p — SSD의 NMS"><figcaption><b>33p</b> SSD의 NMS</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-34.jpg" alt="교안 34p — 실습 전체 구성"><figcaption><b>34p</b> 실습 전체 구성</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-35.jpg" alt="교안 35p — 모델 설정"><figcaption><b>35p</b> 모델 설정</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-36.jpg" alt="교안 36p — 모델 정의"><figcaption><b>36p</b> 모델 정의</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-37.jpg" alt="교안 37p — 모델 생성"><figcaption><b>37p</b> 모델 생성</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-38.jpg" alt="교안 38p — 데이터 읽기"><figcaption><b>38p</b> 데이터 읽기</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-39.jpg" alt="교안 39p — 모델 학습"><figcaption><b>39p</b> 모델 학습</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-40.jpg" alt="교안 40p — 손실 시각화"><figcaption><b>40p</b> 손실 시각화</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-41.jpg" alt="교안 41p — 예측하기"><figcaption><b>41p</b> 예측하기</figcaption></figure>
+    <figure class="sld"><img width="1100" height="825" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14-42.jpg" alt="교안 42p — 결론"><figcaption><b>42p</b> 결론</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt gyo" id="one-stage">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>단일 단계 탐지기 (28p)</h3>
+  <ul class="ul">
+    <li><span class="hi"><b>영역 제안 추출 단계를 건너뛰고</b> 이미지 안의 <b>가능한 모든 위치를 직접</b> 탐지</span>하는 방식</li>
+    <li>처리가 <b>빠르고 간단</b>하지만 성능이 <b>소폭 하락</b>하는 경향이 있다</li>
+  </ul>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>2 stage (R-CNN 계열)</th><th>1 stage (SSD · YOLO)</th></tr></thead>
+    <tbody>
+      <tr><td>흐름</td><td>ROI 추출 → 제안 영역만 분류</td><td>모든 위치에서 박스 + 클래스를 <b>한 번에</b></td></tr>
+      <tr><td>정확도</td><td>높은 편</td><td>조금 낮은 편</td></tr>
+      <tr><td>속도</td><td>느린 편 (Faster R-CNN 약 5 FPS)</td><td><b>훨씬 빠름</b> (SSD300 원 논문 약 46 FPS)</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pt gyo" id="ssd-def">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>싱글샷 탐지기(SSD)의 구성 (28 · 29 · 31 · 32 · 33p)</h3>
+  <p>SSD는 <b>피드 포워드 합성곱 신경망</b> 구조다. <b>여러 개의 고정 크기 경계 박스</b>를 만들고 박스마다 클래스별 물체 존재 확신도를 매긴 뒤, <b>비 최대 억제</b>로 최적 탐지 결과만 남긴다. 세 요소로 구성된다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>요소</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td><b>기본 신경망</b></td><td>특징 맵을 추출 &mdash; <b>VGG16</b>, ResNet 등. 31p는 VGG16의 conv1~conv5 층 코드</td></tr>
+      <tr id="ssd-multiscale"><td><b>다중 스케일 특징층</b></td><td>합성곱 필터(특징 맵)의 크기가 <b>점진적으로 감소</b>하도록 배치 &rarr; <b>다양한 배율</b>로 예측 · 탐지 가능(32p conv6~conv11 코드)</td></tr>
+      <tr><td><b>비 최대 억제</b></td><td>물체 하나에 <b>경계 박스 하나</b>만 남김(33p: 개 · 건물 · 자동차)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fx-note">29p 그림을 읽는 법: 왼쪽 300×300 입력 &rarr; VGG16(conv5_3까지) &rarr; conv6 · conv7(FC6 · FC7을 합성곱으로) &rarr; conv8_2(10×10) &rarr; conv9_2(5×5) &rarr; conv10_2(3×3) &rarr; conv11_2(1×1). 원 논문 SSD300에서 예측에 쓰는 맵은 38 · 19 · 10 · 5 · 3 · 1. <b>큰 맵(38×38)은 작은 물체</b>, <b>작은 맵(1×1)은 큰 물체</b>를 맡는다. 맵마다 3×3 합성곱으로 &lsquo;박스 4개 좌표 + 클래스 점수&rsquo;를 뽑고, 모은 박스가 8,732개라 마지막에 NMS가 꼭 필요하다.</p>
+</div>
+
+<div class="pt gyo" id="ssd-out">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>SSD 모델의 출력 (30p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>예측 대상</th><th>개수</th></tr></thead>
+    <tbody>
+      <tr><td>경계 박스를 결정하는 값 (x, y, w, h)</td><td><b>4</b></td></tr>
+      <tr><td>물체 존재 확신도</td><td><b>1</b></td></tr>
+      <tr><td>각 클래스의 확률</td><td><b>C</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>결과 벡터 구성(C = 4일 때): <span class="hi"><b>[x, y, w, h, 물체 존재 확신도, c1, c2, c3, c4]</b></span> &mdash; 박스 하나에 4 + 1 + 4 = <b>9개</b>.</p>
+  <div class="fix"><b>참고</b> 교안의 &lsquo;4 + 1 + C&rsquo;는 YOLO식 표기다. 원 논문 SSD는 확신도 칸을 따로 두지 않고 <b>배경을 클래스 하나로 넣어</b> 4 + (C + 1)개를 낸다(실습 설정의 &lsquo;클래스 ID 0 = 배경&rsquo;이 그것이다). 개수는 둘 다 C + 5로 같다. 시험(59번)은 교안 표기로 답한다.</div>
+</div>
+
+<div class="pt gyo" id="ssd-lab">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>자율주행차를 위한 싱글샷 탐지기 학습하기 (34~41p)</h3>
+  <p>목적: <b>자율주행 데이터셋</b>으로 물체 검출을 한다. 전체 구성은 다음 순서다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>단계</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>모델 설정 (35p)</td><td>설정 파라미터 지정 &mdash; 클래스 수 = 데이터셋에 정의된 클래스 수, <span class="hi"><b>클래스 ID 0은 배경</b></span></td></tr>
+      <tr><td>모델 정의 (36p)</td><td>SSD 신경망 구조를 <code>build_model</code> 안에 정의(image_size · 스케일 · 가로세로비 · 신뢰 임계값 · IoU 임계값 · top_k 같은 인자)</td></tr>
+      <tr><td>모델 생성 (37p)</td><td>모델을 실제로 생성</td></tr>
+      <tr><td>데이터 읽기 (38p)</td><td><b>DataGenerator 인스턴스 2개</b>(훈련 · 검증) &middot; 이미지와 레이블 읽기 &middot; <b>배치 크기</b> &middot; <b>데이터 증강</b> &middot; 정답 레이블을 SSD 손실 함수 포맷으로 변환하고, 앵커 박스를 만드는 데 필요한 입력 이미지 크기 등을 생성자 메서드에 전달</td></tr>
+      <tr><td>모델 학습하기 (39p)</td><td>최적화 알고리즘 · 학습률 · 배치 크기 &middot; <b>체크포인트 · 조기 종료 · 학습률 감쇠율</b></td></tr>
+      <tr><td>손실 변화 시각화 (40p)</td><td>학습 중 손실 함수 추이를 그래프로</td></tr>
+      <tr><td>예측하기 (41p)</td><td>학습된 모델로 검증 데이터 예측 &mdash; 데이터 제너레이터를 그대로 활용</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fx-note">여기서 갈린다: 학습률 감쇠 · 조기 종료 · 체크포인트는 <b>모델 학습하기</b> 단계의 항목이지 데이터 읽기 단계가 아니다(62번).</p>
+</div>
+
+<div class="pt gyo" id="od-wrap">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>결론 (42p)</h3>
+  <ul class="ul">
+    <li>사물 탐지 = 이미지 속 물체의 <b>위치를 경계 박스로</b> 예측하고 <b>클래스</b>도 예측하는 과업</li>
+    <li>일반 프레임워크 4요소: <b>영역 제안 · 특징 추출 및 예측 · 비 최대 억제 · 평가 지표</b></li>
+    <li>성능은 <b>속도</b>(FPS)와 <b>정확도</b>(mAP) 두 가지로 가늠한다</li>
+    <li>가장 널리 알려진 알고리즘: <b>R-CNN 계열 · SSD 계열 · YOLO 계열</b></li>
+    <li>SSD와 YOLO는 물체 존재 확신도 예측과 클래스 분류를 <b>한 번에</b> 끝내는 <b>단일 단계 검출기</b></li>
+    <li><span class="hi">일반적으로 단일 단계 탐지기는 다단계 탐지기보다 <b>정확도는 떨어지지만 속도가 훨씬 빠르다</b></span></li>
+  </ul>
+  <p class="fx-note">실습 폴더의 YOLOv8 + KerasCV 노트북이 바로 이 &lsquo;YOLO 계열 단일 단계 탐지기&rsquo;다. 컴퓨터비전 쪽은 <a class="ext" href="computer-vision-week13.html#rcnn">CV 13주차 R-CNN 계열</a>에도 정리돼 있다.</p>
+</div>
+</section>
+
+<!-- ===================== 14.6 ===================== -->
+<section class="sec" id="gentext">
+  <div class="sec-head"><span class="sec-badge">14.6</span><h2 class="sec-title">생성형 AI와 자연어 처리 기초<small>교안 &lsquo;생성형 AI 텍스트&rsquo; 2~12p</small></h2></div>
+<div class="deck">
+  <div class="deck-h">교안 &lsquo;생성형 AI 텍스트&rsquo; 슬라이드 모아보기 <span>2p · 3p · 4p · 5p · 6p · 7p · 8p · 9p · 10p · 11p · 12p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-02.jpg" alt="교안 2p — 이미지 · 오디오 · 비디오 생성"><figcaption><b>2p</b> 이미지 · 오디오 · 비디오 생성</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-03.jpg" alt="교안 3p — 생성형 AI란"><figcaption><b>3p</b> 생성형 AI란</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-04.jpg" alt="교안 4p — 자연어 처리 · 챗봇"><figcaption><b>4p</b> 자연어 처리 · 챗봇</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-05.jpg" alt="교안 5p — 자연어 처리 역사"><figcaption><b>5p</b> 자연어 처리 역사</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-06.jpg" alt="교안 6p — 코퍼스"><figcaption><b>6p</b> 코퍼스</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-07.jpg" alt="교안 7p — 단어 임베딩"><figcaption><b>7p</b> 단어 임베딩</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-08.jpg" alt="교안 8p — 임베딩 공간의 의미"><figcaption><b>8p</b> 임베딩 공간의 의미</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-09.jpg" alt="교안 9p — 응용 분야 (번역 · 요약 · STT)"><figcaption><b>9p</b> 응용 분야 (번역 · 요약 · STT)</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-10.jpg" alt="교안 10p — 응용 분야 목록"><figcaption><b>10p</b> 응용 분야 목록</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-11.jpg" alt="교안 11p — 요약 · 키워드 추출 예시"><figcaption><b>11p</b> 요약 · 키워드 추출 예시</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-12.jpg" alt="교안 12p — 번역기 예시"><figcaption><b>12p</b> 번역기 예시</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt gyo" id="genai">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>생성형 AI란 (2 · 3p)</h3>
+  <ul class="ul">
+    <li><span class="hi">생성형 AI = <b>텍스트 · 이미지 · 오디오</b> 등 다양한 데이터를 <b>생성</b>할 수 있는 인공지능</span> (3p: ChatGPT 화면)</li>
+    <li>2p: 이미지 · 오디오 및 비디오 생성 &mdash; 같은 프롬프트(1969년 달 착륙 촬영 현장의 비하인드 사진)로 <b>MIDJOURNEY · DALL-E 2 · STABLEDIFFUSION</b>이 만든 이미지를 나란히 비교</li>
+  </ul>
+  <p class="fx-note">이미지 쪽 원리(GAN · 확산 · 잠재 확산)는 <a class="ext" href="machine-learning-week13.html#diffusion">13주차</a>에서 봤다. 이번 주는 <b>글</b>을 만드는 쪽이다.</p>
+</div>
+
+<div class="pt gyo" id="nlp-chatbot">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>자연어 처리 &mdash; 채팅 상담 챗봇 (4p)</h3>
+  <ul class="ul">
+    <li>인공지능의 발달로 다양한 분야에 새로운 기술이 등장했다</li>
+    <li><b>상담원 없이도 24시간 내내</b> 간단한 상담 업무를 처리하는 <b>채팅 상담 챗봇 서비스</b>도 그중 하나다</li>
+    <li>교안 질문: 챗봇이 가능해진 이유와, 활용했을 때 장단점은?</li>
+  </ul>
+</div>
+
+<div class="pt plus" id="chatbot-qa">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>교안 질문에 짧게 답하기 &mdash; 챗봇은 왜 가능해졌고 무엇이 좋고 나쁜가</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>가능해진 이유</th><th>장점</th><th>단점</th></tr></thead>
+    <tbody>
+      <tr><td>대량의 대화 · 문서 코퍼스, 단어를 벡터로 바꾸는 임베딩, 다음 단어를 잘 맞히는 큰 언어 모델(14.7), GPU 연산</td><td>24시간 응대 · 대기 시간 0 · 인건비 절감 · 반복 문의 자동화 · 상담 기록이 데이터로 남음</td><td>틀린 답을 그럴듯하게 말함(14.7 피자 예) · 복잡하거나 감정적인 문의에 약함 · 개인정보 · 책임 소재 문제 &rarr; 사람 상담원 연결이 필요</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pt gyo" id="nlp-hist">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>자연어 처리의 역사 (5p)</h3>
+  <ul class="ul">
+    <li>컴퓨팅 기술이 발전하고 <b>데이터 가용성</b>이 높아지면서 처리 방식이 바뀌었다</li>
+    <li><b>이전</b>: 전통적인 <b>규칙 기반 시스템</b> &rarr; <b>오늘날</b>: <b>머신러닝 및 딥러닝</b>으로 연산</li>
+    <li>머신러닝 기반 자연어 처리의 주요 작업은 <span class="hi"><b>1980년대</b>에 시작</span></li>
+    <li>1980년대 <b>인공지능 · 언어학 · 형식 언어 · 연산</b> 같은 다양한 분야의 개발이 이뤄지면서 자연어 처리 분야가 등장</li>
+  </ul>
+  <p>5p 벤 다이어그램 &mdash; 자연어 처리는 크게 <b>이해(NLU)</b>와 <b>생성(NLG)</b>으로 나뉜다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>NLU (이해)</th><th>겹치는 곳</th><th>NLG (생성)</th></tr></thead>
+    <tbody>
+      <tr><td>텍스트 분류 · 품사 태깅 · 감성 분석 · 기계 독해 · 개체명 인식 · 의미 분석</td><td>챗봇 · 요약 · 질의 응답 · 기계 번역</td><td>언어 모델링 · 기사 생성</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pt gyo" id="corpus">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>자연어 처리에 쓰는 데이터 &mdash; 코퍼스 (6p)</h3>
+  <ul class="ul">
+    <li><b>정의</b>: 우리말로 <span class="hi">&lsquo;<b>말뭉치</b>&rsquo;</span>, 통계 혹은 딥러닝 기반 자연어 처리에서 쓰는 <b>많은 수의 문장 모음</b></li>
+    <li><b>특성</b>: 문장만 담기도 하지만, 목적에 따라 문장을 <b>분석한 내용</b>(예: 품사 태그), 문장의 <b>성격 · 특성</b>(예: 긍정 / 부정), <b>대응하는 다른 언어의 문장</b>(번역 쌍)이 함께 붙기도 한다</li>
+    <li>자연어 처리 딥러닝 모델의 <b>학습 데이터</b>로 쓴다</li>
+    <li>딥러닝은 <b>데이터 품질에 따라 모델 성능이 크게 좌우</b>되므로 코퍼스를 잘 구축하는 것이 중요하다</li>
+  </ul>
+</div>
+
+<div class="pt gyo" id="embed">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>단어 임베딩 &mdash; 단어를 밀집 벡터로 (7p)</h3>
+  <ul class="ul">
+    <li>입력 시퀀스의 각 단어는 모두 <b>정수 인코딩</b>을 거친다</li>
+    <li>흐름: <span class="hi">어떤 단어 → 단어에 부여된 <b>고유한 정수</b> → <b>임베딩 층</b> 통과 → <b>밀집 벡터</b></span> (Word → Integer → Lookup Table → Embedding vector)</li>
+    <li>임베딩 층은 입력 정수를 <b>밀집 벡터(dense vector)</b>로 매핑하고, 이 벡터는 <b>신경망 학습 과정에서 가중치가 학습되는 것과 같은 방식</b>으로 훈련된다</li>
+  </ul>
+  <p>7p 그림: 룩업 테이블의 0번 행 [0.5, 2.1, 1.9, 1.5], 1번 행 [0.8, 1.2, 2.8, 1.8] &hellip; 단어 <b>great</b>는 정수 <b>1,918</b>이고, 표의 1,918번 행 <b>[1.2, 0.7, 1.9, 1.5]</b>가 great의 임베딩 벡터다. 표 전체가 &lsquo;훈련 과정에서 학습된다&rsquo;.</p>
+</div>
+
+<div class="pt plus" id="embed-num">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>룩업 = 원핫 벡터 × 가중치 행렬 &mdash; 그래서 &lsquo;가중치처럼&rsquo; 학습된다</h3>
+  <p>어휘가 4개이고 임베딩이 4차원이라 하자. 정수 2번 단어의 원핫 벡터 [0, 0, 1, 0]에 4×4 표 W를 곱하면 <b>W의 2번 행</b>만 남는다.</p>
+  <div class="tex-d">[0,0,1,0]\begin{bmatrix}0.5&amp;2.1&amp;1.9&amp;1.5\\0.8&amp;1.2&amp;2.8&amp;1.8\\0.1&amp;0.8&amp;1.2&amp;0.9\\2.1&amp;1.8&amp;1.5&amp;1.7\end{bmatrix}=[0.1,\,0.8,\,1.2,\,0.9]</div>
+  <p>곱셈 결과가 행 하나를 꺼내는 것과 같으니, 실제로는 곱하지 않고 <b>행 번호로 바로 찾는다</b>(룩업). W는 Dense 층의 가중치와 똑같이 역전파로 바뀐다. Keras로는 <code>Embedding(input_dim=어휘 수, output_dim=4)</code>, 매개 변수는 어휘 수 × 4개 &mdash; 어휘 10,000개면 40,000개.</p>
+  <p class="fx-note">원핫(희소, 10,000차원 중 1만 1)과 달리 임베딩은 <b>짧고(4~300차원) 빽빽한</b> 실수 벡터라 &lsquo;밀집&rsquo;이다. 자연어처리 과목 <a class="ext" href="nlp-week11.html#embedding-layer">11주차 임베딩 층</a> · <a class="ext" href="nlp-week11.html#w2v">Word2Vec</a>에서 더 자세히 다룬다.</p>
+</div>
+
+<div class="pt gyo" id="embed-space">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>임베딩 공간에는 의미가 담긴다 (8p)</h3>
+  <p>임베딩을 쓰면 <span class="hi"><b>비슷한 의미의 단어들이 서로 가까운 곳</b>에 나타나</span> 벡터 위에 단어의 의미가 담긴다. 8p 그림의 세 가지 관계:</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>관계</th><th>예</th></tr></thead>
+    <tbody>
+      <tr><td><b>성별</b></td><td>man → woman, king → queen (같은 방향 · 같은 길이의 화살표)</td></tr>
+      <tr><td><b>시제</b></td><td>walking → walked, swimming → swam</td></tr>
+      <tr><td><b>국가-수도</b></td><td>Spain-Madrid, Italy-Rome, Germany-Berlin, Türkiye-Ankara, Russia-Moscow, Canada-Ottawa, Japan-Tokyo, Vietnam-Hanoi, China-Beijing</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fx-note">숫자 예: man = (1, 0), woman = (1, 1), king = (3, 0), queen = (3, 1)이라 하면 king − man + woman = (3 − 1 + 1, 0 − 0 + 1) = (3, 1) = <b>queen</b>. &lsquo;성별&rsquo; 방향 (0, 1)을 더한 셈이다. 실제 300차원 Word2Vec에서도 결과에 가장 가까운 단어가 queen으로 나온다(<a class="ext" href="nlp-week11.html#analogy">유추</a>). 교안 그림의 &lsquo;Beiging&rsquo;은 Beijing의 오타다.</p>
+</div>
+
+<div class="pt gyo" id="nlp-apps">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>자연어 처리 응용 분야와 예시 (9~12p)</h3>
+  <ul class="ul">
+    <li><span class="hi">사용자에게 가장 친숙한 응용 = 구글 번역기 · 파파고 중심의 <b>기계 번역</b></span></li>
+    <li>포털 사이트 뉴스의 <b>기사 요약 서비스</b></li>
+    <li><b>음성 인식(STT, Speech-To-Text)</b>: 애플 <b>시리</b> · 구글 <b>Assistant</b> · 삼성 <b>빅스비</b> · 아마존 <b>Alexa</b></li>
+  </ul>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>분야</th><th>세부</th><th>분야</th><th>세부</th></tr></thead>
+    <tbody>
+      <tr><td>검색</td><td>웹 · 문서 · 자동 완성</td><td>뉴스</td><td>사건 검출 · 사실 관계 점검 · 표제 작성</td></tr>
+      <tr><td>편집</td><td>철자 · 문법 · 문체</td><td>출처 파악</td><td>표절 검출 · 법의학적 문서 분석 · 문체 조언</td></tr>
+      <tr><td>대화</td><td>챗봇 · 가상 비서 · 일정 관리</td><td>정서 분석</td><td>공동체 분위기 감시 · 상품평 선별 · 고객 지원</td></tr>
+      <tr><td>저술</td><td>색인 · 용어집 · 차례</td><td>행동 예측</td><td>금융 재무 · 선거 예측 · 마케팅</td></tr>
+      <tr><td><b>이메일</b></td><td><b>스팸 필터 · 분류 · 우선순위</b></td><td>문예 창작</td><td>영화 대본 · 시 · 기사</td></tr>
+      <tr><td>텍스트 마이닝</td><td>요약 · 지식 추출 · 의료 진단</td><td>법</td><td>법리 추출 · 판례 검색 · 소환장 분류</td></tr>
+    </tbody>
+  </table></div>
+  <p>11 · 12p 예시 화면: <b>문장 요약 서비스</b>(Text Summarizer) · <b>키워드 추출기</b>, <b>구글 번역기</b> · <b>파파고</b>. 학습정리는 이를 &lsquo;네이버 요약봇 및 문장 요약 서비스&rsquo;로 묶었다.</p>
+</div>
+</section>
+
+<!-- ===================== 14.7 ===================== -->
+<section class="sec" id="llm">
+  <div class="sec-head"><span class="sec-badge">14.7</span><h2 class="sec-title">GPT와 거대 언어 모델(LLM) 텍스트 생성<small>교안 13~20p</small></h2></div>
+<div class="deck">
+  <div class="deck-h">교안 &lsquo;생성형 AI 텍스트&rsquo; 슬라이드 모아보기 <span>13p · 14p · 15p · 16p · 17p · 18p · 19p · 20p</span></div>
+  <div class="deck-g">
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-13.jpg" alt="교안 13p — GPT-2"><figcaption><b>13p</b> GPT-2</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-14.jpg" alt="교안 14p — 스케일링 그래프"><figcaption><b>14p</b> 스케일링 그래프</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-15.jpg" alt="교안 15p — Llama 3 텍스트 생성"><figcaption><b>15p</b> Llama 3 텍스트 생성</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-16.jpg" alt="교안 16p — 다음 단어 반복 예측"><figcaption><b>16p</b> 다음 단어 반복 예측</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-17.jpg" alt="교안 17p — 정보를 찾는 새로운 방법"><figcaption><b>17p</b> 정보를 찾는 새로운 방법</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-18.jpg" alt="교안 18p — 작문 파트너"><figcaption><b>18p</b> 작문 파트너</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-19.jpg" alt="교안 19p — 웹 검색? LLM?"><figcaption><b>19p</b> 웹 검색? LLM?</figcaption></figure>
+    <figure class="sld"><img width="1100" height="619" loading="lazy" src="../materials/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%ED%8A%B9%EB%A1%A0/figs/ml14t-20.jpg" alt="교안 20p — 학습정리"><figcaption><b>20p</b> 학습정리</figcaption></figure>
+  </div>
+</div>
+
+<div class="pt gyo" id="gpt2">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>GPT-2 &mdash; 다음 단어 예측 하나로 (13p)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>항목</th><th>값</th></tr></thead>
+    <tbody>
+      <tr><td>구조</td><td>대형 <b>transformer 기반</b> 언어 모델</td></tr>
+      <tr><td>매개 변수</td><td><b>15억 개</b></td></tr>
+      <tr><td>학습 데이터</td><td><b>40GB</b>의 인터넷 텍스트 &middot; <b>8백만 웹페이지</b></td></tr>
+      <tr><td>훈련 목표</td><td><span class="hi">일부 텍스트에서 <b>이전 단어가 모두 주어지면 다음 단어를 예측</b></span></td></tr>
+    </tbody>
+  </table></div>
+  <p>13p 오른쪽: Hugging Face <code>openai-community/gpt2</code> 페이지의 Inference API &mdash; &lsquo;My name is Clara and I am&rsquo;을 넣으면 뒤를 이어 쓴다. 교수님이 빨간 펜으로 표시한 부분이 이 입력과 출력이다.</p>
+  <p class="fx-note">자연어처리 과목 <a class="ext" href="nlp-week14.html#gpt">14주차 GPT</a> · <a class="ext" href="nlp-week14.html#gpt-size">GPT-2 크기 비교</a>(117M → 1.5B)와 같은 내용이다. 15억 = 1.5B = 가장 큰 GPT-2(XL, 48층).</p>
+</div>
+
+<div class="pt gyo" id="scaling">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>스케일링 &mdash; 키울수록 좋아진다 (14p)</h3>
+  <p>14p 그래프(&lsquo;Scaling Open Language Models &mdash; Llama 3 is here!&rsquo;): <b>가로축</b> = 연산량(활성 매개 변수 × 학습 토큰 수, <b>로그 눈금</b>), <b>세로축</b> = MMLU 점수. LLaMA · Mistral · Qwen · Gemma · Falcon 등 공개 모델이 오른쪽(연산량 ↑)으로 갈수록 위(점수 ↑)로 올라가고, 맨 위에 <b>Llama 3 70B · 400B</b>가 있다.</p>
+  <p class="fx-note">슬라이드 제목 &lsquo;2010-2020: 대형 지도 학습&rsquo;은 그래프와 짝이 안 맞는다 &mdash; 원래 &lsquo;2010~2020년은 데이터 · 모델을 키운 대형 지도 학습의 시대였고, 그 흐름이 LLM까지 이어졌다&rsquo;는 맥락이다. 그래프가 말하는 것은 <b>스케일링 법칙</b>: 모델과 데이터를 함께 키우면 성능이 꾸준히 오른다(<a class="ext" href="machine-learning-week13.html#dit-scale">13주차 DiT 스케일링</a>과 같은 이야기).</p>
+</div>
+
+<div class="pt gyo" id="llm-gen">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>Llama 3로 텍스트 생성 &mdash; 지도 학습(A → B) 반복 (15 · 16p)</h3>
+  <p>15p: 프롬프트 &lsquo;What diseases are related to gastroenterology?(위장병과 관련된 질병은?)&rsquo; &rarr; Llama 3 출력: 위장병학은 <b>식도 · 위 · 소장 · 간 · 췌장 · 담낭 · 결장</b>을 포함하는 소화 시스템의 진단 · 치료 · 예방을 다루는 분야이고, 흔한 질병은 1. <b>위식도 역류 질환(GERD)</b> &mdash; 위산이 식도로 역류해 속 쓰림 등을 일으키는 질환 &hellip;</p>
+  <p>16p: <span class="hi">Llama 3은 <b>지도 학습(A → B)</b>을 사용해 <b>다음 단어를 반복적으로 예측</b>한다.</span> 입력(A) &lsquo;My favorite food is a&rsquo; &rarr; 생성: &lsquo;&hellip; a tie between Pad Thai and Aloo Gobi. I spend too much time thinking about food &hellip; I work as a social worker and advocate for foster children &hellip; I'm a bit of a dreamer&rsquo; &mdash; <b>음식 취향에서 직업 · 성격 이야기</b>로 계속 이어진다.</p>
+</div>
+
+<div class="pt plus" id="next-word">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>문장 하나가 A → B 학습 쌍 여러 개가 된다</h3>
+  <p>&lsquo;My favorite food is a tie&rsquo; 한 문장에서 저절로 만들어지는 학습 쌍:</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>입력 A (앞의 단어 전부)</th><th>정답 B (다음 단어)</th></tr></thead>
+    <tbody>
+      <tr><td>My</td><td>favorite</td></tr>
+      <tr><td>My favorite</td><td>food</td></tr>
+      <tr><td>My favorite food</td><td>is</td></tr>
+      <tr><td>My favorite food is</td><td>a</td></tr>
+      <tr><td>My favorite food is a</td><td>tie</td></tr>
+    </tbody>
+  </table></div>
+  <p>생성할 때는 고른 단어를 입력 끝에 붙이고 다시 예측한다 &mdash; &lsquo;&hellip; is a&rsquo; → &lsquo;tie&rsquo; → &lsquo;&hellip; is a tie&rsquo; → &lsquo;between&rsquo; → &hellip; 이 반복이 &lsquo;반복적으로 예측&rsquo;이다. 다음 단어를 어떻게 고르는지(탐욕 · 빔 · 온도 · top-p)는 <a class="ext" href="nlp-week14.html#decoding">자연어처리 14주차 디코딩 전략</a>에 있다.</p>
+  <div class="fix"><b>용어 주의</b> 정답 B를 사람이 달지 않고 <b>텍스트 자체에서 자동으로</b> 만들기 때문에 학계에서는 보통 <b>자기 지도 학습</b>(self-supervised)이라 부른다. 형식은 입력 → 정답의 지도 학습과 같아서 교안은 &lsquo;지도 학습(A → B)&rsquo;이라 했다. 시험(89 · 100번)은 교안대로 &lsquo;지도 학습&rsquo;이 정답이다.</div>
+</div>
+
+<div class="pt gyo" id="llm-qa">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>정보를 찾는 새로운 방법 (17p)</h3>
+  <p>&lsquo;What is the capital of South Korea?&rsquo; &rarr; &lsquo;<b>Seoul</b>&rsquo;이라 답한 뒤, <b>스스로 새 질문과 답을 이어 붙인다</b>: 가장 큰 도시는? Seoul / 가장 인기 있는 스포츠는? <b>Golf (in the 21st century)</b> / 한국전쟁은? 1950-1953 / 반도 이름은? Korean Peninsula / 화폐는 원화? Yes / 대통령은 강력한 지도자? &lsquo;<b>Personal opinions, can be different</b>&rsquo; &hellip;</p>
+  <ul class="ul">
+    <li>새 질문을 계속 만드는 이유: 다음 단어를 반복 예측하는 모델에게 &lsquo;Q? A\nQ? A&rsquo;는 <b>퀴즈 목록이 이어지는 글</b>로 보이기 때문이다</li>
+    <li>&lsquo;골프&rsquo;처럼 <b>사실 확인이 필요한 답</b>(한국에서 관중 · 참여 기준으로는 야구 · 축구가 더 인기)과 &lsquo;개인 의견은 다를 수 있다&rsquo;가 섞여 있어 <span class="hi">출력을 검증 없이 믿기 어렵다</span></li>
+  </ul>
+</div>
+
+<div class="pt gyo" id="llm-write">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>작문 파트너로 쓰기 (18p)</h3>
+  <p>프롬프트: &lsquo;Write a 300-word story about cars to encourage your 5-year-old to brush his or her teeth.&rsquo;(다섯 살 아이가 이를 닦도록 격려하는 자동차 이야기 300단어)</p>
+  <p>출력: 새빨간 스포츠카 <b>Sparkles</b>가 <b>Sparkling Smiles 왕국</b>으로 여행을 떠났다가, 차들이 모두 <b>플라크와 충치</b>로 덮인 것을 보고 왕에게 조언을 구한다 &hellip; &mdash; 아이 눈높이(자동차)와 목적(양치질)을 함께 맞춘 이야기다.</p>
+</div>
+
+<div class="pt gyo" id="llm-search">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>웹 검색? 또는 LLM 사용? &mdash; 피자 레시피 (19p)</h3>
+  <p>&lsquo;Please tell me the pizza making recipe.&rsquo; &rarr; &lsquo;Yes, I am asking for a specific recipe! &hellip; my dear friend and fellow pizza enthusiast &hellip; It's a game-changer &hellip;&rsquo; 그리고 반죽 재료로 &lsquo;2 cups of <b>Croods Gold Select Quality Winter Wheat Flour</b>(medium-low protein, high-gluten)&rsquo;.</p>
+  <ul class="ul">
+    <li>레시피는 내놓지만 실재를 확인하기 어려운 <b>브랜드 밀가루명</b>까지 그럴듯하게 만든다 &mdash; LLM은 &lsquo;그럴듯한 다음 단어&rsquo;를 고를 뿐 <b>사실을 찾아오지 않는다</b></li>
+    <li><span class="hi">정확한 사실 · 출처가 필요하면 웹 검색, 초안 · 아이디어 · 글쓰기는 LLM</span> &mdash; 목적에 맞게 고른다</li>
+  </ul>
+</div>
+
+<div class="pt plus" id="base-model">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>출력이 엉뚱한 이유 &mdash; 대화용으로 다듬기 전의 &lsquo;기본 모델&rsquo;이다</h3>
+  <p>17 · 19p 출력을 보면 질문에 답하고 끝내지 않고 <b>새 질문을 만들거나</b>(17p), &lsquo;<b>네, 구체적인 레시피를 요청합니다!</b>&rsquo;처럼 <b>질문한 사람의 말투를 이어 쓴다</b>(19p). 대화용으로 추가 학습하기 전의 <b>기본(base) 모델</b>이 보이는 전형적인 모습이다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>기본 모델 (교안 예시)</th><th>지시 · 대화 모델 (ChatGPT, Llama 3 Instruct)</th></tr></thead>
+    <tbody>
+      <tr><td>학습</td><td>다음 단어 예측만</td><td>+ 질문 · 좋은 답변 쌍으로 미세 조정 + 사람 선호 반영</td></tr>
+      <tr><td>질문을 주면</td><td>그 글이 <b>이어질 법한</b> 글을 쓴다(퀴즈 목록, 사용자 말투)</td><td>질문에 <b>답하고 멈춘다</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fx-note">어느 쪽이든 그럴듯한 거짓(<b>환각</b>)은 남는다 &mdash; 그래서 요즘 챗봇은 웹 검색 결과를 함께 넣어 답하게 한다(검색 + LLM). 교안의 &lsquo;웹 검색? 또는 LLM?&rsquo;은 사실 &lsquo;둘 다&rsquo;로 가고 있다.</p>
+</div>
+
+<div class="pt gyo" id="gt-wrap">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>학습정리 (20p)</h3>
+  <ol class="ul">
+    <li>자연어 처리에는 상담원이 없어도 24시간 내내 간단한 상담 업무를 처리하는 <b>채팅 상담 챗봇 서비스</b>도 해당한다</li>
+    <li>자연어 데이터 처리 방법에는 <b>단어 임베딩</b>이 있다</li>
+    <li>자연어 처리 응용 예시에는 <b>네이버 요약봇 및 문장 요약 서비스</b> 등이 있다</li>
+    <li>거대 언어 모델로 텍스트를 생성할 때 LLM은 <span class="hi"><b>지도 학습</b>을 사용해 <b>다음 단어를 반복적으로 예측</b></span>한다</li>
+    <li>거대 언어 모델은 <b>작문 파트너, 새로운 정보를 찾는 방법</b> 등에 활용될 수 있다</li>
+  </ol>
+  <p class="fx-note">여기서 갈린다(100번): &lsquo;비지도 군집화로 문장 전체를 한 번에 생성&rsquo; &mdash; 틀렸다. 한 단어씩, 반복해서다.</p>
+</div>
+</section>
+
+<!-- ===================== 정리 ===================== -->
+<section class="sec" id="summary">
+  <div class="sec-head"><span class="sec-badge">SUM</span><h2 class="sec-title">핵심 정리<small>시험 전에 이것만 &mdash; 객체 검출 결론 42p · 생성형 텍스트 학습정리 20p</small></h2></div>
+<div class="cards">
+  <div class="card2"><b>객체 검출</b><p>위치 특정 + 분류. 결과 = 박스 + 물체 종류. 분류는 클래스 확률만(고양이 84%), 탐지는 박스 좌표 + 클래스. 입력: 대상 하나 vs 하나 이상.</p></div>
+  <div class="card2"><b>(x, y, w, h)</b><p>x, y = 박스 <b>중심점</b>, w, h = 너비 · 높이. 박스 하나에 실수 4개.</p></div>
+  <div class="card2"><b>응용</b><p>자율주행(차량 · 보행자 · 도로 · 장애물), 로봇(필요한 대상), 보안(침입자 · 폭탄).</p></div>
+  <div class="card2"><b>프레임워크 4요소</b><p>영역 제안(ROI, objectness, 선택적 탐색) → 특징 추출 · 예측(박스 회귀 + 소프트맥스) → NMS → 평가 지표.</p></div>
+  <div class="card2"><b>NMS</b><p>신뢰 임계값 미달 폐기 → 최고 확률 선택 → <b>같은 클래스</b> 박스와 중복 계산 → 중복 박스 배제. 물체 하나에 박스 하나. 실제로는 IoU가 <b>큰</b> 박스를 지운다.</p></div>
+  <div class="card2"><b>평가 지표</b><p>mAP · PR curve · IoU · FPS · auc. &lsquo;X는 Z FPS에서 mAP Y%&rsquo;. IoU = 교집합 / 합집합, mAP = 클래스별 AP 평균.</p></div>
+  <div class="card2"><b>R-CNN (2014, Girshick)</b><p>ROI 추출기(선택적 탐색, 얼룩 패턴, 고정 크기) · 특징 추출(사전 학습 CNN) · 분류(SVM) · 위치 특정(박스 회귀). CNN 대규모 응용 최초. 학습: CNN → SVM → 박스 회귀(4개 실수), ROI 추출기는 학습 X. 느리고 다단계.</p></div>
+  <div class="card2"><b>Fast R-CNN (2015)</b><p>CNN을 맨 앞에 전체 이미지 한 번, SVM 대신 소프트맥스. 구성: CNN · ROI 추출기(2,000개) · ROI 풀링(최대 풀링 H×W) · 전결합 · 출력 2개. 손실 = 분류(K+1, 배경) + 회귀(K클래스 박스).</p></div>
+  <div class="card2"><b>Faster R-CNN (2016)</b><p>선택적 탐지 대신 RPN(학습). RPN + Fast R-CNN. RPN: 앵커 박스, 256차원 → 점수 2k · 좌표 4k, 손실 = 분류 + 위치. 50초 → 2초 → 0.2초(1 · 25 · 250배), mAP 66.0 · 66.9 · 66.9.</p></div>
+  <div class="card2"><b>2 stage vs 1 stage</b><p>2단계: ROI 추출(희소) → 제안 영역만 분류. 1단계(SSD · YOLO): 영역 제안 생략, 모든 위치 직접 &rarr; 빠르고 간단, 정확도 소폭 ↓.</p></div>
+  <div class="card2"><b>SSD</b><p>피드 포워드 CNN · 고정 크기 박스 여러 개 + 클래스별 확신도 + NMS. 구성: 기본 신경망(VGG16 · ResNet) · 다중 스케일 특징층(크기 점점 감소) · NMS. 출력 4 + 1 + C.</p></div>
+  <div class="card2"><b>자율주행 SSD 실습</b><p>모델 설정(클래스 ID 0 = 배경) → 정의(build_model) → 생성 → 데이터 읽기(DataGenerator 2개 · 배치 · 증강 · 레이블 변환) → 학습(최적화 · 체크포인트 · 조기 종료 · 감쇠) → 손실 시각화 → 예측.</p></div>
+  <div class="card2"><b>생성형 AI · 자연어 처리</b><p>텍스트 · 이미지 · 오디오 생성(MIDJOURNEY · DALL-E 2 · STABLEDIFFUSION). 챗봇(24시간). 규칙 기반 → 1980년대 머신러닝(AI · 언어학 · 형식 언어 · 연산) → 딥러닝.</p></div>
+  <div class="card2"><b>코퍼스</b><p>말뭉치 = 많은 수의 문장 모음. 분석 내용 · 성격 · 대응 번역문이 붙기도. 품질이 성능을 좌우 &rarr; 잘 구축해야.</p></div>
+  <div class="card2"><b>단어 임베딩</b><p>Word → Integer → Lookup Table → Embedding vector. 정수 → 밀집 벡터, 가중치처럼 학습. great = 1,918 → [1.2, 0.7, 1.9, 1.5]. 비슷한 단어는 가까이(성별 · 시제 · 국가-수도).</p></div>
+  <div class="card2"><b>응용 분야</b><p>가장 친숙 = 기계 번역(구글 번역 · 파파고). 기사 요약. STT(시리 · Assistant · 빅스비 · Alexa). 이메일 = 스팸 필터 · 분류 · 우선순위.</p></div>
+  <div class="card2"><b>GPT-2</b><p>transformer · 15억 매개 변수 · 40GB · 8백만 웹페이지 · 이전 단어가 모두 주어지면 다음 단어 예측.</p></div>
+  <div class="card2"><b>Llama 3 · LLM</b><p>지도 학습(A → B)으로 다음 단어를 <b>반복</b> 예측. 활용: 답변(GERD) · 정보 찾기(서울, 그러나 골프?) · 작문 파트너(Sparkles) · 웹 검색 대신?(실재 불명 밀가루) &rarr; 검증 필요.</p></div>
+</div>
+</section>
+
+<!-- ===================== 다음 ===================== -->
+<section class="sec" id="next">
+  <div class="sec-head"><span class="sec-badge">NEXT</span><h2 class="sec-title">다음 주<small>15주차 · 기말고사</small></h2></div>
+<div class="note-box"><b>15주차는 기말고사</b>다 &mdash; <b>12월 10일(목)</b>, 범위 <b>9~14주차</b>(군집 · 결정 트리 · 딥러닝 입문 · CNN · 이미지 분류 · 분할 · 생성 · 검출 · 생성형 텍스트). 각 주차의 100문제와 핵심 정리를 한 번씩 돌려 보자: <a class="ext" href="machine-learning-week10.html">10주차</a> · <a class="ext" href="machine-learning-week11.html">11주차</a> · <a class="ext" href="machine-learning-week12.html">12주차</a> · <a class="ext" href="machine-learning-week13.html">13주차</a>.</div>
+</section>
+
+<p class="src">기계학습특론 14주차 강의자료 정리 · 2026학년도 2학기<br>
+교안 &lsquo;객체 검출&rsquo;(<b>43p</b>)과 &lsquo;생성형 AI 텍스트&rsquo;(<b>23p</b>)를 100문제의 절 구분(14.1~14.7)에 맞춰 정리하고 슬라이드 <b>60장</b>을 실었다. 교안 문장과 실제가 다른 곳(NMS 4단계의 비교 방향, Faster R-CNN 연도, SSD 출력 표기, &lsquo;지도 학습&rsquo; 용어)은 지우지 않고 빨간 줄 상자로 덧붙였다. NMS · IoU · mAP · ROI 풀링 · 앵커 수 · 임베딩 · 단어 유추 숫자 예는 직접 계산했다. 실습(YOLOv8 · KerasCV)은 따로 정리한다.</p>
+
+</div>
+
+
+<a href="#top" class="top-btn" aria-label="맨 위로">↑</a>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var tabs = document.querySelectorAll('.tab-bar a');
+  var sections = document.querySelectorAll('.sec');
+  function setActive(){
+    var cur = '';
+    sections.forEach(function(s){ if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+    tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      setTimeout(function(){
+        var bar = document.getElementById('tabbar');
+        var active = bar.querySelector('.active');
+        if (active) bar.scrollLeft = active.offsetLeft - bar.clientWidth / 2 + active.clientWidth / 2;
+      }, 300);
+    });
+  });
+});
+</script>
+<script>
+/* 슬라이드 확대 보기 — 좌우 이동 · 닫으면 보던 자리로 */
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.sld'));
+  if (!slides.length) return;
+
+  var lb = document.createElement('div');
+  lb.id = 'lb';
+  lb.innerHTML =
+    '<button class="prev" type="button" aria-label="이전 슬라이드">&#10094;</button>' +
+    '<img alt="">' +
+    '<button class="next" type="button" aria-label="다음 슬라이드">&#10095;</button>' +
+    '<button class="x" type="button" aria-label="닫기">&#10005;</button>' +
+    '<p class="cap"></p>';
+  document.body.appendChild(lb);
+
+  var big = lb.querySelector('img'),
+      cap = lb.querySelector('.cap'),
+      bPrev = lb.querySelector('.prev'),
+      bNext = lb.querySelector('.next'),
+      bX = lb.querySelector('.x');
+
+  var idx = -1, openedIdx = -1, savedY = 0, pushed = false, prevRestore = null, fromRef = false;
+
+  function lock() {
+    savedY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = (-savedY) + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+  /* html{scroll-behavior:smooth} 때문에 되돌아갈 때 화면이 흘러가지 않도록 잠깐 끈다 */
+  function instantly(fn) {
+    var de = document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto';
+    fn();
+    void de.offsetHeight;
+    de.style.scrollBehavior = prev;
+  }
+  function unlock() {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    /* 개념 카드의 썸네일로 연 경우에는 넘겨 봤어도 읽던 자리로 돌아간다 */
+    var target = (!fromRef && idx >= 0 && idx !== openedIdx) ? slides[idx] : null;
+    function place() {
+      instantly(function () {
+        window.scrollTo(0, savedY);
+        /* 넘겨 본 슬라이드가 있으면 그 슬라이드 자리로, 아니면 보던 자리 그대로 */
+        if (target) target.scrollIntoView({ block: 'center' });
+      });
+    }
+    place();
+    /* 기기 뒤로가기로 닫을 때 브라우저가 옛 스크롤을 덮어쓰므로 한 프레임 뒤 한 번 더 */
+    if (window.requestAnimationFrame) window.requestAnimationFrame(place);
+    setTimeout(place, 0);
+  }
+
+  function preload(i) {
+    if (i < 0 || i >= slides.length) return;
+    var im = slides[i].querySelector('img');
+    if (im) { var p = new Image(); p.src = im.currentSrc || im.src; }
+  }
+
+  function render(i) {
+    idx = i;
+    var f = slides[i], im = f.querySelector('img'), fc = f.querySelector('figcaption');
+    big.src = im.currentSrc || im.src;
+    big.alt = im.alt || '';
+    cap.innerHTML = '';
+    cap.appendChild(document.createTextNode(fc ? fc.textContent : ''));
+    var num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = (i + 1) + ' / ' + slides.length + ' · ← → 로 넘기기';
+    cap.appendChild(num);
+    bPrev.disabled = (i === 0);
+    bNext.disabled = (i === slides.length - 1);
+    preload(i + 1); preload(i - 1);
+  }
+
+  function open(i) {
+    openedIdx = i;
+    lock();
+    render(i);
+    lb.classList.add('on');
+    if (!pushed && window.history && window.history.pushState) {
+      try {
+        if ('scrollRestoration' in window.history && prevRestore === null) {
+          prevRestore = window.history.scrollRestoration;
+          window.history.scrollRestoration = 'manual';
+        }
+        window.history.pushState({ lb: 1 }, '');
+        pushed = true;
+      } catch (e) { pushed = false; }
+    }
+  }
+  function closeNow() {
+    if (!lb.classList.contains('on')) return;
+    lb.classList.remove('on');
+    unlock();
+    idx = openedIdx = -1;
+    fromRef = false;
+    if (prevRestore !== null) {
+      try { window.history.scrollRestoration = prevRestore; } catch (e) {}
+      prevRestore = null;
+    }
+  }
+  function closeByUser() {
+    if (pushed) { pushed = false; window.history.back(); }  /* popstate 가 닫는다 */
+    else { closeNow(); }
+  }
+  function go(step) {
+    var n = idx + step;
+    if (n < 0 || n >= slides.length) return;
+    render(n);
+  }
+
+  slides.forEach(function (f, i) {
+    f.addEventListener('click', function () { open(i); });
+  });
+  window.__lbOpenFig = function (f) {
+    var i = slides.indexOf(f);
+    if (i >= 0) { fromRef = true; open(i); }
+  };
+
+  bPrev.addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
+  bNext.addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+  bX.addEventListener('click', function (e) { e.stopPropagation(); closeByUser(); });
+  big.addEventListener('click', function (e) { e.stopPropagation(); });
+  cap.addEventListener('click', function (e) { e.stopPropagation(); });
+  lb.addEventListener('click', closeByUser);
+
+  window.addEventListener('popstate', function () {
+    if (lb.classList.contains('on')) { pushed = false; closeNow(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeByUser(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  });
+
+  /* 모바일 — 좌우로 쓸어 넘기기 */
+  var tx = 0, ty = 0;
+  lb.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+</script>
+
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var terms = document.querySelectorAll('.term');
+  if (!terms.length) return;
+  var tip = document.createElement('div');
+  tip.id = 'tipbox';
+  tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  var current = null;
+
+  function hide() {
+    tip.classList.remove('on');
+    if (current) { current.classList.remove('on'); current = null; }
+  }
+  function show(el) {
+    tip.textContent = el.getAttribute('data-tip') || '';
+    tip.classList.add('on');
+    if (current && current !== el) current.classList.remove('on');
+    current = el;
+    el.classList.add('on');
+    var pad = 8;
+    var r = el.getBoundingClientRect();
+    var t = tip.getBoundingClientRect();
+    var left = r.left + r.width / 2 - t.width / 2;
+    left = Math.max(pad, Math.min(left, window.innerWidth - t.width - pad));
+    var top = r.top - t.height - 10;
+    if (top < pad) top = r.bottom + 10;
+    top = Math.min(top, window.innerHeight - t.height - pad);
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+  }
+  terms.forEach(function (el) {
+    el.addEventListener('mouseenter', function () { show(el); });
+    el.addEventListener('mouseleave', function () { if (current === el) hide(); });
+    el.addEventListener('focus', function () { show(el); });
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (current === el && tip.classList.contains('on')) hide(); else show(el);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el); }
+      if (e.key === 'Escape') hide();
+    });
+  });
+  document.addEventListener('click', hide);
+  window.addEventListener('scroll', hide, { passive: true });
+  window.addEventListener('resize', hide);
+});
+</script>
+<script src="slide-ref.js?v=3"></script>
+<script src="../vendor/katex/katex.min.js"></script>
+<script>
+// .tex(인라인) / .tex-d(별행) 안의 TeX 원문을 수식으로 그린다.
+// KaTeX를 못 불러온 경우에는 원문이 그대로 남아 최소한 읽을 수는 있게 둔다.
+(function () {
+  if (typeof katex === 'undefined') { return; }
+  document.querySelectorAll('.tex, .tex-d').forEach(function (el) {
+    try {
+      katex.render(el.textContent.trim(), el, {
+        displayMode: el.classList.contains('tex-d'),
+        throwOnError: false,
+        strict: false
+      });
+    } catch (e) { if (window.console) { console.error('KaTeX', e, el.textContent); } }
+  });
+})();
+</script>
+
+<script src="quiz/ml-w14.js?v=1"></script>
+<script src="quiz/inline-quiz.js?v=2"></script>
+
+</body>
+</html>
