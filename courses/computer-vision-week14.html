@@ -138,7 +138,7 @@ body{
   .tl-era b{font-size:11.5px}
 }
 /* table */
-.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:12px 0}
+.tbl-wrap{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:12px 0}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:12.5px}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
 th{background:#f8f7f4;font-weight:700;font-size:12px;white-space:nowrap}
@@ -710,6 +710,41 @@ table.acc{min-width:0}
 </div>
 
 <div class="warn"><b>교안 22p 표기 오타</b> &mdash; 그림의 노이즈 분포가 <span class="tex">N(1,0)</span>으로 적혀 있지만 <b>표준 정규 분포 <span class="tex">N(0,1)</span></b>(평균 0, 분산 1)이어야 한다. 분산이 0이면 노이즈가 아니다. 또 본문 첫 줄의 <span class="tex">q_\theta(Z|X)</span>는 그림 · 다음 쪽 표기대로 <span class="tex">q_\phi(Z|X)</span>(인코더 모수는 φ)다.</div>
+
+<div class="pt live" id="vae-posterior-live">
+  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>이 한 장을 아주 자세히 &mdash; &lsquo;이때부터 사후 분포가 중요해졌다&rsquo; (22p)</h3>
+  <p>교수님이 22p를 <b>굉장히 자세히</b> 설명하셨다. 핵심 한마디: <span class="hi">VAE 이후로, 그전에는 의미가 덜하던 사후 분포가 굉장히 중요해졌다.</span></p>
+  <p>슬라이드를 위에서 아래로 한 줄씩 따라가면 이렇다.</p>
+  <div class="flow">
+    <div class="fl"><b>① 원래 하고 싶은 것</b><span>데이터 가능도 <span class="tex">p_\theta(x)=\int p_\theta(z)\,p_\theta(x|z)\,dz</span>를 크게. 그런데 <b>모든 z</b>에 대해 적분해야 해서 계산할 수 없다</span></div>
+    <div class="fl"><b>② 사후 분포도 막힌다</b><span>베이즈 규칙 <span class="tex">p_\theta(z|x)=\dfrac{p_\theta(x|z)\,p_\theta(z)}{p_\theta(x)}</span> &mdash; 분모가 바로 ①의 못 구하는 값이라, &lsquo;x를 보고 z가 어디쯤인가&rsquo;도 직접 못 구한다</span></div>
+    <div class="fl"><b>③ 해법 = 근사</b><span>진짜 사후 분포 대신 신경망 <span class="tex">q_\phi(z|x)</span>(인코더)를 배워 <span class="tex">p_\theta(z|x)\approx q_\phi(z|x)</span>로 쓴다 = <b>변분 추론</b>(관측 X만으로 모르는 사후 분포를 근사)</span></div>
+    <div class="fl"><b>④ 그림의 흐름</b><span>X → 인코더가 <span class="tex">\mu_{z|x},\Sigma_{z|x}</span> 출력 → <span class="tex">\epsilon\sim N(0,I)</span>을 뽑아 <span class="tex">z=\mu+\Sigma^{1/2}\epsilon</span>(재매개변수화) → 디코더 <span class="tex">g_\theta(z)</span> → <span class="tex">\hat X</span></span></div>
+    <div class="fl"><b>⑤ 맨 아래 식</b><span><span class="tex">\mathcal L=\mathbf E_z[\log p_\theta(x|z)]-D_{KL}(q_\phi(z|x)\,\|\,p_\theta(z))</span> &mdash; 근사 사후 분포 덕분에 생긴 <b>계산 가능한 하한</b>(ELBO, 23p에서 유도)</span></div>
+  </div>
+</div>
+
+<div class="pit">
+  <p class="pit-h">⚠ 여기서 갈린다 &mdash; 사후 분포는 인코더 쪽인가, 디코더 쪽인가</p>
+  <p>VAE 그림만 보면 <b>사후 분포는 인코더 쪽</b>이다. 디코더가 맡는 것은 가능도다. 세 분포를 화살표 방향으로 구분해 두면 헷갈리지 않는다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>이름</th><th>식</th><th>방향</th><th>VAE에서</th></tr></thead>
+    <tbody>
+      <tr><td>사전 분포 (prior)</td><td><span class="tex">p_\theta(z)</span></td><td>x를 보기 전의 z</td><td><span class="tex">N(0,I)</span>로 고정</td></tr>
+      <tr><td>가능도 (likelihood)</td><td><span class="tex">p_\theta(x|z)</span></td><td>z → x (생성)</td><td><b>디코더</b> <span class="tex">g_\theta</span></td></tr>
+      <tr><td>사후 분포 (posterior)</td><td><span class="tex">p_\theta(z|x)</span></td><td>x → z (추론)</td><td>계산 불가 → <b>인코더</b> <span class="tex">q_\phi</span>로 근사</td></tr>
+    </tbody>
+  </table></div>
+  <p>다만 &lsquo;생성(디코더) 쪽에서 사후 분포가 중요해졌다&rsquo;는 말도 틀린 게 아니다 &mdash; 아래 보충설명의 <b>확산 모델</b>에서는 생성 방향의 신경망이 바로 사후 분포를 흉내 내도록 학습된다.</p>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>왜 &lsquo;그전에는 의미가 덜했고&rsquo;, 무엇이 달라졌나</h3>
+  <p><b>그전 &mdash; 일반 오토인코더</b>(<a class="ext" href="#ae">03</a>): 인코더는 x를 z라는 <b>점 하나</b>로 압축할 뿐이다. z가 분포가 아니니 &lsquo;x를 보고 z가 어디쯤일 확률&rsquo;을 따질 일이 없고, 학습이 끝나면 인코더는 버리고 쓰지 않는 경우도 많았다. 사후 분포라는 말을 꺼낼 필요가 거의 없었다.</p>
+  <p><b>VAE부터</b>: z를 <b>분포</b>로 다루면서 &lsquo;이 x를 만든 z는 어디쯤인가&rsquo; = 사후 분포가 학습 식(ELBO)의 한가운데로 들어왔다. ELBO와 진짜 로그 가능도의 차이가 정확히 <span class="tex">D_{KL}(q_\phi(z|x)\,\|\,p_\theta(z|x))</span>(23p 셋째 항)이라서, <span class="hi">사후 분포를 잘 근사할수록 하한이 진짜 값에 가까워진다.</span></p>
+  <p><b>그다음 &mdash; 확산 모델</b>(<a class="ext" href="#diffusion">06</a>): 전방 과정의 사후 분포 <span class="tex">q(\mathbf x_{t-1}|\mathbf x_t,\mathbf x_0)</span>는 <span class="tex">\mathbf x_0</span>을 알 때 <b>닫힌 식의 가우시안</b>으로 계산된다. 생성(역방향) 신경망 <span class="tex">p_\theta(\mathbf x_{t-1}|\mathbf x_t)</span>은 단계마다 이 사후 분포와의 KL을 줄이도록 배운다 &mdash; 즉 <b>디코더 쪽 과정이 사후 분포를 따라 하는</b> 구조다. DDPM의 &lsquo;노이즈 ε 맞히기&rsquo; 손실(40p)은 이 KL을 정리해 단순화한 것이다.</p>
+  <p class="fx-note">같은 흐름을 기계학습특론 13주차에서도 다룬다 &mdash; <a class="ext" href="machine-learning-week13.html#vae">ML 13주차 VAE</a> · <a class="ext" href="machine-learning-week13.html#diffusion">ML 13주차 확산 모델</a>.</p>
+</div>
 
 <div class="pt gyo">
   <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>ELBO 유도 (23p)</h3>
