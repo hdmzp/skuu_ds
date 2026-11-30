@@ -752,6 +752,41 @@ table.acc{min-width:0}
   <p class="fx-note">마지막 KL 항은 계산할 수 없지만 <b>항상 0 이상</b>이다. 그래서 앞의 두 항 <span class="tex">\mathcal L(x^{(i)},\theta,\phi)</span>는 로그 가능도의 <b>하한(ELBO, Evidence Lower BOund)</b>이고, 이것을 최대화한다. 첫 항은 디코더가 z에서 x를 잘 되살리게(재구성), 둘째 항은 인코더 분포를 사전 분포 <span class="tex">N(0,I)</span>에 가깝게(정규화) 만든다.</p></div>
 </div>
 
+<div class="pt live" id="kl-live">
+  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>KL 발산 &mdash; 두 분포가 얼마나 닮았나, 결국 일치할 수 있나 (23p)</h3>
+  <p><span class="hi">KL divergence는 두 분포의 유사도를 나타낸다.</span> 물음은 &lsquo;<b>이 두 분포가 나중에 일치할 수 있느냐</b>&rsquo;이고, <span class="hi">두 분포가 거의 같다면 KL은 0으로 수렴한다.</span></p>
+  <div class="fx"><div class="tex-d">D_{KL}(Q\,\|\,P)=\sum_{k} Q(k)\,\log\frac{Q(k)}{P(k)}</div>
+  <p class="fx-note">연속 분포면 합 대신 적분 <span class="tex">\int q(z)\log\frac{q(z)}{p(z)}\,dz</span>. 각 칸에서 &lsquo;두 확률의 비율&rsquo;에 로그를 씌워, Q의 확률로 가중 평균한 값이다. 모든 칸에서 <span class="tex">Q(k)=P(k)</span>면 비율이 1, <span class="tex">\log 1=0</span>이라 합도 0이다.</p></div>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>숫자로 보는 &lsquo;0으로 수렴&rsquo; · VAE의 두 KL 항</h3>
+  <p><b>동전 예</b> &mdash; 기준 분포 <span class="tex">P=(0.5,\,0.5)</span>(공정한 동전)에 Q를 점점 가까이 가져가 보자(자연로그).</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Q</th><th>계산 <span class="tex">D_{KL}(Q\|P)</span></th><th>값</th></tr></thead>
+    <tbody>
+      <tr><td>(0.9, 0.1)</td><td><span class="tex">0.9\ln\frac{0.9}{0.5}+0.1\ln\frac{0.1}{0.5}=0.529-0.161</span></td><td><b>0.368</b></td></tr>
+      <tr><td>(0.6, 0.4)</td><td><span class="tex">0.6\ln\frac{0.6}{0.5}+0.4\ln\frac{0.4}{0.5}=0.109-0.089</span></td><td><b>0.020</b></td></tr>
+      <tr><td>(0.5, 0.5)</td><td><span class="tex">0.5\ln 1+0.5\ln 1</span></td><td><b>0</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>Q가 P에 가까워질수록 0.368 → 0.020 → 0으로 줄어든다. 이것이 &lsquo;거의 같으면 0으로 수렴&rsquo;이다.</p>
+  <p><b>VAE 정규화 항</b> &mdash; 인코더가 낸 <span class="tex">q=N(\mu,\sigma^2)</span>와 사전 분포 <span class="tex">N(0,1)</span>의 KL은 <span class="tex">\tfrac12(\mu^2+\sigma^2-\ln\sigma^2-1)</span>이다. μ = 1, σ = 1이면 <b>0.5</b>, μ = 0.5면 <b>0.125</b>, μ = 0 · σ = 1이면 <b>0</b>. 학습은 이 값을 줄여 인코더 분포를 표준 정규 분포 쪽으로 끌어당긴다.</p>
+  <p><b>23p 셋째 항</b> <span class="tex">D_{KL}(q_\phi(z|x)\,\|\,p_\theta(z|x))</span> &mdash; 이것이 0이 되면 근사 사후 분포가 진짜 사후 분포와 <b>일치</b>하고, 그때 ELBO = <span class="tex">\log p_\theta(x)</span>로 하한이 진짜 값과 같아진다(<a class="ext" href="#vae-posterior-live">22p 강의 강조</a>의 &lsquo;사후 분포가 중요해졌다&rsquo;와 같은 이야기).</p>
+</div>
+
+<div class="pit">
+  <p class="pit-h">⚠ 여기서 갈린다 &mdash; KL을 &lsquo;유사도&rsquo;로 읽을 때 주의할 세 가지</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>헷갈리는 생각</th><th>실제</th></tr></thead>
+    <tbody>
+      <tr><td>값이 클수록 닮았다</td><td>반대다. <b>0 이상</b>이고, <b>0이면 같고 클수록 다르다</b> &mdash; 정확히는 &lsquo;차이(비유사도)&rsquo;를 재는 값이다</td></tr>
+      <tr><td>거리처럼 A→B와 B→A가 같다</td><td><b>대칭이 아니다.</b> 위 동전 예에서 <span class="tex">D_{KL}(Q\|P)=0.368</span>이지만 <span class="tex">D_{KL}(P\|Q)=0.511</span>. 그래서 &lsquo;거리&rsquo;가 아니라 &lsquo;발산(divergence)&rsquo;이라 부른다</td></tr>
+      <tr><td>학습하면 결국 정확히 0이 된다</td><td>q를 가우시안으로 정했으니, 진짜 사후 분포가 가우시안 모양이 아니면 <b>완전히 0까지는 못 간다</b>(남는 만큼이 ELBO와 진짜 가능도의 차이). 또 정규화 항이 모든 x에서 0이 되면 z가 x 정보를 전혀 담지 않게 된다(<b>사후 분포 붕괴</b>) &mdash; 그래서 재구성 항과 균형을 맞춘다</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
 <div class="pt gyo">
   <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>학습된 잠재 공간과 장단점 (24~26p)</h3>
   <p><b>해석 가능한 변이 요인</b>(24p) &mdash; MNIST에서 <span class="tex">z_1,z_2</span>를 바꾸면 숫자 모양이 연속적으로 변하고, 얼굴에서는 <span class="tex">z_1</span>이 <b>표정(미소)</b>, <span class="tex">z_2</span>가 <b>고개 방향</b>을 맡는다. 25p는 CIFAR-10 · LFW 얼굴 생성 예다.</p>
