@@ -500,6 +500,8 @@ table.acc{min-width:0}
   <p class="legend-t">내용이 어디에서 왔는지 <b>뱃지</b>로 구분했습니다</p>
   <i><span class="bdg bdg-gyo">교안</span><span>교수님 슬라이드에 있는 내용 (영어 교안을 한국어로 옮김)</span></i>
   <i><span class="bdg bdg-plus">보충설명</span><span>교안에 없거나 짧게 지나간 부분을 따로 찾아 정리한 내용</span></i>
+  <i><span class="bdg bdg-live">강의 강조</span><span>수업에서 교수님이 강조하신 내용 · 내 필기</span></i>
+  <i><span class="bdg bdg-exam">시험 대비</span><span>시험에 나올 만한 비교 · 헷갈리는 짝</span></i>
   <p class="legend-t2"><b>슬라이드를 누르면</b> 크게 볼 수 있고, <span class="hi">노란 형광펜</span>은 <b>꼭 기억할 문장</b>, <span class="term" tabindex="0" data-tip="이렇게 파란 점선이 있는 단어는 눌러 보세요. 용어 뜻이 바로 뜹니다.">파란 점선</span>은 누르면 뜻이 뜹니다. 쪽수는 <b>슬라이드 오른쪽 아래에 찍힌 번호</b>(= PDF 쪽수)다.</p>
 </div>
 
@@ -861,6 +863,50 @@ table.acc{min-width:0}
     </tbody>
   </table>
   </div>
+</div>
+
+<div class="pt live" id="gan7-note">
+  <h3 class="pt-h"><span class="bdg bdg-live">내 필기</span><span class="bdg bdg-exam">시험 대비</span>GAN 일곱 가지 &mdash; 무엇이 하나씩 바뀌었나 (35p)</h3>
+  <p>35p의 일곱 모델은 모두 <b>생성자 G와 판별자 D가 겨룬다</b>는 뼈대가 같다. 시험에서는 &lsquo;설명 → 모델 이름&rsquo;으로 묻기 좋으니, <span class="hi">기본형(Vanilla)에서 무엇을 바꿨는지 한 가지씩</span>만 붙잡으면 된다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>모델</th><th>핵심 특징 (필기)</th><th>Vanilla에서 바뀐 것</th><th>시험 키워드</th></tr></thead>
+    <tbody>
+      <tr><td><b>Vanilla GAN</b></td><td>가장 기본이 되는 초기 모델. G · D 모두 <b>MLP</b>(다층 퍼셉트론). 랜덤 노이즈에서 데이터 분포를 배워 가짜 샘플을 만든다</td><td>&mdash; (기준)</td><td>MLP · 노이즈 z</td></tr>
+      <tr><td><b>Conditional GAN</b> (CGAN)</td><td>G와 D에 <b>클래스 레이블 같은 조건</b>을 함께 넣는다. &lsquo;숫자 7을 그려 줘&rsquo; &lsquo;고양이를 그려 줘&rsquo;처럼 원하는 것을 골라 생성</td><td>입력에 <b>조건 y</b> 추가: <span class="tex">G(z,y)</span>, <span class="tex">D(x,y)</span></td><td>조건 · 레이블 · 원하는 클래스</td></tr>
+      <tr><td><b>DCGAN</b></td><td>MLP 대신 영상에 특화된 <b>CNN</b>을 쓴다. 더 안정적으로 학습하고 고품질 · 고해상도 영상을 만든다</td><td>MLP → <b>합성곱 신경망</b> (32 · 33p)</td><td>CNN · 안정적 학습</td></tr>
+      <tr><td><b>CycleGAN</b></td><td><b>짝지어진(paired) 학습 데이터 없이</b> 영상의 도메인을 바꾼다. 여름 · 겨울 사진이 1:1로 맞지 않아도 여름 → 겨울</td><td>입력이 노이즈가 아니라 <b>영상</b> · 두 방향 생성자로 갔다가 되돌아오기</td><td>짝 없는(unpaired) 영상 변환</td></tr>
+      <tr><td><b>Text-to-Image GAN</b></td><td><b>문장 설명</b>을 받아 그에 맞는 영상을 만든다. 자연어와 시각을 잇는다</td><td>조건이 레이블이 아니라 <b>문장</b>(텍스트 임베딩)</td><td>텍스트 → 영상</td></tr>
+      <tr><td><b>StyleGAN</b></td><td>아주 사실적인 고화질 영상 · <b>스타일을 세밀하게 제어</b>. 얼굴형 · 표정 · 머리 스타일을 따로 조절하는 데 강하다</td><td>층마다 <b>스타일</b>을 넣어 특징별로 조절</td><td>스타일 제어 · 얼굴 특징</td></tr>
+      <tr><td><b>SRGAN</b></td><td><b>저해상도 영상</b>을 받아 디테일을 살린 고해상도로 복원(업스케일링)</td><td>입력이 노이즈가 아니라 <b>저해상도 영상</b></td><td>초해상도 · 업스케일링</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pit">
+  <p class="pit-h">⚠ 여기서 갈린다 &mdash; 이름이 비슷하게 들리는 짝</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>짝</th><th>가르는 기준</th></tr></thead>
+    <tbody>
+      <tr><td>CGAN vs Text-to-Image</td><td>둘 다 &lsquo;조건을 주고 생성&rsquo;. 조건이 <b>클래스 레이블</b>(7, 고양이)이면 CGAN, <b>자연어 문장</b>이면 Text-to-Image</td></tr>
+      <tr><td>CGAN vs StyleGAN</td><td>CGAN은 <b>무엇을</b> 그릴지(클래스) 정한다. StyleGAN은 같은 얼굴 안에서 <b>어떻게</b> 생겼는지(얼굴형 · 표정 · 머리)를 조절한다</td></tr>
+      <tr><td>Vanilla vs DCGAN</td><td>목적 함수는 같고 <b>네트워크만</b> MLP → CNN</td></tr>
+      <tr><td>CycleGAN vs SRGAN</td><td>둘 다 &lsquo;영상을 받아 영상을 낸다&rsquo;. 바꾸는 것이 <b>도메인</b>(여름 → 겨울)이면 CycleGAN, <b>해상도</b>(흐림 → 선명)면 SRGAN</td></tr>
+      <tr><td>CycleGAN의 &lsquo;짝 없음&rsquo;</td><td>짝이 <b>없는</b> 데이터로 배운다는 점이 핵심. 짝지은 데이터(같은 장면의 여름 · 겨울 쌍)가 필요하다고 고르면 틀린다</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>노이즈에서 시작하나, 영상에서 시작하나</b>로도 나뉜다 &mdash; Vanilla · CGAN · DCGAN · StyleGAN · Text-to-Image는 <b>노이즈 z</b>(+조건)에서, CycleGAN · SRGAN은 <b>입력 영상</b>에서 출발한다.</p>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>각 모델을 한 걸음 더 &mdash; 어떻게 그게 되나</h3>
+  <ul class="ul">
+    <li><b>CGAN</b> &mdash; 조건 y(예: 원-핫 레이블)를 G에는 노이즈 옆에, D에는 영상 옆에 이어 붙인다. D는 &lsquo;진짜인가&rsquo;뿐 아니라 &lsquo;<b>조건에 맞는 진짜인가</b>&rsquo;를 판단하게 된다.</li>
+    <li><b>DCGAN</b> &mdash; 풀링 대신 <b>보폭(stride) 있는 합성곱</b>(생성자는 전치 합성곱으로 키운다) · 배치 정규화 · 생성자 ReLU / 판별자 LeakyReLU를 쓰는 설계 규칙으로 학습을 안정시켰다. 34p의 잠재 벡터 연산(안경 쓴 남자 − 남자 + 여자 = 안경 쓴 여자)도 DCGAN 결과다.</li>
+    <li><b>CycleGAN</b> &mdash; 생성자 둘(G: 여름 → 겨울, F: 겨울 → 여름)과 판별자 둘을 쓴다. 짝이 없으니 정답 영상과 비교할 수 없는 대신 <span class="tex">F(G(x))\approx x</span>, 즉 <b>갔다가 돌아오면 원래 사진</b>이 되게 하는 <b>순환 일관성 손실(cycle consistency)</b>로 내용이 망가지지 않게 묶는다.</li>
+    <li><b>Text-to-Image GAN</b> &mdash; 문장을 <b>텍스트 임베딩 벡터</b>로 바꿔 CGAN의 조건 자리에 넣는다(예: 새 · 꽃 설명으로 영상 생성). 오늘날 문장 → 영상 생성의 주류는 <a class="ext" href="#diffusion">06 확산 모델</a>(Stable Diffusion · DALL-E 2 등)로 넘어갔다.</li>
+    <li><b>StyleGAN</b> &mdash; z를 매핑 네트워크로 중간 벡터 w로 바꾼 뒤 생성자의 <b>층마다</b> 스타일로 넣는다. 앞쪽(저해상도) 층은 자세 · 얼굴형 같은 큰 특징, 중간 층은 표정 · 머리 스타일, 뒤쪽(고해상도) 층은 색 · 질감 같은 세부를 맡아서 특징을 따로 조절할 수 있다.</li>
+    <li><b>SRGAN</b> &mdash; 픽셀 오차(MSE)만 쓰면 평균을 내서 흐릿해진다. 그래서 사전학습 VGG 특징끼리 비교하는 <b>지각(perceptual) 손실</b>에 <b>적대적 손실</b>을 더해, 판별자가 &lsquo;진짜 고해상도 같다&rsquo;고 볼 만큼 질감을 살린다(보통 4배 확대).</li>
+  </ul>
 </div>
 
 <div class="pt plus">
