@@ -1099,6 +1099,60 @@ table.acc{min-width:0}
   </ul>
 </div>
 
+<div class="pt live" id="dcase-note">
+  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>확산 모델 사례 연구 &mdash; 대표 모델 일곱 (42p)</h3>
+  <p>교안은 이름만 나열했고, 수업에서 모델마다 한마디씩 덧붙이셨다. 왼쪽 두 칸이 수업 필기, 오른쪽이 찾아서 덧붙인 핵심이다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>모델</th><th>수업 필기</th><th>만든 곳 · 시기</th><th>한 줄 핵심 (보충)</th></tr></thead>
+    <tbody>
+      <tr><td><b>GLIDE</b></td><td>&mdash;</td><td>OpenAI · 2021</td><td>문장으로 이끄는(text-guided) 확산 모델. <b>분류기 없는 가이던스</b>로 문장을 얼마나 따를지 조절하고, 인페인팅 같은 편집도 한다. DALL-E 2의 바로 앞 단계</td></tr>
+      <tr><td><b>Stable Diffusion</b> (SD)</td><td><b>2022년 출시</b></td><td>Stability AI · CompVis(LMU 뮌헨) 등 · 2022</td><td>영상을 작은 <b>잠재 공간</b>으로 줄여 거기서 확산하는 LDM이라 가볍다. <b>공개(오픈소스)</b>되어 개인 PC에서도 돌린다</td></tr>
+      <tr><td><b>DALL-E 2</b> (달리 2)</td><td>달리</td><td>OpenAI · 2022</td><td>CLIP 임베딩을 거쳐 문장 → 영상(unCLIP). 이름은 화가 달리 + 픽사 <i>WALL-E</i></td></tr>
+      <tr><td><b>Midjourney</b></td><td><b>NASA 출신</b>이 만듦 · <b>참조 영상 주소(URL)</b>를 넣어 자기 레퍼런스에 맞게 생성</td><td>Midjourney(창업자 David Holz) · 2022</td><td>디스코드 · 웹에서 프롬프트로 쓰는 서비스. 프롬프트에 영상 URL을 붙이는 <b>이미지 프롬프트</b> · 스타일 참조가 특징. 내부 구조는 공개하지 않았다</td></tr>
+      <tr><td><b>Deep Dream Generator</b></td><td>구글</td><td>웹 서비스 (원조 DeepDream 알고리즘은 구글 · 2015)</td><td>&lsquo;DeepDream&rsquo;은 구글이 만든 CNN 특징 증폭 기법이고, 같은 이름을 딴 <b>웹 서비스</b>가 지금은 확산 기반 문장 → 영상 생성까지 제공한다 &mdash; 아래 ⚠ 참고</td></tr>
+      <tr><td><b>Imagen</b></td><td><b>초해상도까지 연결</b> · 학습된(trained) 텍스트 인코더 사용?</td><td>Google · 2022</td><td>맞다 &mdash; 글만으로 미리 학습한 거대 언어 모델 <b>T5-XXL을 얼려(frozen) 텍스트 인코더로</b> 쓴다. 64×64 생성 → <b>초해상도 확산 2단계</b>(256 → 1024)로 잇는 연쇄(cascade) 구조. &lsquo;텍스트 인코더를 키우는 것이 영상 모델을 키우는 것보다 효과가 크다&rsquo;가 주요 발견</td></tr>
+      <tr><td><b>Firefly</b></td><td><b>Adobe</b> · 포토샵 · 일러스트레이터 등에 탑재 · 연결성 있는 작업 제공</td><td>Adobe · 2023</td><td>포토샵 &lsquo;생성형 채우기(Generative Fill)&rsquo;처럼 편집 도구 안에서 바로 인페인팅 · 아웃페인팅. Adobe Stock 등 <b>사용 허락된 영상</b>으로 학습해 상업적 사용을 내세운다</td></tr>
+    </tbody>
+  </table></div>
+  <p>수업에서 덧붙인 흐름: <span class="hi">확산 모델은 지금 가장 각광받는 생성형 모델</span>이고, 최근 연구는 <b>더 효율적으로</b>(적은 단계 · 적은 계산) 하면서 <b>가능도 성능</b>도 좋게 만드는 쪽이다. 기존 생성형 모델과 비교하면 <b>과적합에 강하고</b>, <b>여러 도메인</b>에 쓸 수 있다.</p>
+</div>
+
+<div class="pt gyo" id="dtake-note">
+  <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span><span class="bdg bdg-exam">서술형 대비</span>Key Takeaways &mdash; 확산 모델 핵심 정리 (43p)</h3>
+  <div class="flow">
+    <div class="fl"><b>① 정의</b><span>확산 모델은 데이터가 만들어지는 과정을 흉내 내는 생성 모델이다. <b>일련의 가역 연산</b>으로 <b>단순한 시작 분포</b>(가우시안 노이즈)를 원하는 <b>복잡한 분포</b>(실제 영상)로 바꾼다.</span></div>
+    <div class="fl"><b>② 기존 생성 모델보다 나은 점 세 가지</b><span><b>영상 품질이 좋다</b> · <b>잠재 공간이 해석 가능하다</b> · <b>과적합에 강하다</b>.</span></div>
+    <div class="fl"><b>③ 여러 도메인에 쓴다</b><span>문장 → 비디오 생성 · 영상 → 영상 변환 · 영상 검색 · 역(reverse) 영상 검색.</span></div>
+    <div class="fl"><b>④ 잘하는 것 · 대표 모델</b><span>문장 프롬프트로 <b>사실적이고 일관된</b> 영상을 만들고, 영상 변환 · 검색을 효율적으로 처리한다. 대표 모델: <b>Stable Diffusion · DALL-E 2 · Imagen</b>.</span></div>
+  </div>
+  <p><b>②의 &lsquo;왜&rsquo;까지 쓰면 서술형 점수가 오른다</b> (보충)</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>장점</th><th>왜 그런가</th><th>비교 대상</th></tr></thead>
+    <tbody>
+      <tr><td>영상 품질</td><td>한 번에 만들지 않고 <b>수백 단계에 걸쳐 조금씩</b> 노이즈를 걷으며 고친다</td><td>VAE는 흐릿함(<a class="ext" href="#vae">24~26p</a>)</td></tr>
+      <tr><td>안정적 학습 · 다양성</td><td>손실이 <b>노이즈 MSE 하나</b>(<a class="ext" href="#dloss-essay">40p</a>) &mdash; 두 신경망을 겨루게 하지 않는다</td><td>GAN은 학습 불안정 · 모드 붕괴</td></tr>
+      <tr><td>과적합에 강함</td><td>매번 <b>무작위 t와 무작위 노이즈 ε</b>로 다른 학습 예를 만들어 배운다 &mdash; 같은 영상도 매번 다른 문제가 된다</td><td>&mdash;</td></tr>
+      <tr><td>해석 가능한 잠재 공간</td><td>전방 과정이 수식으로 고정되어 있어 <span class="tex">x_t</span>가 &lsquo;원본 얼마 + 노이즈 얼마&rsquo;로 정확히 정해진다(<a class="ext" href="#fwd-note">38p</a>)</td><td>GAN의 z는 의미를 따로 찾아야 한다</td></tr>
+    </tbody>
+  </table></div>
+  <details class="ans">
+    <summary>모범 답안 &mdash; &ldquo;확산 모델의 개념과 장점, 활용을 서술하시오&rdquo;</summary>
+    <p>확산 모델은 데이터가 생성되는 과정을 흉내 내는 생성 모델로, <b>전방 과정</b>에서 원본 영상에 가우시안 노이즈를 단계적으로 더해 완전한 노이즈로 만들고, <b>역방 과정</b>에서 신경망(U-Net)이 각 단계의 노이즈를 예측해 걷어 내는 법을 배운다. 즉 일련의 연산으로 <b>단순한 노이즈 분포를 복잡한 데이터 분포로 바꾼다</b>.</p>
+    <p>기존 생성 모델과 비교하면 <b>영상 품질이 높고</b>(VAE보다 선명), 손실이 노이즈 예측 오차 하나라 <b>학습이 안정적</b>이며(GAN의 불안정 · 모드 붕괴가 없음), 무작위 시점과 노이즈로 매번 다른 학습 예를 만들어 <b>과적합에 강하고</b>, 전방 과정이 수식으로 정해져 있어 <b>잠재 공간을 해석하기 쉽다</b>. 단점은 수백 단계를 거쳐야 해서 <b>생성이 느리다</b>는 것이고, 최근 연구는 더 적은 단계로 효율적으로 생성하면서 가능도 성능을 높이는 방향이다.</p>
+    <p>활용 분야는 문장 프롬프트 기반 영상 생성, 초해상화, 도메인 적응 · 스타일 변환, 인페인팅 · 아웃페인팅, 문장 → 비디오 생성, 영상 검색 등으로 넓다. 대표 모델로는 <b>Stable Diffusion</b>(잠재 공간 확산 · 공개 모델), <b>DALL-E 2</b>(OpenAI), <b>Imagen</b>(Google, 학습된 텍스트 인코더 + 초해상도 연쇄)이 있으며, 오늘날 가장 각광받는 생성형 모델이다.</p>
+  </details>
+</div>
+
+<div class="pit">
+  <p class="pit-h">⚠ 여기서 갈린다 &mdash; 필기 다듬기</p>
+  <ul class="ul">
+    <li><b>&lsquo;low likelihood를 만든다&rsquo;</b> &mdash; 글자 그대로면 &lsquo;가능도를 낮춘다&rsquo;(나쁜 쪽)로 읽힌다. 뜻은 <b>음의 로그 가능도(NLL)를 낮춘다 = 가능도를 높인다</b>, 즉 데이터를 더 잘 설명하게 만든다는 것이다. 서술형에는 &lsquo;<b>더 효율적으로 생성하면서 가능도 성능을 높인다</b>&rsquo;로 쓰자.</li>
+    <li><b>Deep Dream Generator = 구글?</b> &mdash; <b>DeepDream 알고리즘</b>(2015)은 구글 연구자가 만든 것으로, 학습된 CNN이 본 무늬를 영상에 증폭해 꿈같은 그림을 만드는 방법이다(확산 모델 아님). 42p의 <b>Deep Dream Generator</b>는 그 이름을 딴 별도의 웹 서비스이고, 지금은 확산 기반 생성 기능을 제공한다.</li>
+    <li><b>&lsquo;가역 연산&rsquo;이라도 역방향은 학습한다</b> &mdash; 노이즈를 더하는 방향은 수식으로 고정이지만, 걷어 내는 방향 <span class="tex">p_\theta(x_{t-1}|x_t)</span>은 계산할 수 없어 신경망이 근사한다(<a class="ext" href="#fwd-note">전방 vs 역방</a>).</li>
+    <li><b>대표 모델 세 개만 쓰라면</b> &mdash; 교안 43p가 직접 꼽은 <b>Stable Diffusion · DALL-E 2 · Imagen</b>.</li>
+  </ul>
+</div>
+
 <div class="pt gyo">
   <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>네 생성 모델 한눈에 (44p)</h3>
   <div class="tbl-wrap">
