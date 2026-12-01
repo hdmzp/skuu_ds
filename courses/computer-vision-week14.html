@@ -1169,6 +1169,42 @@ table.acc{min-width:0}
   <p>44p의 세 원(고품질 샘플 · 빠른 샘플링 · 다양성)은 <b>생성 모델의 삼중고(trilemma)</b>라 불린다 &mdash; 셋을 모두 갖춘 모델은 없다.</p>
 </div>
 
+<div class="pt live" id="tri-note">
+  <h3 class="pt-h"><span class="bdg bdg-live">내 필기</span><span class="bdg bdg-exam">서술형 대비</span>마지막 슬라이드 정리 &mdash; 생성 모델의 트릴레마와 네 구조 (44p)</h3>
+  <p><b>① 트릴레마 (왼쪽 삼각형)</b> &mdash; 생성 모델은 <b>고품질 샘플</b>(High Quality) · <b>빠른 샘플링</b>(Fast Sampling) · <b>다양성 / 모드 커버리지</b>(Mode Coverage) 세 가지를 동시에 만족하기 어렵고, 각 모델은 이 중 <span class="hi">두 가지에 강하고 하나가 약하다.</span></p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>모델</th><th>강점</th><th>약점</th><th>왜 그런가 (보충)</th></tr></thead>
+    <tbody>
+      <tr><td><b>GAN</b></td><td>고품질 · 빠른 샘플링</td><td><b>다양성 부족</b> (모드 붕괴)</td><td>생성자 한 번 통과로 끝나서 빠르다. 판별자를 속이기 쉬운 몇 가지만 반복해 만들 수 있다(<a class="ext" href="#gan">05</a>)</td></tr>
+      <tr><td><b>VAE</b></td><td>빠른 샘플링 · 높은 다양성</td><td>샘플 품질이 상대적으로 낮다 (<b>흐릿함</b>)</td><td>디코더 한 번이면 끝. 모든 데이터를 덮도록 가능도 하한을 최대화해 다양하지만, 평균을 내는 경향 때문에 흐려진다(<a class="ext" href="#vae">04</a>)</td></tr>
+      <tr><td><b>확산 모델</b></td><td>고품질 · 높은 다양성</td><td><b>느린 샘플링</b> (여러 단계 반복)</td><td>노이즈를 수백~1,000단계에 걸쳐 걷어 내야 한다. 대신 단계마다 조금씩 고쳐 선명하고, 안정적으로 배운다(<a class="ext" href="#diffusion">06</a>)</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>② 네 생성 모델의 구조와 원리 (오른쪽 그림)</b></p>
+  <div class="flow">
+    <div class="fl"><b>자기회귀 (PixelRNN / CNN)</b><span>앞의 픽셀 · 변수가 주어졌을 때 <b>다음 변수의 조건부 확률</b>을 차례로 배워 생성한다: <span class="tex">x^0\to x^1\to\cdots\to x^D</span>, 즉 <span class="tex">p(x)=\prod_i p(x_i|x_1,\dots,x_{i-1})</span> (<a class="ext" href="#pixelcnn">02</a>)</span></div>
+    <div class="fl"><b>VAE</b><span>입력 x를 인코더 <span class="tex">q_\phi(z|x)</span>로 잠재 변수 z에 압축하고, 디코더 <span class="tex">p_\theta(x|z)</span>로 복원한다. <b>변분 하한(ELBO)을 최대화</b>해 학습한다</span></div>
+    <div class="fl"><b>GAN</b><span>노이즈 z로 가짜 x′를 만드는 생성자 <span class="tex">G(z)</span>와, 진짜 x · 가짜 x′를 1 / 0으로 가려내는 판별자 <span class="tex">D(x)</span>가 겨루는 <b>적대적 학습</b></span></div>
+    <div class="fl"><b>확산 모델</b><span>원본 x에 가우시안 노이즈를 점점 더해 완전한 노이즈 <span class="tex">x_T</span>로 만든 뒤, <b>역방향으로 한 단계씩 노이즈를 걷어</b> 데이터를 만든다</span></div>
+  </div>
+  <details class="ans">
+    <summary>모범 답안 &mdash; &ldquo;생성 모델의 트릴레마를 설명하고 GAN · VAE · 확산 모델을 비교하시오&rdquo;</summary>
+    <p>생성 모델에는 <b>고품질 샘플 · 빠른 샘플링 · 다양성(모드 커버리지)</b>의 세 가지 바람이 있지만, 이를 동시에 만족하기 어려워 이를 <b>생성 모델의 트릴레마</b>라 한다.</p>
+    <p><b>GAN</b>은 생성자와 판별자의 적대적 학습으로 선명한 영상을 생성자 한 번 통과로 빠르게 만들지만, 판별자를 속이기 쉬운 일부 영상만 반복하는 <b>모드 붕괴</b>로 다양성이 부족하다. <b>VAE</b>는 인코더로 입력을 잠재 변수 z에 압축하고 디코더로 복원하며 변분 하한을 최대화한다. 디코더 한 번으로 빠르게 다양한 샘플을 만들지만 결과가 <b>흐릿해</b> 품질이 낮다. <b>확산 모델</b>은 원본에 노이즈를 점진적으로 더한 뒤 역방향으로 노이즈를 단계별로 제거하는 법을 배워 <b>품질과 다양성</b>이 모두 뛰어나지만, 수백 단계를 반복해야 해 <b>샘플링이 느리다</b>.</p>
+    <p>따라서 빠른 생성이 중요하면 GAN · VAE를, 품질과 다양성이 중요하면 확산 모델을 고르며, 확산 모델의 속도 문제를 줄이기 위해 DDIM 같은 빠른 샘플러와 잠재 공간에서 확산하는 LDM(Stable Diffusion)이 나왔다.</p>
+  </details>
+</div>
+
+<div class="pit">
+  <p class="pit-h">⚠ 여기서 갈린다 &mdash; 트릴레마에서 헷갈리는 곳</p>
+  <ul class="ul">
+    <li><b>약점만 외우면 된다</b> &mdash; 강점은 &lsquo;나머지 둘&rsquo;이다. GAN = <b>다양성</b> ✗, VAE = <b>품질</b> ✗, 확산 = <b>속도</b> ✗.</li>
+    <li><b>자기회귀 모델은 삼각형에 없다</b> &mdash; 교안 표에서도 &lsquo;&mdash;&rsquo;. 참고로 픽셀을 하나씩 순서대로 만들어서 <b>느리다</b>는 점은 확산 모델과 같다(<a class="ext" href="#pixelcnn">02</a>).</li>
+    <li><b>모드 붕괴 = 다양성(모드 커버리지) 부족</b> &mdash; 데이터 분포의 여러 봉우리(모드) 가운데 일부만 만든다는 뜻이다. 품질 문제가 아니다.</li>
+    <li><b>표기</b> &mdash; 확산 모델의 마지막 노이즈는 보통 <span class="tex">x_T</span>로 쓴다(그림의 <span class="tex">z_T</span>와 같은 것). 판별자 출력도 0 / 1 딱 두 값이 아니라 &lsquo;진짜일 확률&rsquo;(0~1 사이 값)이다.</li>
+  </ul>
+</div>
+
 <div class="pt plus">
   <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>숫자로 보는 전방 과정 · 왜 노이즈를 예측하나</h3>
   <p><span class="tex">\bar\alpha_t=0.25</span>인 시점이라면 <span class="tex">\mathbf x_t=0.5\,\mathbf x_0+\sqrt{0.75}\,\boldsymbol\epsilon\approx0.5\,\mathbf x_0+0.87\,\boldsymbol\epsilon</span> &mdash; 원본은 절반만, 노이즈가 더 크게 섞여 있다. <span class="tex">t\to T</span>이면 <span class="tex">\bar\alpha_T\approx0</span>이라 <span class="tex">\mathbf x_T\approx\boldsymbol\epsilon</span>, 순수한 노이즈다. 학습은 아무 t나 골라 이 식으로 <b>한 번에</b> <span class="tex">\mathbf x_t</span>를 만들고, 신경망이 섞인 ε를 맞히게 하면 된다 &mdash; T단계를 다 돌 필요가 없어 학습이 단순하다.</p>
