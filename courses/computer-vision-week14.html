@@ -942,10 +942,60 @@ table.acc{min-width:0}
 
 <div class="pt gyo">
   <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>전방 확산과 역방 확산 (38 · 39p)</h3>
-  <div class="fx"><div class="tex-d">q(\mathbf x_t|\mathbf x_{t-1})=\mathcal N\big(\mathbf x_t;\sqrt{1-\beta_t}\,\mathbf x_{t-1},\,\beta_t\mathbf I\big),\qquad q(\mathbf x_t|\mathbf x_0)=\mathcal N\big(\mathbf x_t;\sqrt{\bar\alpha_t}\,\mathbf x_0,\,(1-\bar\alpha_t)\mathbf I\big)</div>
+  <div class="fx"><div class="tex-d">\begin{gathered}q(\mathbf x_t|\mathbf x_{t-1})=\mathcal N\big(\mathbf x_t;\sqrt{1-\beta_t}\,\mathbf x_{t-1},\,\beta_t\mathbf I\big)\\ q(\mathbf x_t|\mathbf x_0)=\mathcal N\big(\mathbf x_t;\sqrt{\bar\alpha_t}\,\mathbf x_0,\,(1-\bar\alpha_t)\mathbf I\big)\end{gathered}</div>
   <p class="fx-note"><b>전방 과정</b> &mdash; 입력 영상에 가우시안 노이즈를 총 <b>T단계</b>에 걸쳐 조금씩 더한다(조건부 가우시안). t 시점의 영상이 t+1 시점으로 가는 <b>고정된 마르코프 연쇄</b>로 본다. <span class="tex">\bar\alpha_t=\prod_{s\le t}(1-\beta_s)</span>라서 한 번에 t단계로 건너뛸 수 있다. 38p 아래는 선형 · 시그모이드 · 이차 노이즈 일정(scheduling)이다.</p></div>
-  <div class="fx"><div class="tex-d">p_\theta(\mathbf x_{0:T})=p(\mathbf x_T)\prod_{t=1}^{T}p_\theta(\mathbf x_{t-1}|\mathbf x_t),\qquad p_\theta(\mathbf x_{t-1}|\mathbf x_t)=\mathcal N\big(\mathbf x_{t-1};\boldsymbol\mu_\theta(\mathbf x_t,t),\boldsymbol\Sigma_\theta(\mathbf x_t,t)\big)</div>
+  <div class="fx"><div class="tex-d">\begin{gathered}p_\theta(\mathbf x_{0:T})=p(\mathbf x_T)\prod_{t=1}^{T}p_\theta(\mathbf x_{t-1}|\mathbf x_t)\\ p_\theta(\mathbf x_{t-1}|\mathbf x_t)=\mathcal N\big(\mathbf x_{t-1};\boldsymbol\mu_\theta(\mathbf x_t,t),\boldsymbol\Sigma_\theta(\mathbf x_t,t)\big)\end{gathered}</div>
   <p class="fx-note"><b>역방 과정</b> &mdash; 진짜 <span class="tex">q(\mathbf x_{t-1}|\mathbf x_t)</span>는 계산할 수 없으므로 신경망 <span class="tex">p_\theta</span>로 근사한다(변분 하한 사용). 신경망의 역할은 일반적으로 t 시점 영상에 들어 있는 <b>노이즈 전체를 예측</b>하는 것이고, 그 예측을 실제로 더한 노이즈와 비교해 학습한다. 39p 오른쪽은 2D 스위스 롤 데이터에서 노이즈가 다시 롤 모양으로 모이는 예다.</p></div>
+</div>
+
+<div class="pt live" id="fwd-note">
+  <h3 class="pt-h"><span class="bdg bdg-live">내 필기</span>전방(순방향) 확산 과정 &mdash; 노이즈를 조금씩 더해 완전히 망가뜨린다 (38p)</h3>
+  <p><b>확산 모델 한 줄</b> &mdash; 원본에 노이즈를 조금씩 더해 완전히 망가뜨리는 <b>전방 과정(Forward)</b>을 거친 뒤, 거꾸로 노이즈를 한 단계씩 걷어 내며 원본을 되살리는 <b>역방 과정(Reverse)</b>을 배워 새 영상을 만든다. 38p는 그중 <b>전방 과정</b>이다.</p>
+  <ul class="ul">
+    <li><b>점진적 노이즈 추가</b> &mdash; 원본 <span class="tex">x_0</span>에 총 <b>T번</b>에 걸쳐 가우시안 노이즈를 조금씩 더해, 마지막 <span class="tex">x_T</span>에는 무작위 노이즈만 남게 한다.</li>
+    <li><b>마르코프 연쇄</b> &mdash; 지금 영상 <span class="tex">x_t</span>는 <b>바로 앞 단계</b> <span class="tex">x_{t-1}</span>에만 의존하는 고정된 확률 과정이다.</li>
+    <li><b>한 단계씩</b> <span class="tex">q(x_t|x_{t-1})=\mathcal N(x_t;\sqrt{1-\beta_t}\,x_{t-1},\,\beta_t\mathbf I)</span> &mdash; 앞 영상을 <span class="tex">\sqrt{1-\beta_t}</span>배로 살짝 줄이고 <span class="tex">\beta_t</span>만큼의 노이즈를 섞는다. <span class="tex">\beta_t</span>가 그 단계에 넣는 노이즈의 양(<b>분산</b>)이다.</li>
+    <li><b>한 번에 t단계로 점프</b> <span class="tex">q(x_t|x_0)=\mathcal N(x_t;\sqrt{\bar\alpha_t}\,x_0,\,(1-\bar\alpha_t)\mathbf I)</span> &mdash; 가우시안의 성질 덕분에 1단계부터 차례로 계산하지 않고 원본에서 곧바로 임의의 t시점 영상을 뽑는다. <span class="hi">학습 속도를 높이는 핵심 트릭.</span></li>
+    <li><b>노이즈 일정(scheduling)</b> &mdash; 아래 그래프처럼 단계가 지날수록 <span class="tex">\beta_t</span>를 어떤 속도로 키울지 정한다. Linear(선형) · Sigmoid(S자) · Quadratic(2차)에 따라 영상이 노이즈로 덮이는 속도가 다르다.</li>
+  </ul>
+  <p><span class="hi">전방 과정은 학습 없이 수식으로 고정</span>되어 있고, 신경망(주로 U-Net)이 배우는 것은 <b>역방 과정</b> &mdash; 노이즈 낀 <span class="tex">x_t</span>를 보고 섞인 노이즈를 예측해 덜어 내는 일이다.</p>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>두 식을 한 줄씩 &mdash; 왜 √(1−β)이고, 어떻게 한 번에 점프하나</h3>
+  <p><b>① 왜 하필 <span class="tex">\sqrt{1-\beta_t}</span>배로 줄이나</b> &mdash; 영상 값의 분산이 1이라고 하자. 줄인 영상의 분산은 <span class="tex">(1-\beta_t)\cdot1</span>, 더한 노이즈의 분산은 <span class="tex">\beta_t</span>. 합치면</p>
+  <div class="fx"><div class="tex-d">(1-\beta_t)+\beta_t=1</div>
+  <p class="fx-note">그래서 아무리 많이 더해도 값이 커지거나 작아지지 않고 <b>분산 1</b>이 유지된다. 그냥 노이즈만 더하면(줄이지 않으면) 단계마다 분산이 쌓여 값이 끝없이 커진다. 예: <span class="tex">\beta_t=0.01</span>이면 영상은 <span class="tex">\sqrt{0.99}\approx0.995</span>배, 노이즈 표준편차는 <span class="tex">\sqrt{0.01}=0.1</span>.</p></div>
+  <p><b>② 한 단계를 &lsquo;뽑는 식&rsquo;으로</b> &mdash; <span class="tex">\alpha_t=1-\beta_t</span>로 두면 (재매개변수화, <a class="ext" href="#vae-posterior-live">22p</a>와 같은 방법)</p>
+  <div class="fx"><div class="tex-d">\begin{gathered}x_t=\sqrt{\alpha_t}\,x_{t-1}+\sqrt{1-\alpha_t}\,\epsilon_1\\ \epsilon_1\sim\mathcal N(0,\mathbf I)\end{gathered}</div></div>
+  <p><b>③ 두 단계를 겹쳐 보면</b> &mdash; <span class="tex">x_{t-1}=\sqrt{\alpha_{t-1}}\,x_{t-2}+\sqrt{1-\alpha_{t-1}}\,\epsilon_2</span>를 위 식에 넣는다.</p>
+  <div class="fx"><div class="tex-d">\begin{aligned}x_t=\;&\sqrt{\alpha_t\alpha_{t-1}}\,x_{t-2}\\&+\underbrace{\sqrt{\alpha_t(1-\alpha_{t-1})}\,\epsilon_2+\sqrt{1-\alpha_t}\,\epsilon_1}_{\text{독립 가우시안 둘의 합}}\end{aligned}</div>
+  <p class="fx-note">독립인 가우시안 둘을 더하면 분산끼리 더한 가우시안 하나가 된다: <span class="tex">\alpha_t(1-\alpha_{t-1})+(1-\alpha_t)=1-\alpha_t\alpha_{t-1}</span>. 그래서 <span class="tex">x_t=\sqrt{\alpha_t\alpha_{t-1}}\,x_{t-2}+\sqrt{1-\alpha_t\alpha_{t-1}}\,\epsilon</span> &mdash; 두 단계가 <b>한 단계 모양</b>으로 합쳐진다.</p></div>
+  <p><b>④ t단계까지 반복하면</b> &mdash; α들이 계속 곱해지므로 <span class="tex">\bar\alpha_t=\alpha_1\alpha_2\cdots\alpha_t</span>(곱)로 두고</p>
+  <div class="fx"><div class="tex-d">\begin{gathered}x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\epsilon\\ \Updownarrow\\ q(x_t|x_0)=\mathcal N\big(x_t;\sqrt{\bar\alpha_t}\,x_0,(1-\bar\alpha_t)\mathbf I\big)\end{gathered}</div>
+  <p class="fx-note">숫자로: β를 0.01로 고정하면 <span class="tex">\bar\alpha_2=0.99^2=0.9801</span>, <span class="tex">\bar\alpha_{100}=0.99^{100}\approx0.366</span>, <span class="tex">\bar\alpha_{500}\approx0.0066</span> &mdash; 500단계쯤이면 원본 비중 <span class="tex">\sqrt{0.0066}\approx0.08</span>로 거의 노이즈다. 학습할 때는 t를 아무거나 골라 이 식 한 줄로 <span class="tex">x_t</span>를 만든다.</p></div>
+  <p><b>⑤ 노이즈 일정 세 가지</b> (38p 아래 그래프)</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>일정</th><th><span class="tex">\beta_t</span>가 커지는 모양</th><th>영상이 망가지는 속도</th></tr></thead>
+    <tbody>
+      <tr><td>Linear (선형)</td><td>일정한 기울기로 증가 (DDPM: 0.0001 → 0.02, T = 1000)</td><td>앞 · 중간에서 빨리 망가지고, 뒤쪽 단계는 이미 거의 노이즈라 덜 쓸모 있다</td></tr>
+      <tr><td>Sigmoid (S자)</td><td>처음 · 끝은 천천히, 가운데서 빠르게</td><td>원본이 처음엔 오래 남다가 가운데서 빠르게 덮인다</td></tr>
+      <tr><td>Quadratic (2차)</td><td>처음엔 아주 작다가 점점 가파르게</td><td>앞쪽에서 아주 천천히 망가진다</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="pit">
+  <p class="pit-h">⚠ 여기서 갈린다 &mdash; 전방 vs 역방, β vs ᾱ</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>전방 과정 <span class="tex">q</span></th><th>역방 과정 <span class="tex">p_\theta</span></th></tr></thead>
+    <tbody>
+      <tr><td>방향</td><td><span class="tex">x_0\to x_T</span> (노이즈 더하기)</td><td><span class="tex">x_T\to x_0</span> (노이즈 걷기 = 생성)</td></tr>
+      <tr><td>학습</td><td><b>없음</b> &mdash; β 일정만 정하면 수식으로 고정</td><td><b>신경망(U-Net)이 학습</b> &mdash; 섞인 노이즈 ε 예측</td></tr>
+      <tr><td>언제 쓰나</td><td>학습 데이터 만들기(정답 노이즈를 알고 있다)</td><td>새 영상 생성 · 학습 대상</td></tr>
+    </tbody>
+  </table></div>
+  <p><span class="tex">\beta_t</span>는 <b>그 단계 하나</b>에 넣는 노이즈의 <b>분산</b>(표준편차가 아니다 &mdash; 표준편차는 <span class="tex">\sqrt{\beta_t}</span>), <span class="tex">\bar\alpha_t</span>는 처음부터 t까지 <b>남은 원본의 비율</b>로 <span class="tex">(1-\beta)</span>들의 <b>곱</b>이다(합이 아니다). t가 커질수록 <span class="tex">\beta_t</span>는 커지고 <span class="tex">\bar\alpha_t</span>는 0으로 작아진다. 마지막 <span class="tex">x_T</span>는 &lsquo;정확히&rsquo;가 아니라 <span class="tex">\bar\alpha_T\approx0</span>이라 <b>거의</b> <span class="tex">\mathcal N(0,\mathbf I)</span>다.</p>
 </div>
 
 <div class="pt gyo">
