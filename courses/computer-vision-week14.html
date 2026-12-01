@@ -346,6 +346,17 @@ code{background:#eef2fb;border:1px solid #dbe3f5;border-radius:4px;padding:1px 5
 .bdg-pres{background:#f5f0fd;color:#6d28d9;border:1px solid #d6c7f5}
 .bdg-exam{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}
 
+/* 서술형 예상문제 — 답안 접기 */
+details.ans{margin-top:11px;border-top:1px dashed var(--border);padding-top:9px}
+details.ans > summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--green);list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:'▸';display:inline-block;transition:transform .15s}
+details.ans[open] > summary::before{transform:rotate(90deg)}
+details.ans:not([open]) > summary::after{content:'— 먼저 써 보고 눌러서 확인';font-weight:500;color:var(--muted);font-size:11.5px}
+.ans p{font-size:13.5px;line-height:1.9;color:#2d3748;margin-top:8px}
+.ans p b{color:var(--ink)}
+.essay-q{font-size:14.5px;font-weight:700;line-height:1.7;color:var(--ink);background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:10px 13px;margin:4px 0 6px}
+
 /* ===== 개념 카드 ===== */
 .pt{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);
   border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px;margin:11px 0}
@@ -969,7 +980,7 @@ table.acc{min-width:0}
   <p><b>② 한 단계를 &lsquo;뽑는 식&rsquo;으로</b> &mdash; <span class="tex">\alpha_t=1-\beta_t</span>로 두면 (재매개변수화, <a class="ext" href="#vae-posterior-live">22p</a>와 같은 방법)</p>
   <div class="fx"><div class="tex-d">\begin{gathered}x_t=\sqrt{\alpha_t}\,x_{t-1}+\sqrt{1-\alpha_t}\,\epsilon_1\\ \epsilon_1\sim\mathcal N(0,\mathbf I)\end{gathered}</div></div>
   <p><b>③ 두 단계를 겹쳐 보면</b> &mdash; <span class="tex">x_{t-1}=\sqrt{\alpha_{t-1}}\,x_{t-2}+\sqrt{1-\alpha_{t-1}}\,\epsilon_2</span>를 위 식에 넣는다.</p>
-  <div class="fx"><div class="tex-d">\begin{aligned}x_t=\;&\sqrt{\alpha_t\alpha_{t-1}}\,x_{t-2}\\&+\underbrace{\sqrt{\alpha_t(1-\alpha_{t-1})}\,\epsilon_2+\sqrt{1-\alpha_t}\,\epsilon_1}_{\text{독립 가우시안 둘의 합}}\end{aligned}</div>
+  <div class="fx"><div class="tex-d">\begin{aligned}x_t=\;&amp;\sqrt{\alpha_t\alpha_{t-1}}\,x_{t-2}\\&amp;+\underbrace{\sqrt{\alpha_t(1-\alpha_{t-1})}\,\epsilon_2+\sqrt{1-\alpha_t}\,\epsilon_1}_{\text{독립 가우시안 둘의 합}}\end{aligned}</div>
   <p class="fx-note">독립인 가우시안 둘을 더하면 분산끼리 더한 가우시안 하나가 된다: <span class="tex">\alpha_t(1-\alpha_{t-1})+(1-\alpha_t)=1-\alpha_t\alpha_{t-1}</span>. 그래서 <span class="tex">x_t=\sqrt{\alpha_t\alpha_{t-1}}\,x_{t-2}+\sqrt{1-\alpha_t\alpha_{t-1}}\,\epsilon</span> &mdash; 두 단계가 <b>한 단계 모양</b>으로 합쳐진다.</p></div>
   <p><b>④ t단계까지 반복하면</b> &mdash; α들이 계속 곱해지므로 <span class="tex">\bar\alpha_t=\alpha_1\alpha_2\cdots\alpha_t</span>(곱)로 두고</p>
   <div class="fx"><div class="tex-d">\begin{gathered}x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\epsilon\\ \Updownarrow\\ q(x_t|x_0)=\mathcal N\big(x_t;\sqrt{\bar\alpha_t}\,x_0,(1-\bar\alpha_t)\mathbf I\big)\end{gathered}</div>
@@ -1002,6 +1013,57 @@ table.acc{min-width:0}
   <h3 class="pt-h"><span class="bdg bdg-gyo">교안</span>잡음 제거 신경망과 손실 (40p)</h3>
   <div class="fx"><div class="tex-d">L_{simple}(\theta)=\mathbb E_{t,\mathbf x_0,\boldsymbol\epsilon}\Big[\big\lVert\boldsymbol\epsilon-\boldsymbol\epsilon_\theta\big(\sqrt{\bar\alpha_t}\,\mathbf x_0+\sqrt{1-\bar\alpha_t}\,\boldsymbol\epsilon,\;t\big)\big\rVert^2\Big]</div>
   <p class="fx-note">잡음 제거 신경망은 <b>U-Net</b>(13주차)이고, 시간 t는 시간 표현 → 완전 연결 층을 거쳐 각 층에 들어간다. 원래 손실은 정규화(KL) · 잡음 제거 과정(단계별 KL 합) · 재구성 세 항이지만, DDPM은 이를 &lsquo;<b>더한 노이즈 ε를 맞히는 제곱 오차</b>&rsquo;로 단순화했다. 생성은 <span class="tex">t=T=1000</span>의 <span class="tex">\mathbf x_{1000}\sim N(0,I)</span>에서 시작해 U-Net으로 노이즈를 예측하고 빼기를 반복한다.</p></div>
+</div>
+
+<div class="pt live" id="dloss-essay">
+  <h3 class="pt-h"><span class="bdg bdg-exam">서술형 예상문제</span><span class="bdg bdg-live">내 필기</span>확산 모델 손실의 세 항 &mdash; 정규화 · 노이즈 제거 · 복원 (40p)</h3>
+  <p class="essay-q">확산 모델의 손실 함수는 VAE의 ELBO(변분 하한)에서 유도되며 세 항으로 나뉜다. 각 항의 수식과 역할을 쓰고, 실제 학습에서 어떤 항이 어떻게 쓰이는지 설명하시오.</p>
+  <div class="flow">
+    <div class="fl"><b>① 정규화 (Regularization)</b><span><span class="tex">D_{KL}\big(q(x_T|x_0)\,\|\,p(x_T)\big)</span><br>원본에 노이즈를 끝까지 더한 분포가 사전 분포 <span class="tex">\mathcal N(0,\mathbf I)</span>와 얼마나 가까운지 잰다.<br><b>학습에서</b>: 전방 과정이 고정이고 θ가 없어 <b>상수 → 무시</b></span></div>
+    <div class="fl"><b>② 노이즈 제거 (Denoising) &mdash; 핵심</b><span><span class="tex">\sum_{t=2}^{T}D_{KL}\big(q(x_{t-1}|x_t,x_0)\,\|\,p_\theta(x_{t-1}|x_t)\big)</span><br>x₀를 알 때의 <b>정답 역방향 분포</b>와, U-Net이 <span class="tex">x_t</span>만 보고 예측한 분포의 차이를 모든 단계에서 줄인다.<br><b>학습에서</b>: 정리하면 <span class="tex">L_{simple}</span> = 섞은 노이즈 ε와 예측 <span class="tex">\epsilon_\theta</span>의 <b>평균제곱오차</b></span></div>
+    <div class="fl"><b>③ 복원 (Reconstruction)</b><span><span class="tex">-\mathbb E_q\big[\log p_\theta(x_0|x_1)\big]</span><br>마지막 한 걸음(t = 1)에서 거의 깨끗한 <span class="tex">x_1</span>로부터 원본 <span class="tex">x_0</span>를 얼마나 잘 되살리는지(음의 로그 가능도).<br><b>학습에서</b>: 최소화 (DDPM은 t = 1도 ε 예측에 묶어 함께 처리)</span></div>
+  </div>
+  <p><b>한 줄 요약</b> &mdash; 정규화는 마지막 노이즈 분포가 가우시안이 되게 맞추고, 노이즈 제거는 중간 단계마다 노이즈를 정확히 예측해 걷어 내게 하고, 복원은 마지막 한 걸음에서 선명한 x₀로 마무리한다.</p>
+  <details class="ans">
+    <summary>모범 답안</summary>
+    <p>확산 모델의 손실 함수는 VAE의 ELBO와 같은 방식으로 유도되며 <b>정규화 · 노이즈 제거 · 복원</b>의 세 항으로 구성된다.</p>
+    <p>첫째, <b>정규화 항</b> <span class="tex">D_{KL}(q(x_T|x_0)\,\|\,p(x_T))</span>은 원본 <span class="tex">x_0</span>에 노이즈를 끝까지 더한 최종 분포가 사전에 정한 표준 정규 분포 <span class="tex">\mathcal N(0,\mathbf I)</span>와 얼마나 가까운지를 잰다. 전방 과정은 노이즈 일정 β로 <b>고정</b>되어 있고 학습 모수 θ가 관여하지 않으므로, 최적화에서는 <b>상수로 취급해 무시</b>한다.</p>
+    <p>둘째, <b>노이즈 제거 항</b> <span class="tex">\sum_{t=2}^{T}D_{KL}(q(x_{t-1}|x_t,x_0)\,\|\,p_\theta(x_{t-1}|x_t))</span>은 학습의 <b>핵심</b>이다. 원본을 알 때의 정답 역방향 분포 <span class="tex">q(x_{t-1}|x_t,x_0)</span>는 닫힌 식의 가우시안으로 계산되고, U-Net이 <span class="tex">x_t</span>만 보고 예측한 분포 <span class="tex">p_\theta(x_{t-1}|x_t)</span>와의 KL 발산을 모든 단계에서 줄인다. 두 가우시안의 KL은 평균의 차이로 정리되고, 평균을 노이즈 ε로 다시 쓰면 실제로 섞은 노이즈 ε와 모델이 예측한 노이즈 <span class="tex">\epsilon_\theta</span>의 <b>평균제곱오차</b> <span class="tex">L_{simple}(\theta)=\mathbb E_{t,x_0,\epsilon}\big[\lVert\epsilon-\epsilon_\theta(\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon,t)\rVert^2\big]</span>로 단순화된다.</p>
+    <p>셋째, <b>복원 항</b> <span class="tex">-\mathbb E_q[\log p_\theta(x_0|x_1)]</span>은 노이즈가 거의 걷힌 마지막 상태 <span class="tex">x_1</span>로부터 원본 <span class="tex">x_0</span>를 얼마나 정확히 복원하는지를 <b>음의 로그 가능도</b>로 평가해 최소화한다. 이로써 순수한 노이즈에서 선명한 영상을 생성하는 전체 과정이 완성된다.</p>
+  </details>
+</div>
+
+<div class="pt plus">
+  <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>VAE의 ELBO와 나란히 놓기 · 왜 결국 &lsquo;노이즈 MSE&rsquo;가 되나</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>VAE (<a class="ext" href="#vae">23p</a>)</th><th>확산 모델</th></tr></thead>
+    <tbody>
+      <tr><td>잠재 변수</td><td>z 하나</td><td><span class="tex">x_1,\dots,x_T</span> 여러 단계 (z ≈ <span class="tex">x_T</span>)</td></tr>
+      <tr><td>인코더</td><td><span class="tex">q_\phi(z|x)</span> &mdash; <b>학습</b></td><td>전방 과정 <span class="tex">q</span> &mdash; <b>고정</b>(학습 없음)</td></tr>
+      <tr><td>정규화 항</td><td><span class="tex">D_{KL}(q_\phi(z|x)\,\|\,p(z))</span> &mdash; 학습에 쓴다</td><td><span class="tex">D_{KL}(q(x_T|x_0)\,\|\,p(x_T))</span> &mdash; 상수라 버린다</td></tr>
+      <tr><td>재구성 항</td><td><span class="tex">\mathbf E[\log p_\theta(x|z)]</span></td><td>복원 항 + <b>단계마다의 노이즈 제거 항</b></td></tr>
+    </tbody>
+  </table></div>
+  <p><b>노이즈 제거 항이 MSE가 되는 세 걸음</b></p>
+  <ul class="ul">
+    <li><b>① 정답 분포가 계산된다</b> &mdash; <span class="tex">q(x_{t-1}|x_t,x_0)</span>는 전방 과정의 <b>사후 분포</b>다. x₀를 알면 평균 <span class="tex">\tilde\mu_t(x_t,x_0)</span>, 분산 <span class="tex">\tilde\beta_t</span>인 가우시안으로 닫힌 식이 나온다(<a class="ext" href="#vae-posterior-live">22p 강의 강조 &mdash; 사후 분포가 중요해졌다</a>).</li>
+    <li><b>② 분산이 같은 가우시안 둘의 KL은 평균 차이의 제곱</b> &mdash; 모델의 분산도 고정해 두면 <span class="tex">D_{KL}\propto\lVert\tilde\mu_t-\mu_\theta\rVert^2</span>. KL이 0이면 두 분포가 일치한다(<a class="ext" href="#kl-live">KL 강의 강조</a>).</li>
+    <li><b>③ 평균을 노이즈로 다시 쓴다</b> &mdash; <span class="tex">x_0=(x_t-\sqrt{1-\bar\alpha_t}\,\epsilon)/\sqrt{\bar\alpha_t}</span>를 넣으면 <span class="tex">\tilde\mu_t=\frac{1}{\sqrt{\alpha_t}}\big(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon\big)</span>. 모델 평균도 같은 모양으로 <span class="tex">\epsilon_\theta</span>를 써서 만들면 평균 차이는 <span class="tex">\lVert\epsilon-\epsilon_\theta\rVert^2</span>에 상수를 곱한 것이 된다. DDPM은 이 단계별 상수(가중치)까지 떼어 낸 것을 <span class="tex">L_{simple}</span>로 쓴다 &mdash; 그래서 &lsquo;simple&rsquo;이다.</li>
+  </ul>
+</div>
+
+<div class="pit">
+  <p class="pit-h">⚠ 여기서 갈린다 &mdash; 서술형에서 감점되기 쉬운 곳</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>헷갈리기 쉬운 표현</th><th>바르게</th></tr></thead>
+    <tbody>
+      <tr><td>정규화 항의 <span class="tex">P_\theta(z)</span></td><td>사전 분포 <span class="tex">p(x_T)=\mathcal N(0,\mathbf I)</span>는 <b>정해 둔 분포</b>라 θ가 없다. 그래서 이 항 전체가 상수다. <span class="tex">P_\theta</span>로 쓰면 &lsquo;학습되는 분포&rsquo;로 읽힌다</td></tr>
+      <tr><td>정규화 항을 &lsquo;학습으로 줄인다&rsquo;</td><td>줄이지 않는다. 노이즈 일정 β를 잘 고르면(<span class="tex">\bar\alpha_T\approx0</span>) <b>처음부터 거의 0</b>이다</td></tr>
+      <tr><td>노이즈 제거 항의 정답 분포 <span class="tex">q(x_{t-1}|x_t)</span></td><td><b>x₀가 조건에 꼭 있어야</b> 계산된다: <span class="tex">q(x_{t-1}|x_t,x_0)</span>. x₀ 없는 <span class="tex">q(x_{t-1}|x_t)</span>는 계산할 수 없어서 신경망 <span class="tex">p_\theta</span>로 근사하는 것이다</td></tr>
+      <tr><td>합의 범위</td><td>노이즈 제거 항은 <span class="tex">t=2\dots T</span>, <span class="tex">t=1</span>은 복원 항이 따로 맡는다</td></tr>
+      <tr><td>U-Net이 예측하는 것</td><td>영상 x₀ 자체가 아니라 <b>섞인 노이즈 ε</b>. 그래서 손실은 <span class="tex">\lVert\epsilon-\epsilon_\theta\rVert^2</span>(평균제곱오차)</td></tr>
+    </tbody>
+  </table></div>
 </div>
 
 <div class="pt gyo">
