@@ -512,7 +512,7 @@ table.acc{min-width:0}
   <p class="legend-t">내용이 어디에서 왔는지 <b>뱃지</b>로 구분했습니다</p>
   <i><span class="bdg bdg-gyo">교안</span><span>교수님 슬라이드에 있는 내용 (영어 교안을 한국어로 옮김)</span></i>
   <i><span class="bdg bdg-plus">보충설명</span><span>교안에 없거나 짧게 지나간 부분을 따로 찾아 정리한 내용</span></i>
-  <i><span class="bdg bdg-live">강의 강조</span><span>수업에서 교수님이 강조하신 내용 · 내 필기</span></i>
+  <i><span class="bdg bdg-live">강의 강조</span><span>수업에서 강조한 내용 · 내 필기</span></i>
   <i><span class="bdg bdg-exam">시험 대비</span><span>시험에 나올 만한 비교 · 헷갈리는 짝</span></i>
   <p class="legend-t2"><b>슬라이드를 누르면</b> 크게 볼 수 있고, <span class="hi">노란 형광펜</span>은 <b>꼭 기억할 문장</b>, <span class="term" tabindex="0" data-tip="이렇게 파란 점선이 있는 단어는 눌러 보세요. 용어 뜻이 바로 뜹니다.">파란 점선</span>은 누르면 뜻이 뜹니다. 쪽수는 <b>슬라이드 오른쪽 아래에 찍힌 번호</b>(= PDF 쪽수)다.</p>
 </div>
@@ -727,7 +727,7 @@ table.acc{min-width:0}
 
 <div class="pt live" id="vae-posterior-live">
   <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>이 한 장을 아주 자세히 &mdash; &lsquo;이때부터 사후 분포가 중요해졌다&rsquo; (22p)</h3>
-  <p>교수님이 22p를 <b>굉장히 자세히</b> 설명하셨다. 핵심 한마디: <span class="hi">VAE 이후로, 그전에는 의미가 덜하던 사후 분포가 굉장히 중요해졌다.</span></p>
+  <p>수업에서 22p를 <b>특히 자세히</b> 다뤘다. 핵심은 한 문장이다. <span class="hi">VAE 이후로, 그전에는 비중이 작던 사후 분포가 생성 모델의 핵심 개념이 되었다.</span></p>
   <p>슬라이드를 위에서 아래로 한 줄씩 따라가면 이렇다.</p>
   <div class="flow">
     <div class="fl"><b>① 원래 하고 싶은 것</b><span>데이터 가능도 <span class="tex">p_\theta(x)=\int p_\theta(z)\,p_\theta(x|z)\,dz</span>를 크게. 그런데 <b>모든 z</b>에 대해 적분해야 해서 계산할 수 없다</span></div>
@@ -1102,7 +1102,7 @@ table.acc{min-width:0}
 
 <div class="pt live" id="dcase-note">
   <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>확산 모델 사례 연구 &mdash; 대표 모델 일곱 (42p)</h3>
-  <p>교안은 이름만 나열했고, 수업에서 모델마다 한마디씩 덧붙이셨다. 왼쪽 두 칸이 수업 필기, 오른쪽이 찾아서 덧붙인 핵심이다.</p>
+  <p>교안은 이름만 나열했고, 수업에서 모델마다 한마디씩 설명을 덧붙였다. 왼쪽 두 칸이 수업 필기, 오른쪽이 찾아서 덧붙인 핵심이다.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>모델</th><th>수업 필기</th><th>만든 곳 · 시기</th><th>한 줄 핵심 (보충)</th></tr></thead>
     <tbody>
@@ -1264,18 +1264,18 @@ table.acc{min-width:0}
 </div>
 
 <div class="pt live" id="last-gen-live">
-  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>마지막 수업 &mdash; 59p 생성 모델 한 장을 이렇게 읽으라 (59p)</h3>
-  <p>교수님이 마지막 시간에 59p 오른쪽 그림 네 줄(자기회귀 · VAE · GAN · 확산)을 위에서부터 짚으셨다. <span class="hi">스테이블 디퓨전 같은 최신 모델까지 갈 필요 없이, 여기 있는 가장 기본 골격만 이해하면 앞으로 쓰는 데 바탕이 된다</span>는 것이 마무리 말씀이다.</p>
+  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>마지막 수업 &mdash; 59p 생성 모델 네 줄 읽는 법 (59p)</h3>
+  <p>마지막 수업에서 59p 오른쪽 그림 네 줄(자기회귀 · VAE · GAN · 확산)을 위에서부터 차례로 다시 정리했다. 결론은 <span class="hi">Stable Diffusion 같은 최신 모델까지 볼 필요는 없고, 59p의 기본 골격만 이해하면 앞으로 생성 모델을 쓰는 바탕이 된다</span>는 것이다.</p>
   <div class="tbl-wrap"><table>
-    <thead><tr><th>59p 그림 줄</th><th>수업에서 하신 설명</th><th>붙잡을 한마디</th></tr></thead>
+    <thead><tr><th>59p 그림 줄</th><th>수업 설명</th><th>붙잡을 한마디</th></tr></thead>
     <tbody>
-      <tr><td><b>자기회귀</b><br><small>Autoregressive</small></td><td>GPT가 글자를 만들듯이 <b>앞 글자들을 조건으로 다음 글자의 확률</b>을 계산해 가장 그럴듯한 것을 이어 붙인다. &ldquo;나는 기말 시험을 잘&rdquo; 다음에는 &lsquo;망쳤다&rsquo;보다 &lsquo;보았다&rsquo;가 확률이 높다. 조건부 확률을 곱한 결합 확률 분포다</td><td>앞 것을 보고 다음 것 하나씩 &rarr; <a class="ext" href="#pixelcnn">02 PixelCNN</a> · 언어 모델과 같은 원리(<a class="ext" href="nlp-week02.html">자연어처리 2주차</a>)</td></tr>
-      <tr><td><b>VAE</b></td><td>언어처럼 앞 글자를 보는 방식에서 벗어나 <b>영상 전체를 한꺼번에</b> 다루려는 접근. 영상을 인코더로 줄여 만든 <b>잠재 z</b>가 <span class="hi">생성에서 가장 중요한 부분</span>이다. 오토인코더의 z는 그냥 벡터 공간인데, 이것을 <b>확률 분포의 공간</b>으로 만들어 거기서 원하는 것을 꺼내 보자 &rarr; 앞에 V(Variational)가 붙은 VAE</td><td>잠재 z = 입력 영상의 정보를 잘 압축한 <b>확률 분포 공간</b> &rarr; <a class="ext" href="#vae">04 VAE</a></td></tr>
-      <tr><td><b>GAN</b></td><td>만든 것을 <b>감독</b>해 보자. 사람이 일일이 잘했다 · 못했다 볼 필요 없이, 우리가 만들 줄 아는 <b>식별 함수(판별자)</b>가 대신 판별한다. 둘이 경쟁하므로 <b>minimax 게임</b>. 요즘 잘 쓰지는 않지만 가장 기본이니 빼놓지 말 것</td><td>앞의 min = 생성자 G가 줄이려 하고, max = 판별자 D가 키우려 한다 &rarr; <a class="ext" href="#gan">05 GAN</a></td></tr>
-      <tr><td><b>확산 모델</b></td><td>원본을 <b>노이징</b>했다가 <b>디노이징</b>하며 영상을 되살린다(생성할 때는 노이즈에서 출발). 디노이징하는 부분을 <b>잠재 공간</b>에서 하면 &lsquo;스테이블&rsquo; 디퓨전, 구조를 더 보강한 것이 SDXL처럼 뒤에 XL이 붙은 모델이다. 지금도 계속 쓰인다</td><td>가장 기본은 DDPM, 쓰임새를 볼 것 &rarr; <a class="ext" href="#diffusion">06 확산 모델</a></td></tr>
+      <tr><td><b>자기회귀</b><br><small>Autoregressive</small></td><td>GPT가 글자를 만들 때처럼 <b>앞 글자들을 조건으로 다음 글자의 확률</b>을 계산하고, 가장 그럴듯한 글자를 이어 붙인다. &ldquo;나는 기말 시험을 잘&rdquo; 다음에는 &lsquo;망쳤다&rsquo;보다 &lsquo;보았다&rsquo;가 확률이 높다. 조건부 확률을 곱한 결합 확률 분포다</td><td>앞 것을 보고 다음 것 하나씩 &rarr; <a class="ext" href="#pixelcnn">02 PixelCNN</a> · 언어 모델과 같은 원리(<a class="ext" href="nlp-week02.html">자연어처리 2주차</a>)</td></tr>
+      <tr><td><b>VAE</b></td><td>언어처럼 앞 글자를 보는 방식에서 벗어나 <b>영상 전체를 한꺼번에</b> 다룬다. 영상을 인코더로 줄여 만든 <b>잠재 z</b>가 <span class="hi">생성 모델에서 가장 중요한 개념</span>이다. 오토인코더의 z는 단순한 벡터 공간이다. VAE는 z를 <b>확률 분포의 공간</b>으로 바꿔 그 분포에서 원하는 표본을 꺼낸다 &rarr; 그래서 이름 앞에 V(Variational)가 붙는다</td><td>잠재 z = 입력 영상의 정보를 잘 압축한 <b>확률 분포 공간</b> &rarr; <a class="ext" href="#vae">04 VAE</a></td></tr>
+      <tr><td><b>GAN</b></td><td>생성 결과를 <b>감독</b>한다. 사람이 결과를 일일이 평가하는 대신 <b>식별 함수(판별자)</b>가 진짜와 가짜를 판별한다. 생성자와 판별자가 경쟁하므로 <b>minimax 게임</b>이라 부른다. 요즘은 잘 쓰지 않지만 가장 기본이 되는 모델이라 빼놓으면 안 된다</td><td>앞의 min = 생성자 G가 줄이려 하고, max = 판별자 D가 키우려 한다 &rarr; <a class="ext" href="#gan">05 GAN</a></td></tr>
+      <tr><td><b>확산 모델</b></td><td>원본에 <b>노이즈를 더했다가</b> 다시 <b>걷어 내며</b> 영상을 되살린다(생성할 때는 노이즈에서 출발한다). 노이즈를 걷어 내는 과정을 <b>잠재 공간</b>에서 하면 Stable Diffusion이고, 구조를 더 보강한 모델이 SDXL처럼 이름 뒤에 XL이 붙는다. 지금도 널리 쓴다</td><td>가장 기본은 DDPM · 활용까지 정리 &rarr; <a class="ext" href="#diffusion">06 확산 모델</a></td></tr>
     </tbody>
   </table></div>
-  <p><b>왜 VAE를 잘 알아야 하나</b> &mdash; 스테이블 디퓨전도 결국 영상을 잠재 공간으로 줄여 거기서 확산하고, <span class="hi">잠재에서 영상으로 복원할 때는 VAE의 디코더를 쓴다.</span> VAE를 이해하면 최신 모델의 앞뒤 끝이 보인다.</p>
+  <p><b>왜 VAE를 잘 알아야 하나</b> &mdash; Stable Diffusion도 영상을 잠재 공간으로 줄여 그 안에서 확산하고, <span class="hi">잠재에서 영상으로 복원할 때는 VAE의 디코더를 쓴다.</span> VAE를 알면 최신 모델의 처음과 끝을 이해할 수 있다.</p>
   <div class="flow">
     <div class="fl"><b>① VAE 인코더</b><span>영상 &rarr; 작은 잠재 z</span></div>
     <div class="fl"><b>② 잠재 공간에서 확산</b><span>노이즈를 단계별로 걷어 냄 (문장 조건을 함께 넣음)</span></div>
@@ -1301,10 +1301,10 @@ table.acc{min-width:0}
 <div class="pt live" id="wrapup-live">
   <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span><span class="bdg bdg-exam">시험 대비</span>랩업 슬라이드 쓰는 법 &mdash; 한 장이 한 주</h3>
   <ul class="ul">
-    <li><b>랩업(45~59p)은 16주차 자리에 올려 두셨다</b> &mdash; 출석과 관계없이 볼 수 있게.</li>
-    <li><b>한 장 = 한 주</b> &mdash; 한 주 내내 한 내용이 한 장으로 줄어 허탈할 수 있지만, 전체가 약 <b>한 시간 분량</b>이다.</li>
+    <li><b>랩업(45~59p)은 16주차 자리에 올라와 있다</b> &mdash; 출석과 관계없이 볼 수 있다.</li>
+    <li><b>한 장 = 한 주</b> &mdash; 한 주 동안 배운 내용을 한 장으로 줄였다. 전체를 보는 데 약 <b>한 시간</b>이 걸린다.</li>
     <li><b>기말 범위는 중간고사 이후 절반</b> &mdash; <span class="hi">스테레오(9주차)부터</span>이므로 랩업으로는 약 <b>30분 분량</b>이다. 위 표에서 <a class="ext" href="computer-vision-week09.html">9주차 스테레오</a> &rarr; 10주차 모션 &rarr; 11 · 12주차 분류 &rarr; 13주차 검출 · 분할 &rarr; 14주차 생성 모델(54~59p).</li>
-    <li><b>이 안에서 나온다는 보장은 없다</b> &mdash; 다만 머릿속에 한 번 압축해 정리하는 데 필요한, 교수님 표현대로 <b>&lsquo;레이턴트 z의 공간&rsquo;</b>이다.</li>
+    <li><b>랩업에서만 출제된다는 보장은 없다</b> &mdash; 다만 배운 내용을 머릿속에서 한 번 압축해 정리하기에 좋다. 수업에서는 이를 생성 모델에 빗대 <b>&lsquo;잠재 z의 공간&rsquo;</b>이라 불렀다.</li>
   </ul>
 </div>
 
@@ -1347,12 +1347,12 @@ table.acc{min-width:0}
   <div class="sec-head"><span class="sec-badge">NEXT</span><h2 class="sec-title">과제 · 기말고사<small>HW3 마감 12/2 · 기말 12.9 19:30 · 범위 9~14주차</small></h2></div>
 <div class="warn"><b>HW3 제출 마감 &mdash; 12월 2일(이번 주 수업일)</b>. <a class="ext" href="computer-vision-assignments.html#hw3">과제 · 논문 발표</a></div>
 <div class="pt live" id="final-notice">
-  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>기말고사 공지 &mdash; 15주차(12.9) 자리에 올려 두신 글</h3>
+  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>기말고사 공지 &mdash; 15주차(12.9) 자리의 공지</h3>
   <ul class="ul">
-    <li><b>시작 시각 19:30</b> &mdash; 중간고사 때 30분 늦게 시작하자는 의견에 따라 7시 반으로 잡아 두셨다. 확정되면 그대로 진행한다.</li>
+    <li><b>시작 시각 19:30</b> &mdash; 중간고사 때 나온 30분 늦게 시작하자는 의견을 반영했다. 확정되면 그대로 진행한다.</li>
     <li><b>인사캠</b> &mdash; 원래 배정된 강의실 <b>퇴계인문관 31705호</b>.</li>
-    <li><b>자과캠</b> &mdash; 비슷한 강의실로 따로 받으셨고 <b>호수가 바뀌었으니</b> 공지에서 꼭 확인할 것(중간고사 때와 같은 곳일 수도 있다).</li>
-    <li><b>자과캠에서 볼 사람은 공지의 링크에서 신청</b> &mdash; 이름을 적어 두어야 시험지가 자과캠으로 나뉘어 간다. 신청하지 않고 가면 시험지가 인사캠에만 있을 수 있다.</li>
+    <li><b>자과캠</b> &mdash; 비슷한 강의실을 따로 배정했고 <b>호수가 바뀌었으므로</b> 공지에서 꼭 확인한다(중간고사 때와 같은 곳일 수도 있다).</li>
+    <li><b>자과캠에서 볼 사람은 공지의 링크에서 신청</b> &mdash; 이름을 적어야 자과캠에 시험지를 따로 보낸다. 신청하지 않고 가면 시험지가 인사캠에만 있을 수 있다.</li>
     <li><b>범위</b> &mdash; 중간고사 이후, <b>9주차 스테레오 비전부터 14주차 생성 모델까지</b>.</li>
   </ul>
 </div>
