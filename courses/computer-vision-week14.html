@@ -539,7 +539,7 @@ table.acc{min-width:0}
   <a href="#vae"><b>04 VAE</b><span>잠재 z · 근사 사후 분포 · 재매개변수화 · ELBO 유도 · 잠재 공간 · 장단점</span></a>
   <a href="#gan"><b>05 GAN</b><span>판별자 · 생성자 · minimax 목적 함수 · DCGAN · 벡터 연산 · GAN의 발전</span></a>
   <a href="#diffusion"><b>06 확산 모델</b><span>전방 · 역방 과정 · 잡음 제거 U-Net · L<sub>simple</sub> · 활용 · 대표 모델 · 세 모델 비교</span></a>
-  <a href="#wrapup"><b>07 학기 정리</b><span>Early → Middle → High-level Vision · 주차별 핵심 · 각 주차 페이지 링크</span></a>
+  <a href="#wrapup"><b>07 학기 정리</b><span>Early → Middle → High-level Vision · 주차별 핵심 · 마지막 수업 강조 · 기말 범위</span></a>
 </div>
 </section>
 
@@ -1262,6 +1262,51 @@ table.acc{min-width:0}
   <p>47p 감사의 글 &mdash; 이 수업 자료는 CMU 16-385(Gkioulekas), Cornell CS5670(Snavely · Davis), Stanford CS131 · CS231n(Fei-Fei Li 등), UPenn CIS581(Jianbo Shi) 등 여러 강의를 바탕으로 만들어졌다.</p>
 </div>
 
+<div class="pt live" id="last-gen-live">
+  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>마지막 수업 &mdash; 59p 생성 모델 한 장을 이렇게 읽으라 (59p)</h3>
+  <p>교수님이 마지막 시간에 59p 오른쪽 그림 네 줄(자기회귀 · VAE · GAN · 확산)을 위에서부터 짚으셨다. <span class="hi">스테이블 디퓨전 같은 최신 모델까지 갈 필요 없이, 여기 있는 가장 기본 골격만 이해하면 앞으로 쓰는 데 바탕이 된다</span>는 것이 마무리 말씀이다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>59p 그림 줄</th><th>수업에서 하신 설명</th><th>붙잡을 한마디</th></tr></thead>
+    <tbody>
+      <tr><td><b>자기회귀</b><br><small>Autoregressive</small></td><td>GPT가 글자를 만들듯이 <b>앞 글자들을 조건으로 다음 글자의 확률</b>을 계산해 가장 그럴듯한 것을 이어 붙인다. &ldquo;나는 기말 시험을 잘&rdquo; 다음에는 &lsquo;망쳤다&rsquo;보다 &lsquo;보았다&rsquo;가 확률이 높다. 조건부 확률을 곱한 결합 확률 분포다</td><td>앞 것을 보고 다음 것 하나씩 &rarr; <a class="ext" href="#pixelcnn">02 PixelCNN</a> · 언어 모델과 같은 원리(<a class="ext" href="nlp-week02.html">자연어처리 2주차</a>)</td></tr>
+      <tr><td><b>VAE</b></td><td>언어처럼 앞 글자를 보는 방식에서 벗어나 <b>영상 전체를 한꺼번에</b> 다루려는 접근. 영상을 인코더로 줄여 만든 <b>잠재 z</b>가 <span class="hi">생성에서 가장 중요한 부분</span>이다. 오토인코더의 z는 그냥 벡터 공간인데, 이것을 <b>확률 분포의 공간</b>으로 만들어 거기서 원하는 것을 꺼내 보자 &rarr; 앞에 V(Variational)가 붙은 VAE</td><td>잠재 z = 입력 영상의 정보를 잘 압축한 <b>확률 분포 공간</b> &rarr; <a class="ext" href="#vae">04 VAE</a></td></tr>
+      <tr><td><b>GAN</b></td><td>만든 것을 <b>감독</b>해 보자. 사람이 일일이 잘했다 · 못했다 볼 필요 없이, 우리가 만들 줄 아는 <b>식별 함수(판별자)</b>가 대신 판별한다. 둘이 경쟁하므로 <b>minimax 게임</b>. 요즘 잘 쓰지는 않지만 가장 기본이니 빼놓지 말 것</td><td>앞의 min = 생성자 G가 줄이려 하고, max = 판별자 D가 키우려 한다 &rarr; <a class="ext" href="#gan">05 GAN</a></td></tr>
+      <tr><td><b>확산 모델</b></td><td>원본을 <b>노이징</b>했다가 <b>디노이징</b>하며 영상을 되살린다(생성할 때는 노이즈에서 출발). 디노이징하는 부분을 <b>잠재 공간</b>에서 하면 &lsquo;스테이블&rsquo; 디퓨전, 구조를 더 보강한 것이 SDXL처럼 뒤에 XL이 붙은 모델이다. 지금도 계속 쓰인다</td><td>가장 기본은 DDPM, 쓰임새를 볼 것 &rarr; <a class="ext" href="#diffusion">06 확산 모델</a></td></tr>
+    </tbody>
+  </table></div>
+  <p><b>왜 VAE를 잘 알아야 하나</b> &mdash; 스테이블 디퓨전도 결국 영상을 잠재 공간으로 줄여 거기서 확산하고, <span class="hi">잠재에서 영상으로 복원할 때는 VAE의 디코더를 쓴다.</span> VAE를 이해하면 최신 모델의 앞뒤 끝이 보인다.</p>
+  <div class="flow">
+    <div class="fl"><b>① VAE 인코더</b><span>영상 &rarr; 작은 잠재 z</span></div>
+    <div class="fl"><b>② 잠재 공간에서 확산</b><span>노이즈를 단계별로 걷어 냄 (문장 조건을 함께 넣음)</span></div>
+    <div class="fl"><b>③ VAE 디코더</b><span>잠재 z &rarr; 영상으로 복원</span></div>
+  </div>
+</div>
+
+<div class="pit">
+  <p class="pit-h">⚠ 여기서 갈린다 &mdash; 오토인코더의 z와 VAE의 z는 무엇이 다른가</p>
+  <p>둘 다 &lsquo;인코더 &rarr; z &rarr; 디코더&rsquo; 그림이라 똑같아 보인다. 차이는 <b>z가 점(벡터)이냐, 분포냐</b>다.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>오토인코더</th><th>VAE</th></tr></thead>
+    <tbody>
+      <tr><td>인코더가 내놓는 것</td><td>z 하나 (벡터 공간의 한 점)</td><td>평균 <span class="tex">\mu</span>와 분산 <span class="tex">\Sigma</span> &mdash; z의 <b>분포</b> <span class="tex">q_\phi(z|x)</span></td></tr>
+      <tr><td>z 공간 모양</td><td>점들이 불규칙하게 흩어져 빈 곳이 많다</td><td>KL 항이 <span class="tex">N(0,I)</span> 근처로 모아 빈 곳이 적다</td></tr>
+      <tr><td>새 영상 만들기</td><td>✗ 아무 z나 넣으면 의미 없는 영상</td><td>○ <span class="tex">N(0,I)</span>에서 z를 꺼내 디코더에 넣는다</td></tr>
+      <tr><td>쓰임</td><td>압축 · 특징 추출 · 잡음 제거 · 비교</td><td>생성 · 잠재 공간 보간 · Stable Diffusion의 인코더 · 디코더</td></tr>
+    </tbody>
+  </table></div>
+  <p>그래서 &ldquo;VAE의 V는 무엇을 바꿨나&rdquo;에는 <b>&lsquo;잠재 공간을 확률 분포로 만들어 거기서 표본을 꺼낼 수 있게 했다&rsquo;</b>로 답하면 된다(<a class="ext" href="#ae">03 오토인코더의 한계</a>).</p>
+</div>
+
+<div class="pt live" id="wrapup-live">
+  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span><span class="bdg bdg-exam">시험 대비</span>랩업 슬라이드 쓰는 법 &mdash; 한 장이 한 주</h3>
+  <ul class="ul">
+    <li><b>랩업(45~59p)은 16주차 자리에 올려 두셨다</b> &mdash; 출석과 관계없이 볼 수 있게.</li>
+    <li><b>한 장 = 한 주</b> &mdash; 한 주 내내 한 내용이 한 장으로 줄어 허탈할 수 있지만, 전체가 약 <b>한 시간 분량</b>이다.</li>
+    <li><b>기말 범위는 중간고사 이후 절반</b> &mdash; <span class="hi">스테레오(9주차)부터</span>이므로 랩업으로는 약 <b>30분 분량</b>이다. 위 표에서 <a class="ext" href="computer-vision-week09.html">9주차 스테레오</a> &rarr; 10주차 모션 &rarr; 11 · 12주차 분류 &rarr; 13주차 검출 · 분할 &rarr; 14주차 생성 모델(54~59p).</li>
+    <li><b>이 안에서 나온다는 보장은 없다</b> &mdash; 다만 머릿속에 한 번 압축해 정리하는 데 필요한, 교수님 표현대로 <b>&lsquo;레이턴트 z의 공간&rsquo;</b>이다.</li>
+  </ul>
+</div>
+
 <div class="pt plus">
   <h3 class="pt-h"><span class="bdg bdg-plus">보충설명</span>기말 대비 — 주차를 가로지르는 연결 일곱 개</h3>
   <ul class="ul">
@@ -1298,13 +1343,23 @@ table.acc{min-width:0}
 </section>
 
 <section class="sec" id="next">
-  <div class="sec-head"><span class="sec-badge">NEXT</span><h2 class="sec-title">과제 · 기말고사<small>HW3 마감 12/2 · 15주차 기말고사</small></h2></div>
+  <div class="sec-head"><span class="sec-badge">NEXT</span><h2 class="sec-title">과제 · 기말고사<small>HW3 마감 12/2 · 기말 12.9 19:30 · 범위 9~14주차</small></h2></div>
 <div class="warn"><b>HW3 제출 마감 &mdash; 12월 2일(이번 주 수업일)</b>. <a class="ext" href="computer-vision-assignments.html#hw3">과제 · 논문 발표</a></div>
-<div class="note-box"><b>15주차(12.9) &mdash; 기말고사</b>. 오프라인 시험(퇴계인문관 31705호). 범위와 형식은 강의계획서와 수업 공지를 따른다. 위 <a class="ext" href="#wrapup">07 학기 정리</a>의 주차별 표와 연결 일곱 개를 출발점으로, 각 주차 페이지의 &lsquo;핵심 정리&rsquo; 표와 &lsquo;서술형으로 묶는다면&rsquo; 상자를 다시 보면 된다.</div>
+<div class="pt live" id="final-notice">
+  <h3 class="pt-h"><span class="bdg bdg-live">강의 강조</span>기말고사 공지 &mdash; 15주차(12.9) 자리에 올려 두신 글</h3>
+  <ul class="ul">
+    <li><b>시작 시각 19:30</b> &mdash; 중간고사 때 30분 늦게 시작하자는 의견에 따라 7시 반으로 잡아 두셨다. 확정되면 그대로 진행한다.</li>
+    <li><b>인사캠</b> &mdash; 원래 배정된 강의실 <b>퇴계인문관 31705호</b>.</li>
+    <li><b>자과캠</b> &mdash; 비슷한 강의실로 따로 받으셨고 <b>호수가 바뀌었으니</b> 공지에서 꼭 확인할 것(중간고사 때와 같은 곳일 수도 있다).</li>
+    <li><b>자과캠에서 볼 사람은 공지의 링크에서 신청</b> &mdash; 이름을 적어 두어야 시험지가 자과캠으로 나뉘어 간다. 신청하지 않고 가면 시험지가 인사캠에만 있을 수 있다.</li>
+    <li><b>범위</b> &mdash; 중간고사 이후, <b>9주차 스테레오 비전부터 14주차 생성 모델까지</b>.</li>
+  </ul>
+</div>
+<div class="note-box"><b>복습 순서</b> &mdash; 위 <a class="ext" href="#wrapup-live">랩업 슬라이드 54~59p</a>(약 30분)로 뼈대를 잡고, 각 주차 페이지(<a class="ext" href="computer-vision-week09.html">9</a> · <a class="ext" href="computer-vision-week10.html">10</a> · <a class="ext" href="computer-vision-week11.html">11</a> · <a class="ext" href="computer-vision-week12.html">12</a> · <a class="ext" href="computer-vision-week13.html">13</a> · 14주차)의 &lsquo;핵심 정리&rsquo; 표와 &lsquo;서술형으로 묶는다면&rsquo; 상자를 다시 본다. 중간고사 형식(필기식 서술형 · 개념 위주)은 <a class="ext" href="computer-vision-week08.html">8주차 자료집</a> 참고.</div>
 </section>
 
 <p class="src">출처 — 컴퓨터비전 14. Image Generative Model &amp; Wrap Up (2026-2학기, 60페이지)<br>
-영어 교안을 korean-translation 규칙(하다체 · 번역투 피하기)에 따라 절 단위로 한국어로 옮겨 정리하고 도식 · 예시 슬라이드 <b>49장</b>을 캡처해 실었다. &lsquo;보충설명&rsquo; 뱃지가 붙은 부분(Z 공간과 이상 탐지 · 재매개변수화와 KL 닫힌 식 · 최적 판별자와 비포화 손실 · 전방 과정 숫자 예 · 주차를 가로지르는 연결)은 교안에 없는 내용을 따로 계산하거나 찾아 정리한 것이다. 22p 표기 오타는 노란 상자로 표시했다. 강의 전에 미리 만든 페이지라, 수업에서 강조한 내용은 수업 뒤에 덧붙인다.</p>
+영어 교안을 korean-translation 규칙(하다체 · 번역투 피하기)에 따라 절 단위로 한국어로 옮겨 정리하고 도식 · 예시 슬라이드 <b>49장</b>을 캡처해 실었다. &lsquo;보충설명&rsquo; 뱃지가 붙은 부분(Z 공간과 이상 탐지 · 재매개변수화와 KL 닫힌 식 · 최적 판별자와 비포화 손실 · 전방 과정 숫자 예 · 주차를 가로지르는 연결)은 교안에 없는 내용을 따로 계산하거나 찾아 정리한 것이다. 22p 표기 오타는 노란 상자로 표시했다. 마지막 수업에서 59p를 짚으며 강조한 내용(잠재 z · VAE 디코더와 Stable Diffusion · 랩업 쓰는 법)과 기말고사 공지는 &lsquo;강의 강조&rsquo; 상자로 덧붙였다.</p>
 
 </div>
 
