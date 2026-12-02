@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>컴퓨터비전 | 15주차 기말고사 서술형 예상문제 (9~14주차)</title>
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0c1a3a">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef; --surface:#fff; --border:#e2ddd6;
+  --ink:#1a1a2e; --muted:#6b7280;
+  --accent:#1b3f8b; --accent-light:#eef2fb;
+  --red:#b91c1c; --gold:#7c5c1e; --lime:#c9f24b; --green:#166534;
+  --radius:10px; --max:820px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans KR',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+.tab-bar{
+  background:var(--ink);padding:0 16px;overflow-x:auto;white-space:nowrap;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-bar a{
+  display:inline-block;color:rgba(255,255,255,.55);text-decoration:none;
+  font-size:13px;font-weight:500;padding:13px 12px;
+  border-bottom:2.5px solid transparent;transition:.15s;
+}
+.tab-bar a:hover,.tab-bar a.active{color:#fff;border-color:#7eb3ff}
+.wrap{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
+.backlink{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;
+  color:var(--accent);text-decoration:none;margin-bottom:14px;
+  border:1px solid var(--border);background:var(--surface);
+  padding:6px 12px;border-radius:999px;
+}
+.backlink:hover{background:var(--accent-light)}
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#122250,#24407f);
+  color:#fff;border-radius:14px;padding:22px 22px 20px;margin-bottom:26px;
+  box-shadow:0 8px 24px rgba(18,34,80,.16);
+}
+.hero .kicker{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.hero h1{font-size:clamp(20px,5vw,27px);font-weight:700;line-height:1.25;margin:6px 0 4px}
+.hero p{font-size:13px;color:#c9d3ee;line-height:1.6}
+.hero .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hero .chip{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  color:#eef2ff;font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:999px;
+}
+/* section */
+.sec{margin-bottom:44px}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:11px;margin-bottom:18px}
+.sec-badge{background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:4px;white-space:nowrap}
+.sec-title{font-size:clamp(16px,3.5vw,20px);font-weight:700;line-height:1.2}
+.sec-title small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
+.sub-title{font-size:14px;font-weight:700;margin:22px 0 10px;padding-left:10px;border-left:3px solid var(--accent)}
+/* boxes */
+.note-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.8;color:#2d3748}
+.note-box + .note-box{margin-top:10px}
+.note-box b{color:var(--ink)}
+.tip{background:#fffbeb;border:1px solid #f59e0b;border-radius:var(--radius);padding:12px 15px;font-size:13px;color:#78350f;line-height:1.75;margin:12px 0}
+.tip b{color:#92400e}
+.warn{background:#fef2f2;border:1px solid #ef4444;border-radius:var(--radius);padding:12px 15px;font-size:13px;color:#7f1d1d;line-height:1.75;margin:12px 0}
+.warn b{color:#b91c1c}
+.good{background:#f0fdf4;border:1px solid #22c55e;border-radius:var(--radius);padding:12px 15px;font-size:13px;color:#14532d;line-height:1.75;margin:12px 0}
+.good b{color:var(--green)}
+/* lists */
+.ul{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.ul li{font-size:13px;color:#4b5563;line-height:1.7;padding-left:13px;position:relative}
+.ul li::before{content:'';position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.6}
+.ul li b{color:var(--ink)}
+/* info rows */
+.info{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;background:var(--surface)}
+.info-row{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-key{background:#f8f7f4;padding:11px 14px;font-size:12.5px;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;line-height:1.35}
+.info-val{padding:11px 14px;font-size:13px;color:#374151;line-height:1.65}
+@media(max-width:440px){
+  .info-row{grid-template-columns:1fr}
+  .info-key{border-right:none;border-bottom:1px solid var(--border);background:var(--accent-light)}
+}
+/* concept cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.card2{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--radius);padding:13px 15px}
+.card2 h4{font-size:13.5px;font-weight:700;margin-bottom:5px}
+.card2 h4 em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500;display:block;margin-top:1px}
+.card2 p{font-size:12.5px;color:#4b5563;line-height:1.7}
+/* nesting diagram */
+.nest{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:12px 0}
+.nest-l{border:2px solid var(--accent);border-radius:10px;padding:12px 12px 12px;position:relative}
+.nest-l + .nest-l{margin-top:0}
+.nest-l > b{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.nest-l.l2{border-color:#4a72c9}
+.nest-l.l2 > b{color:#4a72c9}
+.nest-l.l3{border-color:#7c9fe0}
+.nest-l.l3 > b{color:#5b81cc}
+.nest-l.l4{border-color:var(--red);background:#fdf3f3}
+.nest-l.l4 > b{color:var(--red)}
+.nest-l.l4 p{font-size:12px;color:#7f1d1d;line-height:1.6}
+/* pipeline */
+.flow{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.fl{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 15px}
+.fl-n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fl h4{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.fl p{font-size:12.5px;color:#4b5563;line-height:1.7}
+@media(max-width:560px){.fl{grid-template-columns:1fr;gap:4px}}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:0;margin:12px 0}
+.tlx{display:grid;grid-template-columns:70px 1fr;gap:0}
+.tl-era{
+  position:relative;padding:14px 12px 14px 0;text-align:right;
+  border-right:2px solid var(--border);
+}
+.tl-era b{font-size:13px;font-weight:700;color:var(--accent);line-height:1.2;display:block}
+.tl-era::after{
+  content:'';position:absolute;right:-6px;top:19px;width:10px;height:10px;
+  border-radius:50%;background:var(--accent);border:2px solid var(--bg);
+}
+.tlx.cold .tl-era b{color:#64748b}
+.tlx.cold .tl-era::after{background:#94a3b8}
+.tl-body{padding:12px 0 14px 16px}
+.tl-body h4{font-size:13.5px;font-weight:700;line-height:1.4}
+.tl-who{font-size:11.5px;color:var(--muted);margin-top:2px}
+@media(max-width:440px){
+  .tlx{grid-template-columns:56px 1fr}
+  .tl-era b{font-size:11.5px}
+}
+/* table */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:12.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+th{background:#f8f7f4;font-weight:700;font-size:12px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td:first-child,th:first-child{font-weight:700;white-space:nowrap;background:#fcfbf9}
+/* links */
+a.ext{color:var(--accent);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(27,63,139,.3)}
+a.ext:hover{border-bottom-color:var(--accent)}
+.link-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.link-list a{
+  display:block;background:var(--surface);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  padding:10px 14px;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;line-height:1.5;
+}
+.link-list a:hover{background:var(--accent-light)}
+.link-list a small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
+.docs{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.doc{
+  display:grid;grid-template-columns:44px 1fr auto;gap:13px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);
+  border-radius:0 var(--radius) var(--radius) 0;padding:13px 15px;
+}
+.doc-ico{
+  width:44px;height:52px;border-radius:5px;background:#fdecec;border:1px solid #f3c7c7;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:9px;font-weight:700;color:var(--red);letter-spacing:.04em;
+}
+.doc-ico span{font-size:16px;line-height:1}
+.doc-main{min-width:0}
+.doc-main a.doc-open{
+  display:block;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.45;
+}
+.doc-main a.doc-open:hover{color:var(--accent);text-decoration:underline}
+.doc-main p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.doc-dl{
+  display:inline-flex;align-items:center;gap:5px;background:var(--accent);color:#fff;
+  font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:8px;text-decoration:none;white-space:nowrap;
+}
+.doc-dl:hover{background:#16336f}
+@media(max-width:480px){
+  .doc{grid-template-columns:44px 1fr;row-gap:10px}
+  .doc-dl{grid-column:1 / -1;justify-content:center}
+}
+.src{font-size:11.5px;color:var(--muted);text-align:center;margin-top:36px;line-height:1.7}
+.top-btn{position:fixed;bottom:24px;right:20px;background:var(--ink);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}
+.top-btn:hover{transform:translateY(-3px)}
+
+/* 주차 내비 */
+.weeknav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.weeknav a,.weeknav span{
+  font-size:12.5px;font-weight:700;text-decoration:none;border-radius:999px;
+  padding:6px 13px;border:1px solid var(--border);background:var(--surface);color:var(--accent);
+}
+.weeknav a:hover{background:var(--accent-light)}
+.weeknav .cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.weeknav .plan{color:var(--muted)}
+
+/* ===== 필기 표기 ===== */
+.hw{color:#b45309;font-weight:700;background:#fff7ed;border-radius:3px;padding:0 3px}
+.legend{
+  display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center;
+  background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);
+  padding:13px 15px;margin:0 0 24px;font-size:12px;color:var(--muted);line-height:1.6;
+}
+.legend i{font-style:normal;display:flex;align-items:center;gap:7px}
+.legend .legend-t{flex:0 0 100%;font-size:12.5px;font-weight:700;color:var(--ink)}
+.legend .legend-t2{flex:0 0 100%;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--border);padding-top:10px;margin-top:1px}
+
+/* ===== 주차 내비 ===== */
+.weeknav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.weeknav a,.weeknav span{
+  font-size:12.5px;font-weight:700;text-decoration:none;border-radius:999px;
+  padding:6px 13px;border:1px solid var(--border);background:var(--surface);color:var(--accent);
+}
+.weeknav a:hover{background:var(--accent-light)}
+.weeknav .cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.weeknav .plan{color:var(--muted)}
+
+/* ===== 자료별 구분 ===== */
+.matbar{
+  background:linear-gradient(135deg,#122250,#24407f);color:#fff;border-radius:14px;
+  padding:16px 18px;margin:34px 0 18px;box-shadow:0 6px 18px rgba(18,34,80,.15);
+}
+.matbar .tagline{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.matbar h2{font-size:clamp(16px,3.6vw,20px);font-weight:700;line-height:1.3;margin:5px 0 4px}
+.matbar p{font-size:12.5px;color:#c9d3ee;line-height:1.65}
+.matbar .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.matbar .acts a{
+  font-size:12px;font-weight:700;text-decoration:none;border-radius:8px;padding:6px 12px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;
+}
+.matbar .acts a.primary{background:var(--lime);border-color:var(--lime);color:#16233f}
+.partbar{
+  display:flex;align-items:center;gap:10px;margin:26px 0 14px;
+  font-size:13px;font-weight:700;color:var(--accent);
+}
+.partbar::after{content:'';flex:1;height:1px;background:var(--border)}
+.partbar b{background:var(--accent-light);border:1px solid #c4d2ee;border-radius:999px;padding:4px 11px;font-size:11.5px}
+
+/* ===== 한눈에 보기 ===== */
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:10px}
+.mapgrid a{
+  display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:9px;padding:10px 13px;transition:.15s;
+}
+.mapgrid a:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(18,34,80,.1)}
+.mapgrid b{display:block;font-size:12.5px;color:var(--ink)}
+.mapgrid span{font-size:11.5px;color:var(--muted);line-height:1.55}
+
+/* ===== 개념 하이라이트 + 툴팁 ===== */
+.term{
+  color:var(--accent);font-weight:700;cursor:help;
+  background:#eef6ff;border-bottom:2px dotted var(--accent);
+  border-radius:3px;padding:0 2px;
+}
+.term:hover,.term.on{background:#dce9fb}
+#tipbox{
+  position:fixed;z-index:999;max-width:min(330px,90vw);
+  background:#16233f;color:#f2f5fb;font-size:12.5px;font-weight:400;line-height:1.7;
+  padding:11px 13px;border-radius:10px;box-shadow:0 10px 26px rgba(12,26,58,.34);
+  opacity:0;visibility:hidden;transition:opacity .13s;pointer-events:none;
+  left:0;top:0;
+}
+#tipbox.on{opacity:1;visibility:visible}
+
+/* ===== 행렬 ===== */
+.mtx{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin:0 2px}
+.mtx .br{display:inline-block;width:7px;align-self:stretch;border:2px solid var(--ink);border-right:none;border-radius:3px 0 0 3px}
+.mtx .br.r{border:2px solid var(--ink);border-left:none;border-radius:0 3px 3px 0}
+.mtx .cells{display:grid;gap:2px 12px;padding:5px 2px;font-size:12.5px;text-align:center}
+.mtx .cells span{min-width:26px;line-height:1.5}
+.eq{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 14px;margin:10px 0;
+}
+.eq .op{font-size:14px;font-weight:700;color:var(--muted)}
+/* ===== 변환 카드 ===== */
+.xf{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.xf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:4px}
+.xf-head h4{font-size:14.5px;font-weight:700}
+.xf-head .en{font-size:11.5px;color:var(--muted)}
+.xf-dof{margin-left:auto;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.xf p{font-size:13px;color:#4b5563;line-height:1.78}
+.xf-keep{font-size:12.5px;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:7px 11px;margin-top:9px;line-height:1.65}
+.xf-sol{font-size:12.5px;color:#1b3f8b;background:#eef6ff;border:1px solid #c4d2ee;border-radius:8px;padding:7px 11px;margin-top:9px;line-height:1.7}
+
+/* 코드 블록 */
+pre.code{
+  background:#16233f;color:#e7edf9;border-radius:10px;padding:13px 15px;margin:10px 0;
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;font-size:12.5px;line-height:1.75;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:pre;
+}
+pre.code .cm{color:#8fa8d8}
+pre.code .st{color:#c9f24b}
+pre.code .fn{color:#7ec8ff}
+code{background:#eef2fb;border:1px solid #dbe3f5;border-radius:4px;padding:1px 5px;font-size:12.5px;
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;color:#1b3f8b;word-break:break-all}
+/* 교안 캡처 */
+.fig{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px}
+.fig img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.fig figcaption{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px;text-align:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.figs .fig{margin:0}
+/* 함수 카드 */
+.fnc{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);
+  border-radius:var(--radius);padding:13px 15px;margin:11px 0}
+.fnc h4{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.fnc .sig{
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;font-size:12.5px;color:#1b3f8b;
+  background:#eef2fb;border:1px solid #dbe3f5;border-radius:6px;padding:7px 10px;margin:7px 0 9px;
+  overflow-x:auto;white-space:pre;
+}
+.fnc dl{display:grid;grid-template-columns:minmax(88px,auto) 1fr;gap:5px 12px;font-size:12.5px;line-height:1.65}
+.fnc dt{font-weight:700;color:var(--ink)}
+.fnc dd{color:#4b5563}
+@media(max-width:440px){.fnc dl{grid-template-columns:1fr;gap:2px}.fnc dd{margin-bottom:6px}}
+
+/* 수식 카드 · 풀이 예제 (기계학습특론 페이지와 같은 규칙) */
+.fx{background:#f8faff;border:1px solid #cfdcf5;border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:12px 15px;margin:10px 0}
+.fx-lab{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.fx-note{font-size:12px;color:#4b5563;line-height:1.7;margin-top:7px}
+.fx-note b{color:var(--ink)}
+.tex-d{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:9px 2px 5px;text-align:center}
+.tex-d .katex{font-size:1.08em}
+.ex{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;margin:10px 0}
+.ex-q{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.65;background:#f1f0ec;border-radius:7px;padding:9px 12px;margin-bottom:4px}
+.ex-q em{font-style:normal;color:var(--red);font-size:11px;font-weight:700;display:block;margin-bottom:3px}
+.step{display:grid;grid-template-columns:minmax(20px,auto) 1fr;gap:9px;align-items:baseline;font-size:12.5px;color:#4b5563;line-height:1.75;padding:5px 0}
+.step i{font-style:normal;font-weight:700;color:var(--accent);font-size:11.5px}
+.ex-ans{margin-top:8px;background:#f0fdf4;border:1px solid #22c55e;border-radius:8px;padding:9px 12px;font-size:12.5px;color:#14532d;line-height:1.7}
+.ex-ans b{color:var(--green)}
+.figs > .note-box{margin:0}
+/* 편집 거리 DP 표 */
+.lev table{min-width:0;width:auto;margin:0 auto;font-family:'Consolas','D2Coding',ui-monospace,monospace}
+.lev th,.lev td{text-align:center;padding:6px 10px;white-space:nowrap}
+.lev td.on{background:#fde68a;font-weight:700;color:#7c2d12}
+
+/* ===== 출처 뱃지 ===== */
+.bdg{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.bdg-gyo{background:#eef2fb;color:#1b3f8b;border:1px solid #c4d2ee}
+.bdg-flip{background:#fff7ed;color:#b45309;border:1px solid #f0c48a}
+.bdg-live{background:#fdf0f5;color:#9d174d;border:1px solid #f3bcd2}
+.bdg-plus{background:#f0fdfa;color:#0f766e;border:1px solid #99e0d6}
+.bdg-pres{background:#f5f0fd;color:#6d28d9;border:1px solid #d6c7f5}
+
+/* ===== 개념 카드 ===== */
+.pt{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px;margin:11px 0}
+.pt-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.45;margin-bottom:7px}
+.pt > p{font-size:13.5px;color:#3f4854;line-height:1.85}
+.pt > p + p{margin-top:9px}
+.pt > p b{color:var(--ink)}
+.pt.gyo{border-left-color:#1b3f8b}
+.pt.flip{border-left-color:#b45309}
+.pt.live{border-left-color:#9d174d}
+.pt.plus{border-left-color:#0f766e}
+.pt.pres{border-left-color:#6d28d9}
+.deep{background:#f5f3ff;border:1px solid #c4b5fd;border-left:4px solid #7c3aed;border-radius:0 var(--radius) var(--radius) 0;padding:11px 14px;margin:12px 0;font-size:13px;color:#3f4854;line-height:1.8}
+.deep b:first-child{color:#6d28d9}
+.pit{background:#fff7ed;border:1px solid #f0c48a;border-left:4px solid #ea580c;border-radius:0 var(--radius) var(--radius) 0;padding:11px 14px;margin:12px 0}
+.pit p{font-size:13px;color:#3f4854;line-height:1.8}
+.pit p + p{margin-top:7px}
+.pit .pit-h{font-size:12.5px;font-weight:800;color:#c2410c;margin-bottom:3px}
+.pt .sub-title{margin:18px 0 8px}
+.hi{background:linear-gradient(transparent 58%,#ffe9a8 58%);font-weight:700;color:var(--ink);padding:0 1px}
+.pt pre.code{margin:9px 0}
+
+/* 커널(마스크) 격자 */
+.kmat{display:inline-grid;grid-template-columns:repeat(3,26px);border:1.5px solid #1f2937;border-radius:3px;overflow:hidden;background:#fff;font:700 12px/24px Consolas,'D2Coding',ui-monospace,monospace;text-align:center;vertical-align:middle}
+.kmat.k2{grid-template-columns:repeat(2,26px)}
+.kmat.k1{grid-template-columns:26px}
+.kmat span{border:1px solid #d6dbe3;height:24px}
+.kmat .p{background:#dbeafe;color:#1e3a8a}
+.kmat .n{background:#fee2e2;color:#991b1b}
+.kmat .z{color:#9ca3af}
+.kmat.hl{box-shadow:0 0 0 3px #f59e0b}
+.kpair{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.kbox{display:inline-flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);line-height:1.4}
+.kbox b{font-size:11.5px;color:var(--ink)}
+.kbox em{font-style:normal;font-weight:700;color:#4b5563}
+.kbox.win em{color:#b45309}
+.ktbl td{vertical-align:middle}
+.ktbl td .kpair{justify-content:flex-start}
+.cmp{display:grid;grid-template-columns:repeat(3,auto);gap:12px 16px;justify-content:center;align-items:center;margin:12px 0}
+.cmp .mid{display:flex;align-items:center;justify-content:center}
+.dia{display:block;width:100%;max-width:580px;height:auto;margin:10px auto 4px;background:#fff;border:1px solid var(--border);border-radius:8px}
+.dia-cap{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:8px}
+.patch{display:inline-grid;grid-template-columns:repeat(3,30px);border:1.5px solid #1f2937;font:700 11px/30px Consolas,monospace;text-align:center}
+.patch span{height:30px}
+.chain{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.chain span{min-width:44px;text-align:center;border-radius:6px;padding:4px 2px;font:700 12px/1.3 Consolas,monospace}
+.chain small{display:block;font:600 10px/1.3 'Pretendard',sans-serif}
+.chain .s{background:#1f2937;color:#fff}
+.chain .wk{background:#dcfce7;color:#14532d;border:1px solid #22c55e}
+.chain .wd{background:#fee2e2;color:#991b1b;border:1px dashed #ef4444}
+.pt-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:10px 0}
+.pt-figs .sld{margin:0}
+table.acc{min-width:0}
+.acc td,.acc th{text-align:center;font-family:Consolas,monospace;padding:6px 6px;white-space:nowrap}
+.acc td.h1{background:#fef3c7}
+.acc td.h3{background:#b45309;color:#fff;font-weight:800}
+.chain .d{background:#f3f4f6;color:#9ca3af;border:1px dashed #d1d5db}
+
+/* 본문 속 짧은 보충 설명 상자 */
+.qa{background:#f0fdfa;border:1px solid #99e0d6;border-left:4px solid #0f766e;
+  border-radius:0 var(--radius) var(--radius) 0;padding:12px 15px;margin:11px 0;
+  font-size:13px;line-height:1.85;color:#134e4a}
+.qa::before{content:'보충설명';display:table;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  padding:3px 9px;border-radius:999px;margin-bottom:7px;background:#e3f7f3;color:#0f766e;border:1px solid #99e0d6}
+.qa b{color:#0f3d3a}
+.qa .ul li{color:#134e4a}
+.qa .ul li::before{background:#0f766e;opacity:.8}
+
+/* ===== 슬라이드 모아보기 ===== */
+.deck{background:#efeeea;border:1px solid var(--border);border-radius:var(--radius);padding:12px 12px 14px;margin-bottom:20px}
+.deck-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.deck-h span{font-size:11px;font-weight:400;color:var(--muted)}
+.deck-t{font-size:12px;font-weight:700;color:var(--accent);margin:13px 0 7px;padding-left:8px;border-left:3px solid var(--accent)}
+.deck-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.sld{background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;margin:0;cursor:zoom-in;transition:box-shadow .15s,transform .15s}
+.sld:hover{box-shadow:0 6px 16px rgba(18,34,80,.13);transform:translateY(-2px)}
+.sld img{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
+.sld figcaption{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px;text-align:center}
+.sld figcaption b{color:var(--accent)}
+
+/* ===== 한 줄 요약 ===== */
+.oneline{background:#16233f;color:#e7edf9;border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+.oneline > p{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--lime)}
+.oneline .ul li{color:#c5d0e8;font-size:13px}
+.oneline .ul li b{color:#fff}
+.oneline .ul li::before{background:var(--lime);opacity:.9}
+
+/* ===== 슬라이드 확대 보기 ===== */
+#lb{position:fixed;inset:0;background:rgba(9,15,31,.94);display:none;align-items:center;justify-content:center;
+  z-index:400;padding:52px 60px 64px;cursor:zoom-out;-webkit-user-select:none;user-select:none}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45);cursor:default}
+#lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#d9e1f3;font-size:12.5px;line-height:1.6;padding:0 20px;cursor:default}
+#lb .cap b{color:#fff}
+#lb .cap .num{display:block;font-size:11px;color:#9fb0d4;margin-top:4px;letter-spacing:.04em}
+#lb button{
+  position:absolute;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;
+  border-radius:50%;width:44px;height:44px;font-size:20px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .15s;
+  font-family:inherit;padding:0;
+}
+#lb button:hover{background:rgba(255,255,255,.22)}
+#lb button:disabled{opacity:.25;cursor:default}
+#lb .prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb .next{right:12px;top:50%;transform:translateY(-50%)}
+#lb .x{right:12px;top:12px;width:38px;height:38px;font-size:17px}
+@media(max-width:560px){
+  #lb{padding:48px 10px 92px}
+  #lb .prev{left:50%;top:auto;bottom:16px;transform:translateX(-64px)}
+  #lb .next{right:50%;top:auto;bottom:16px;transform:translateX(64px)}
+  #lb .cap{bottom:70px}
+}
+
+.kg{display:block;width:108px;height:42px;margin:0 auto}
+.svg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svg-scroll svg{display:block;width:100%;min-width:640px;height:auto;font-family:'Noto Sans KR',system-ui,sans-serif}
+
+/* ===== 8주차 서술형 자료집 ===== */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 26px}
+.ctrl button{font:700 12.5px/1 'Noto Sans KR',system-ui,sans-serif;border:1px solid var(--border);background:var(--surface);color:var(--accent);padding:9px 14px;border-radius:999px;cursor:pointer}
+.ctrl button:hover{background:var(--accent-light)}
+.q{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--ink);border-radius:var(--radius);padding:15px 16px 13px;margin:16px 0}
+.q-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.q-no{display:inline-block;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:4px 9px;border-radius:6px;line-height:1.3}
+.q-star{color:#d97706;font-size:12.5px;letter-spacing:1px;font-weight:700}
+.q-wk{font-size:11.5px;font-weight:700;color:#6d28d9;background:#f5f0fd;border:1px solid #d6c7f5;border-radius:999px;padding:2px 9px}
+.q-src{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid #c4d2ee;background:var(--accent-light);border-radius:999px;padding:3px 10px}
+.q-src:hover{background:#dce9fb}
+.q-txt{font-size:14.5px;font-weight:700;line-height:1.7;color:var(--ink)}
+.part{background:linear-gradient(transparent 55%,#ffe9a8 55%);padding:0 1px}
+.kw{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 2px;align-items:center}
+.kw b,.kwt{font-size:10.5px;font-weight:800;color:#0f766e;background:#e3f7f3;border:1px solid #99e0d6;border-radius:999px;padding:2px 9px;margin-right:2px}
+.kw span{font-size:11.5px;color:#1b3f8b;background:#eef2fb;border:1px solid #c4d2ee;border-radius:999px;padding:2px 9px;line-height:1.5}
+details.ans{margin-top:11px;border-top:1px dashed var(--border);padding-top:9px}
+details.ans > summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--green);list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:'▸';display:inline-block;transition:transform .15s}
+details.ans[open] > summary::before{transform:rotate(90deg)}
+details.ans:not([open]) > summary::after{content:'— 먼저 써 보고 눌러서 확인';font-weight:500;color:var(--muted);font-size:11.5px}
+.ans p{font-size:13.5px;line-height:1.9;color:#2d3748;margin-top:8px}
+.ans p b{color:var(--ink)}
+.q .deep,.q .pit{margin-bottom:2px}
+@media print{
+  @page{size:A4;margin:13mm 11mm 15mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:13px}
+  .tab-bar,.top-btn,.weeknav,.ctrl,.matbar .acts,.q-src{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero,.matbar,.oneline,.q-no,.sec-badge,.kw span,.kw b,.part,.tip,.pit,.deep,.good,th,td:first-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hero,.matbar{box-shadow:none}
+  .sec.pb{break-before:page}
+  .sec-head,.sub-title,.q-h,.q-txt{break-after:avoid}
+  .kw,.fl,.card2,tr{break-inside:avoid}
+  .ans p{orphans:3;widows:3}
+  details.ans > summary::before{content:''}
+  a{color:inherit}
+}
+
+.mine{display:inline-block;font-size:10.5px;font-weight:800;color:#166534;background:#f0fdf4;border:1px solid #86efac;border-radius:999px;padding:2px 9px}
+.fbar{position:relative;z-index:90;background:var(--bg);border-bottom:1px solid var(--border);padding:9px 0 8px;margin:-6px 0 22px;display:flex;flex-direction:column;gap:6px}
+@media(min-width:720px){.fbar{position:sticky;top:44px}}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flbl{font-size:11.5px;font-weight:800;color:var(--muted);width:40px;flex:none}
+#wkchips{display:contents}
+.chip{font:600 12.5px/1 'Noto Sans KR',system-ui,sans-serif;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip .c{font-size:11px;color:var(--muted);margin-left:4px}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed="true"] .c{color:#dbe6ff}
+.tool{font:600 12px/1 'Noto Sans KR',system-ui,sans-serif;border:1px solid var(--border);background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer}
+.tool:hover{color:var(--ink);border-color:var(--ink)}
+.tool[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-light)}
+#fStar[aria-pressed="true"]{color:#713f12;border-color:#eab308;background:#fef9c3}
+.fstat{font-size:11.5px;color:var(--muted);margin-left:auto}
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin:0}
+.sync i{width:7px;height:7px;border-radius:50%;background:#b6b0a5;flex:none}
+.sync.on i{background:#16a34a}
+.sync.err i{background:#dc2626}
+.sync a{color:var(--accent);font-weight:700;text-decoration:none}
+.sync a:hover{text-decoration:underline}
+.fempty{font-size:12.5px;color:var(--muted);padding:2px 0}
+.bm{margin-left:auto;flex:none;border:1px solid var(--border);background:transparent;border-radius:8px;width:32px;height:28px;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.q-src + .bm{margin-left:0}
+.bm svg{width:15px;height:15px}
+.bm:hover{border-color:var(--accent);color:var(--accent)}
+.bm[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-light)}
+.bm[aria-pressed="true"] svg path{fill:currentColor}
+.q.is-bm{box-shadow:inset 3px 0 0 var(--accent)}
+.sec[hidden],.q[hidden]{display:none!important}
+@media print{.fbar,.bm{display:none!important}}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px}
+.go b{font-size:11.5px;font-weight:800;color:var(--muted);margin-right:3px}
+.go-a{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;background:var(--accent-light);border:1px solid #c4d2ee;border-radius:999px;padding:3px 10px}
+.go-a::after{content:' →';opacity:.6}
+.go-a:hover{background:#dce9fb;border-color:var(--accent)}
+.q{scroll-margin-top:70px}
+@media(min-width:720px){.q{scroll-margin-top:150px}}
+.q.flash{animation:qflash 1.8s ease-out}
+@keyframes qflash{0%,30%{box-shadow:0 0 0 3px #f2b53c}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.q.flash{animation:none;box-shadow:0 0 0 3px #f2b53c}}
+@media print{.go{display:none!important}}
+.star{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:2px 9px 2px 7px;line-height:1.45;white-space:nowrap}
+.q:has(.q-h .star){border-top-color:#f2b53c}
+.cand{margin:9px 0 2px;background:#fafaf7;border:1px dashed #d6d3c9;border-radius:8px;padding:9px 12px}
+.cand b{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:3px}
+.cand ul{list-style:none;display:flex;flex-direction:column;gap:3px}
+.cand li{font-size:12.5px;color:#374151;line-height:1.6;padding-left:12px;position:relative}
+.cand li::before{content:'›';position:absolute;left:1px;color:var(--accent);font-weight:800}
+@media print{.star,.cand{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cand{break-inside:avoid}}
+.ans .lab{display:block;font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:1px}
+.ans p.add{border-left:3px solid #86efac;padding-left:10px;background:#f7fdf9}
+@media print{.mine,.ans p.add{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* 개념 슬라이서 — 고른 개념이 나오는 문항만 */
+.ck-panel{display:flex;flex-direction:column;gap:5px;max-height:34vh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
+.ck-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.ck-row > b{font-size:11px;font-weight:800;color:var(--muted);width:40px;flex:none}
+.ck-row .chip{padding:5px 9px;font-size:12px}
+.ck-row .chip[aria-pressed="true"]{background:#fde047;border-color:#eab308;color:#422006}
+.ck-row .chip[aria-pressed="true"] .c{color:#713f12}
+.ck-sel{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ck-sel .chip{padding:4px 9px;font-size:12px;background:#fde047;border-color:#eab308;color:#422006}
+.ck-sel .chip::after{content:' ✕';font-size:10px;opacity:.7}
+.ck-clear{font-size:11.5px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;padding:2px}
+@media print{.ck-panel,#ck-toggle,.ck-sel{display:none!important}}
+/* 문항별 교안 그림 — 펼치기 · 접기 */
+details.viz{margin-top:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:7px 11px}
+details.viz > summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#6d28d9;list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+details.viz > summary small{font-weight:600;color:var(--muted)}
+details.viz > summary::-webkit-details-marker{display:none}
+details.viz > summary::before{content:'▸';display:inline-block;transition:transform .15s}
+details.viz[open] > summary::before{transform:rotate(90deg)}
+.qf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0 3px}
+.qf-g.one{grid-template-columns:minmax(0,470px)}
+.qf{margin:0}
+.qf img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:zoom-in}
+.qf figcaption{font-size:11.5px;color:#4b5563;line-height:1.55;margin-top:5px}
+.qf figcaption b{color:var(--ink)}
+@media print{details.viz{break-inside:avoid;border:none;padding:0}details.viz > summary{display:none}.qf-g{grid-template-columns:repeat(2,1fr)}.qf-g.one{grid-template-columns:62%}.qf img{cursor:auto}}
+/* ===== 슬라이드 확대 보기 ===== */
+#lb{position:fixed;inset:0;background:rgba(9,15,31,.94);display:none;align-items:center;justify-content:center;
+  z-index:400;padding:52px 60px 64px;cursor:zoom-out;-webkit-user-select:none;user-select:none}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45);cursor:default}
+#lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#d9e1f3;font-size:12.5px;line-height:1.6;padding:0 20px;cursor:default}
+#lb .cap b{color:#fff}
+#lb .cap .num{display:block;font-size:11px;color:#9fb0d4;margin-top:4px;letter-spacing:.04em}
+#lb button{
+  position:absolute;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;
+  border-radius:50%;width:44px;height:44px;font-size:20px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .15s;
+  font-family:inherit;padding:0;
+}
+#lb button:hover{background:rgba(255,255,255,.22)}
+#lb button:disabled{opacity:.25;cursor:default}
+#lb .prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb .next{right:12px;top:50%;transform:translateY(-50%)}
+#lb .x{right:12px;top:12px;width:38px;height:38px;font-size:17px}
+@media(max-width:560px){
+  #lb{padding:48px 10px 92px}
+  #lb .prev{left:50%;top:auto;bottom:16px;transform:translateX(-64px)}
+  #lb .next{right:50%;top:auto;bottom:16px;transform:translateX(64px)}
+  #lb .cap{bottom:70px}
+}
+@media print{#lb{display:none!important}}
+</style>
+</head>
+<body id="top">
+
+<nav class="tab-bar" id="tabbar">
+  <a href="#guide">시험 안내</a>
+  <a href="#w9">9주차 스테레오</a>
+  <a href="#w10">10주차 모션</a>
+  <a href="#w11">11주차 분류 (1)</a>
+  <a href="#w12">12주차 분류 (2)</a>
+  <a href="#w13">13주차 검출 · 분할</a>
+  <a href="#w14">14주차 생성 모델</a>
+  <a href="#cross">주차를 엮는 문제</a>
+  <a href="#pairs">헷갈리는 짝</a>
+</nav>
+
+<div class="wrap">
+
+<div class="weeknav">
+  <a href="computer-vision.html" class="plan">← 강의계획서</a>
+  <a href="computer-vision-week12.html">12주차 · Classification (2)</a>
+  <a href="computer-vision-week13.html">13주차 · Detection &amp; Segmentation</a>
+  <a href="computer-vision-week14.html">14주차 · Generative Model &amp; Wrap Up</a>
+  <span class="cur">15주차 · 기말고사 서술형 예상문제</span>
+  <a href="computer-vision-week08.html">8주차 · 중간고사 자료집</a>
+</div>
+
+<section class="hero">
+  <p class="kicker">15주차 · 12.9 (수) 19:30 · 기말고사 · 2026-2학기</p>
+  <h1>15. 기말고사 서술형 예상문제 — 9~14주차를 엮어서 풀어 쓰기</h1>
+  <p>기말 범위는 <b>중간고사 이후, 9주차 스테레오 비전부터 14주차 생성 모델까지</b>다. 중간고사가 한 개념을 <b>정의 → 원리 → 장점 · 용도 → 비교</b>로 쪼개 물었으므로 같은 틀로 문제를 세웠다. 주차마다 수업과 교안에서 힘주어 다룬 것을 골라 문항을 만들고, 답은 그대로 옮겨 쓸 수 있는 <b>문단형 서술</b>로 적었다. 굵은 글씨가 채점 키워드다.</p>
+  <div class="chips"><span class="chip">12.9 (수) 19:30 시작</span><span class="chip">인사캠 퇴계인문관 31705호</span><span class="chip">자과캠 · 사전 신청</span><span class="chip">범위 9~14주차</span><span class="chip">서술형 · 부분점수</span><span class="chip">★ 중요 27문항</span></div>
+</section>
+
+<div class="fbar" id="fbar">
+  <div class="frow"><span class="flbl">주차</span><span id="wkchips"></span></div>
+  <div class="frow"><span class="flbl">보기</span>
+    <button type="button" class="tool" id="fStar" aria-pressed="false">★ 중요만</button>
+    <button type="button" class="tool" id="fBm" aria-pressed="false">북마크</button>
+    <button type="button" class="tool" id="fold-all">답 접기</button>
+    <button type="button" class="tool" id="open-all">답 펴기</button>
+    <button type="button" class="tool" id="fig-toggle" aria-pressed="true">교안 그림 접기</button>
+    <span class="fstat" id="fstat"></span>
+  </div>
+  <div class="frow"><span class="flbl">개념</span>
+    <button type="button" class="tool" id="ck-toggle" aria-expanded="false">개념 슬라이서 펼치기 ▾</button>
+    <span class="ck-sel" id="ck-sel"></span>
+  </div>
+  <div class="ck-panel" id="ck-panel" hidden></div>
+  <p class="sync" id="sync"><i></i><span>북마크는 이 브라우저에 저장됩니다</span></p>
+  <p class="fempty" id="fempty" hidden>아직 북마크한 문항이 없습니다. 문항 오른쪽 위의 책갈피 버튼을 눌러 추가하세요.</p>
+</div>
+
+<section class="sec" id="guide">
+  <div class="sec-head"><span class="sec-badge">GUIDE</span><h2 class="sec-title">시험 안내<small>14주차 수업 공지와 중간고사 출제 방식으로 정리</small></h2></div>
+<div class="info">
+  <div class="info-row"><div class="info-key">일시</div><div class="info-val">15주차 <b>12월 9일(수) 19:30</b> &mdash; 중간고사 때 의견대로 30분 늦게 시작. 확정되면 그대로 진행한다</div></div>
+  <div class="info-row"><div class="info-key">장소</div><div class="info-val"><b>인사캠</b> 퇴계인문관 31705호 · <b>자과캠</b>은 따로 받은 강의실(호수가 바뀌었으니 공지 확인). 자과캠에서 볼 사람은 <b>공지의 링크로 미리 신청</b>해야 시험지가 그쪽으로 간다</div></div>
+  <div class="info-row"><div class="info-key">범위</div><div class="info-val"><b>중간고사 이후 &mdash; 9주차 스테레오 비전 ~ 14주차 영상 생성 모델</b>. 랩업 슬라이드(14주차 교안 54~59p, 16주차 자리에 올라옴)로 약 30분 분량</div></div>
+  <div class="info-row"><div class="info-key">형식 (추정)</div><div class="info-val">중간고사는 <b>필기식 서술형 6~7문항 · 부분점수 · 수식보다 개념</b>이었다(<a class="ext" href="computer-vision-week08.html#exam">8주차 기출</a>). 기말도 같은 방식이라고 보고 문항을 세웠다</div></div>
+</div>
+<div class="note-box"><b>답 쓰는 방식</b> &mdash; 개념 하나를 따로 외우지 않고 <b>앞뒤로 이어지는 개념을 엮어</b> 한 흐름으로 쓴다. 예를 들어 정류를 물으면 에피폴라 제약(왜 1차원 탐색인가) → 정류(왜 수평으로 펴는가) → 네 단계 → 시차와 깊이(Z = bf/d)까지 이어 쓴다. 용어는 <b>영어 원어와 우리말을 함께</b> 적는다. 식은 답을 돕는 정도로만 쓰고, <b>식이 무엇을 뜻하는지</b>를 말로 풀어 쓰는 데 무게를 둔다.</div>
+<div class="tip"><b>6~7문항이라면 주차당 한 문제 꼴</b> &mdash; <span class="star">★ 중요</span>가 붙은 문항을 먼저 본다. 9주차는 강의에서 기말 출제를 예고한 <b>네 용어 · E vs H · 8점 알고리즘 · 정류 네 단계 · 시차와 깊이</b>, 14주차는 마지막 수업에서 교수님이 짚은 <b>잠재 z(오토인코더 vs VAE) · minimax · 확산과 Stable Diffusion</b>에 별을 붙였다. 문항마다 아래의 <b>&lsquo;이렇게도 나올 수 있다&rsquo;</b>로 같은 답을 다른 각도의 질문에 맞춰 꺼내 쓰는 연습을 하자.</div>
+<div class="note-box"><b>먼저 써 보고 답을 펴자</b> &mdash; 위쪽 <b>답 접기</b>를 누르면 문제만 남는다. <b>개념</b> 슬라이서에서 SVM · RPN · VAE 같은 개념을 고르면 그 개념이 나오는 문항만 모아 볼 수 있고, 비교 문제는 맨 아래 <a class="ext" href="#pairs">헷갈리는 짝 비교표</a>로 한 번 더 정리한다.</div>
+</section>
+<!-- ===================== 9주차 · Stereo Vision ===================== -->
+<section class="sec pb" id="w9">
+  <div class="sec-head"><span class="sec-badge">W9</span><h2 class="sec-title">9주차 · Stereo Vision<small>에피폴라 기하 · E · F · 8점 알고리즘 · 삼각측량 · 정류 · 매칭 · 시차와 깊이</small></h2></div>
+<details class="viz" open><summary>랩업 슬라이드 · 14주차 교안 54p <small>이 주차 한 장 요약</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-54.jpg" alt="14주차 교안 54p — 정리 — 스테레오 비전"><figcaption><b>14주차 교안 54p </b>— 정리 — 스테레오 비전</figcaption></figure></div></details>
+<article class="q" id="q-9-1" data-k="9-1" data-w="9" data-star="1">
+  <div class="q-h"><span class="q-no">9-1</span><span class="q-wk">9주차 01절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 에피폴라 기하의 네 가지 용어(기준선 · 에피폴 · 에피폴라 평면 · 에피폴라 선)를 정의하고, 에피폴라 제약이 스테레오 매칭에 주는 이점을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 수렴 카메라와 평행 카메라에서 에피폴과 에피폴라 선이 어떻게 다른지 서술하시오.</li><li>Q. 한 영상의 점에 대응하는 점이 다른 영상의 한 직선 위에만 있을 수 있는 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week09.html#epi">01 에피폴라 기하</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv9-06-terms.jpg" alt="9주차 교안 6p — 에피폴라 기하의 네 용어"><figcaption><b>9주차 교안 6p </b>— 에피폴라 기하의 네 용어</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의 ① 기준선]</span><b>기준선(baseline)</b>은 두 카메라의 광학 중심 O와 O′을 잇는 선분이다.</p>
+    <p><span class="lab">[정의 ② 에피폴]</span><b>에피폴(epipole)</b>은 기준선이 영상 평면과 만나는 점이다. 곧 <b>상대 카메라의 중심이 이 영상에 맺힌 상</b>이다.</p>
+    <p><span class="lab">[정의 ③ 에피폴라 평면]</span><b>에피폴라 평면(epipolar plane)</b>은 기준선과 3차원 점 X가 함께 이루는 평면이다. 점 X가 바뀌면 기준선을 축으로 평면이 돌아간다.</p>
+    <p><span class="lab">[정의 ④ 에피폴라 선]</span><b>에피폴라 선(epipolar line)</b>은 에피폴라 평면이 영상 평면과 만나는 교선이다. 모든 에피폴라 평면이 기준선을 품으므로 <b>모든 에피폴라 선은 에피폴을 지난다</b>.</p>
+    <p><span class="lab">[에피폴라 제약]</span>왼쪽 영상의 점 x에서 거꾸로 쏜 광선 위 어느 점이 진짜 X이든, 그 광선과 기준선은 같은 에피폴라 평면에 있다. 따라서 짝 x′은 반드시 오른쪽 영상의 <b>에피폴라 선 l′ 위</b>에 있다. 이것이 <b>에피폴라 제약</b>이다.</p>
+    <p><span class="lab">[이점]</span>짝을 찾을 때 영상 전체를 뒤지는 <b>2차원 탐색이 선 하나를 따라가는 1차원 탐색</b>으로 줄어든다. 계산이 빨라지고, 선 밖의 비슷한 점을 짝으로 잘못 고를 일도 줄어든다. 에피폴라 선을 수평으로 만드는 정류(06절)까지 하면 같은 줄만 훑으면 된다.</p>
+    <p><span class="lab">[예]</span>수렴 카메라는 에피폴이 영상 안이나 가까이에 있고 선이 부채꼴로 퍼진다. <b>평행 카메라</b>는 기준선이 영상 평면과 나란해 에피폴이 <b>무한대</b>에 있고 에피폴라 선이 서로 평행한 수평선이 된다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-2" data-k="9-2" data-w="9" data-star="1">
+  <div class="q-h"><span class="q-no">9-2</span><span class="q-wk">9주차 02 · 03절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 본질 행렬(E)과 기본 행렬(F)을 정의하고 두 행렬의 차이와 관계를 서술하시오. 또 본질 행렬과 호모그래피(H)를 비교하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 기본 행렬로 에피폴을 구하는 방법을 서술하시오.</li><li>Q. 본질 행렬이 담고 있는 정보는 무엇인가.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week09.html#essential">02 본질 행렬</a><a class="go-a" href="computer-vision-week09.html#fundamental">03 기본 행렬</a><a class="go-a" href="computer-vision-week07.html">7주차 호모그래피</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv9-22-e-vs-h.jpg" alt="9주차 교안 22p — 본질 행렬 vs 호모그래피"><figcaption><b>9주차 교안 22p </b>— 본질 행렬 vs 호모그래피</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[E]</span><b>본질 행렬(Essential matrix)</b>은 <b>보정된(calibrated) 카메라</b>, 곧 내부 파라미터 K를 알아 정규화된 카메라 좌표에서, 한 영상의 점 x를 다른 영상의 <b>에피폴라 선</b> l′ = Ex로 보내는 3×3 행렬이다. 짝은 선 위에 있으므로 x′ᵀEx = 0을 만족한다. E = [t]×R로, 두 카메라의 <b>상대 회전 R과 이동 t</b>만 담고 있다.</p>
+    <p><span class="lab">[F]</span><b>기본 행렬(Fundamental matrix)</b>은 보정 가정을 없앤 일반화다. K를 몰라도 <b>픽셀 좌표</b> 그대로 x′ᵀFx = 0이 성립한다. 관계는 <b>F = K′⁻ᵀ E K⁻¹</b>이다. 곧 F는 E에 두 카메라의 내부 파라미터까지 섞인 것이고, K를 알면 F에서 E를 얻고 E를 분해해 R, t를 꺼낼 수 있다.</p>
+    <p><span class="lab">[성질]</span>둘 다 <b>rank 2</b>이다. 에피폴은 행렬의 <b>영공간</b>이라 Fe = 0, e′ᵀF = 0을 풀어 구한다. F는 대응점만으로 추정할 수 있어(8점 알고리즘) 실제로 더 자주 구한다.</p>
+    <p><span class="lab">[E vs H]</span>둘 다 3×3 행렬이지만 하는 일이 다르다. <b>호모그래피는 점 → 점</b>으로, 장면이 평면이거나 카메라가 제자리에서 회전만 할 때 한 점의 짝을 정확히 한 점으로 정한다. <b>본질 행렬은 점 → 선</b>으로, 일반적인 3차원 장면에서 깊이를 모르기 때문에 짝이 있을 <b>선</b>까지만 알려 준다. 그래서 호모그래피는 파노라마 · 정렬에, E · F는 스테레오 · 3차원 복원에 쓴다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-3" data-k="9-3" data-w="9">
+  <div class="q-h"><span class="q-no">9-3</span><span class="q-wk">9주차 04절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 8점 알고리즘으로 기본 행렬을 추정하는 과정을 단계별로 서술하고, 대응점이 최소 8쌍 필요한 이유를 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 8점 알고리즘에서 점 정규화와 rank 2 강제가 필요한 이유를 서술하시오.</li><li>Q. 잘못된 대응점이 섞였을 때 기본 행렬을 어떻게 추정하는가.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week09.html#eight">04 8점 알고리즘</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv9-32-8pt-steps.jpg" alt="9주차 교안 32p — 8점 알고리즘 단계"><figcaption><b>9주차 교안 32p </b>— 8점 알고리즘 단계</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[8쌍인 이유]</span>F는 원소가 9개지만 전체에 상수를 곱해도 같은 에피폴라 기하를 나타내므로(스케일 무관) 실제 미지수는 <b>8개</b>다. 대응점 한 쌍은 x′ᵀFx = 0이라는 <b>식 하나</b>를 주므로 <b>최소 8쌍</b>이 필요하다.</p>
+    <p><span class="lab">[단계]</span><b>0. 점 정규화</b> &mdash; 두 영상의 점을 무게중심이 원점, 평균 거리가 비슷하게 되도록 옮기고 줄인다. <b>1.</b> 대응점마다 x′ᵀFx = 0을 전개한 한 행을 만들어 <b>M×9 행렬 A</b>를 쌓는다(Af = 0). <b>2.</b> A를 <b>SVD</b>한다. <b>3.</b> ‖f‖ = 1 조건에서 ‖Af‖를 최소로 하는 해, 곧 <b>가장 작은 특이값에 대응하는 벡터</b>를 3×3으로 접어 F로 삼는다. <b>4. rank 2 강제</b> &mdash; F를 다시 SVD해 가장 작은 특이값을 0으로 바꾼다. <b>5.</b> 정규화를 되돌린다.</p>
+    <p><span class="lab">[괄호 단계의 이유]</span>픽셀 좌표는 수백 단위라 A의 한 행에 10만 단위 값과 1이 섞여 SVD가 수치적으로 불안정해진다 → <b>정규화</b>. 진짜 F는 rank 2라 모든 에피폴라 선이 한 에피폴에서 만나야 하는데, 잡음이 섞인 해는 보통 rank 3이라 선들이 한 점에서 만나지 않는다 → <b>rank 2 강제</b>.</p>
+    <p><span class="lab">[이상치]</span>최소제곱이라 잘못된 짝 하나에도 무너진다. 그래서 <b>RANSAC</b>(7주차)으로 8쌍씩 뽑아 F를 세우고, 에피폴라 제약을 잘 만족하는 인라이어가 가장 많은 F를 고른 뒤 인라이어 전체로 다시 추정한다. 7주차 호모그래피 DLT와 같은 구조(가장 작은 특이값 벡터)다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-4" data-k="9-4" data-w="9">
+  <div class="q-h"><span class="q-no">9-4</span><span class="q-wk">9주차 05절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 삼각측량(triangulation)의 목적과 과정을 서술하고, 실제로 두 광선이 정확히 만나지 않는 이유와 해결 방법을 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 두 장의 영상에서 3차원 점을 복원하려면 무엇을 알아야 하는가.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week09.html#tri">05 삼각측량</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv9-45-tri-steps.jpg" alt="9주차 교안 45p — 삼각측량 과정"><figcaption><b>9주차 교안 45p </b>— 삼각측량 과정</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[목적]</span>두 카메라의 카메라 행렬 P, P′과 대응점 x, x′을 알 때 그 점의 <b>3차원 위치 X</b>를 구한다(x = PX, x′ = P′X).</p>
+    <p><span class="lab">[과정]</span>① 왼쪽 영상에서 점을 고른다 → ② 기본 행렬로 오른쪽 영상의 <b>에피폴라 선</b>을 구한다 → ③ 그 선을 따라 <b>짝</b>을 찾는다 → ④ 두 카메라 중심에서 각 점을 지나는 <b>광선을 역투영</b>해 그 <b>교점</b>을 X로 삼는다.</p>
+    <p><span class="lab">[만나지 않는 이유]</span>점 좌표의 잡음, 픽셀 양자화, 카메라 파라미터 오차 때문에 두 광선은 3차원에서 살짝 비껴간다(꼬인 위치).</p>
+    <p><span class="lab">[해결]</span>정확한 교점 대신 <b>근사</b>한다. 두 광선에 가장 가까운 점(최단 선분의 중점)을 고르거나, x = PX, x′ = P′X를 연립한 선형 방정식 AX = 0을 <b>SVD(최소제곱)</b>로 풀거나, 다시 투영했을 때의 오차(재투영 오차)가 가장 작은 X를 찾는다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-5" data-k="9-5" data-w="9" data-star="1">
+  <div class="q-h"><span class="q-no">9-5</span><span class="q-wk">9주차 06절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 스테레오 정류(rectification)의 정의와 필요한 이유를 서술하고, 정류의 네 단계를 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 정류에서 ‘에피폴을 무한대로 보낸다’는 말의 의미를 설명하시오.</li><li>Q. 정류가 끝난 두 영상이 만족하는 조건을 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week09.html#rect">06 스테레오 정류</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv9-54-rect-4steps.jpg" alt="9주차 교안 54p — 정류의 네 단계"><figcaption><b>9주차 교안 54p </b>— 정류의 네 단계</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의]</span><b>정류</b>는 두 영상을 다시 투영(호모그래피)해, 마치 <b>영상 평면이 서로 평행하고 높이 · 초점 거리가 같은</b> 평행 카메라로 찍은 것처럼 만드는 과정이다. 그러면 <b>에피폴라 선이 수평 주사선</b>이 되고 대응점이 <b>같은 행(v = v′)</b>에 놓인다.</p>
+    <p><span class="lab">[필요한 이유]</span>에피폴라 제약으로 탐색이 1차원이 되었지만 선이 비스듬하면 여전히 번거롭다. 정류하면 <b>같은 줄만 가로로 훑으면</b> 되어 매칭이 단순 · 빠르고, 짝 사이의 가로 좌표 차이가 곧 <b>시차</b>라 깊이 계산(Z = bf/d)으로 바로 이어진다.</p>
+    <p><span class="lab">[네 단계]</span><b>① E를 구해 R을 얻는다</b> &mdash; 두 카메라가 얼마나 틀어졌는지(R) · 떨어졌는지(t)를 꺼낸다. <b>② 오른쪽 카메라를 R만큼 회전</b> &mdash; 두 카메라가 같은 방향을 보게 맞춘다. 이제 차이는 위치뿐이다. <b>③ 두 카메라를 같은 R<sub>rect</sub>만큼 회전</b> &mdash; 영상 평면을 기준선과 평행하게 세워 <b>에피폴을 무한대로</b> 보낸다. <b>④ 배율 조정(H)</b> &mdash; 크기를 맞춰 같은 점이 같은 높이에 오게 한다. 결국 왼쪽은 R<sub>rect</sub>, 오른쪽은 R·R<sub>rect</sub>를 받는다.</p>
+    <p><span class="lab">[에피폴 무한대]</span>모든 에피폴라 선은 에피폴에서 만나므로 부채꼴로 퍼져 있다. 에피폴이 무한대로 가면 선들이 끝내 만나지 않는 <b>평행선</b>이 된다. 여기에 방향까지 가로로 맞추면 수평 주사선이다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-6" data-k="9-6" data-w="9" data-star="1">
+  <div class="q-h"><span class="q-no">9-6</span><span class="q-wk">9주차 08절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 정류된 스테레오에서 시차(disparity)와 깊이의 관계식을 유도하고, 그 관계가 의미하는 바를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 기준선(baseline)을 넓히면 깊이 추정에 어떤 영향이 있는가.</li><li>Q. 먼 물체의 깊이 오차가 큰 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week09.html#depth">08 시차와 깊이</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv9-75-depth-formula.jpg" alt="9주차 교안 75p — 시차는 깊이에 반비례"><figcaption><b>9주차 교안 75p </b>— 시차는 깊이에 반비례</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[설정]</span>두 카메라 중심이 <b>기준선 b</b>만큼 떨어져 있고 초점 거리는 둘 다 <b>f</b>, 3차원 점의 깊이가 <b>Z</b>, 가로 위치가 X다. 점이 왼쪽 영상의 x, 오른쪽 영상의 x′에 찍힌다(각 영상 중심 기준).</p>
+    <p><span class="lab">[유도]</span><b>닮은 삼각형</b>을 두 쌍 쓴다. 왼쪽 카메라에서 x/f = X/Z, 오른쪽 카메라에서 −x′/f = (b − X)/Z. 두 식을 더하면 가로 위치 X가 지워져 (x − x′)/f = b/Z가 된다. 시차 d = x − x′이므로 <b>d = bf/Z</b>, 곧 <b>Z = bf/d</b>다.</p>
+    <p><span class="lab">[의미]</span><b>시차는 깊이에 반비례</b>한다. 가까운 물체는 두 영상에서 크게 어긋나고(시차 큼), 먼 물체는 거의 같은 자리에 찍힌다(시차 → 0). 그래서 시차 1픽셀 오차가 먼 곳에서는 큰 깊이 오차가 된다. <b>기준선 b나 초점 거리 f를 키우면</b> 같은 깊이에서 시차가 커져 먼 거리 정밀도가 좋아지지만, 두 영상이 덜 겹치고 가림이 늘어 매칭이 어려워진다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-7" data-k="9-7" data-w="9">
+  <div class="q-h"><span class="q-no">9-7</span><span class="q-wk">9주차 07절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 스테레오 매칭의 과정을 서술하고, 유사도 척도(SAD · SSD · NCC)를 비교하시오. 또 매칭이 어려운 경우와 보완 방법을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 시차 공간 영상(DSI)이 무엇인지 설명하시오.</li><li>Q. 두 카메라의 밝기(노출)가 다를 때 어떤 척도를 써야 하는가.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week09.html#match">07 스테레오 매칭 · DSI</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv9-77-depth-measures.jpg" alt="9주차 교안 77p — 유사도 척도 SAD · SSD · NCC"><figcaption><b>9주차 교안 77p </b>— 유사도 척도 SAD · SSD · NCC</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[과정]</span>정류 → 왼쪽 영상의 한 점 주변 창을 잡고 → 오른쪽 영상의 <b>같은 줄</b>을 따라 창을 옮기며 유사도를 잰다 → 가장 비슷한 위치를 짝으로 → 가로 좌표 차이가 <b>시차 d</b> → Z = bf/d로 깊이. 한 줄의 모든 점 × 모든 시차의 매칭 비용을 모은 표가 <b>DSI(Disparity Space Image)</b>다.</p>
+    <p><span class="lab">[척도]</span><b>SAD</b>(절대 차이의 합)와 <b>SSD</b>(제곱 차이의 합)는 <b>작을수록</b> 비슷하다. SSD는 큰 차이를 더 크게 벌한다. 둘 다 밝기 차이에 약해서, 평균을 빼는 <b>zero-mean</b>은 밝기를 더한 변화에, <b>NCC</b>(정규화 교차 상관, 코사인 유사도)는 밝기를 곱한 변화까지 강하다. NCC는 <b>클수록</b> 비슷하다.</p>
+    <p><span class="lab">[어려운 경우]</span><b>질감이 없는 영역</b>(흰 벽)은 어디나 비슷해 짝이 모호하다. <b>반복 무늬</b>는 짝 후보가 여럿이다. <b>가림(occlusion)</b>은 한쪽에만 보이는 점이라 짝이 없다. 반사 · 조명 차이도 문제다.</p>
+    <p><span class="lab">[보완]</span>창 크기 조절(작으면 잡음, 크면 경계가 뭉개짐), DSI 위의 최적 경로를 <b>동적 계획법</b>으로 찾기, 데이터 항 + <b>매끄러움 항</b>의 <b>에너지 최소화</b>, 왼쪽 → 오른쪽과 오른쪽 → 왼쪽 결과를 비교하는 <b>좌우 일관성 검사</b>로 가림을 걸러 낸다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 10주차 · Motion &amp; Tracking ===================== -->
+<section class="sec pb" id="w10">
+  <div class="sec-head"><span class="sec-badge">W10</span><h2 class="sec-title">10주차 · Motion &amp; Tracking<small>광류 방정식 · 조리개 문제 · LK · HS · 피라미드 · KLT · Mean shift · CAMshift</small></h2></div>
+<details class="viz" open><summary>랩업 슬라이드 · 14주차 교안 55p <small>이 주차 한 장 요약</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-55.jpg" alt="14주차 교안 55p — 정리 — 모션 트래킹"><figcaption><b>14주차 교안 55p </b>— 정리 — 모션 트래킹</figcaption></figure></div></details>
+<article class="q" id="q-10-1" data-k="10-1" data-w="10" data-star="1">
+  <div class="q-h"><span class="q-no">10-1</span><span class="q-wk">10주차 01 · 02절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 광류(optical flow)의 정의와 두 가지 가정을 쓰고, 밝기 항상성 방정식이 만들어지는 과정을 서술하시오. 이 식만으로 광류를 구할 수 없는 이유도 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 광류와 특징 추적의 차이를 서술하시오.</li><li>Q. 작은 움직임 가정이 필요한 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week10.html#flow">02 광류 방정식</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv10-12-assumptions.jpg" alt="10주차 교안 12p — 두 가정"><figcaption><b>10주차 교안 12p </b>— 두 가정</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의]</span><b>광류</b>는 연속한 두 프레임 사이에서 <b>픽셀마다의 겉보기 움직임(u, v)</b>을 나타낸 벡터장이다. 밝기 변화로 움직임을 추정한다. 반면 특징 추적은 모서리 같은 특징점만 여러 프레임에 걸쳐 따라간다.</p>
+    <p><span class="lab">[두 가정]</span>① <b>밝기 항상성</b> &mdash; 움직인 뒤에도 같은 점의 밝기는 그대로다. 그래서 픽셀 대 픽셀로 비교할 수 있다. ② <b>작은 움직임</b> &mdash; 프레임 사이에 조금만 움직인다. 그래서 1차 테일러 전개로 선형화할 수 있다.</p>
+    <p><span class="lab">[유도]</span>밝기 항상성은 I(x + uδt, y + vδt, t + δt) = I(x, y, t)다. 왼쪽을 1차 테일러 전개하면 I + I<sub>x</sub>uδt + I<sub>y</sub>vδt + I<sub>t</sub>δt가 되고, 양변의 I를 지운 뒤 δt로 나누면 <b>I<sub>x</sub>u + I<sub>y</sub>v + I<sub>t</sub> = 0</b>이 된다. I<sub>x</sub>, I<sub>y</sub>는 공간 미분, I<sub>t</sub>는 프레임 차분이라 영상에서 계산된다.</p>
+    <p><span class="lab">[구할 수 없는 이유]</span>픽셀 하나에서 <b>식은 1개, 미지수는 u, v 2개</b>다. 해가 한 점이 아니라 (u, v) 평면의 <b>직선</b> 위에 놓인다. 그래서 이웃 흐름이 같다(LK) 또는 흐름장이 매끄럽다(HS) 같은 <b>추가 가정</b>으로 식을 더 얻어야 한다. 이 모호함이 눈에 보이는 현상이 조리개 문제다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-2" data-k="10-2" data-w="10" data-star="1">
+  <div class="q-h"><span class="q-no">10-2</span><span class="q-wk">10주차 03절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 조리개 문제(aperture problem)의 정의와 원인을 예를 들어 서술하고, 해결 방법을 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 이발소 간판(barber pole) 착시를 광류로 설명하시오.</li><li>Q. 모서리(코너)에서 광류가 잘 구해지는 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week10.html#lk">03 Lucas-Kanade</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv10-26-aperture.jpg" alt="10주차 교안 26p — 조리개 문제"><figcaption><b>10주차 교안 26p </b>— 조리개 문제</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의]</span>작은 창(조리개)으로 움직이는 <b>직선 경계</b>를 보면 경계에 <b>수직인 성분만</b> 알 수 있고 <b>경계를 따라가는 성분은 보이지 않는</b> 현상이다.</p>
+    <p><span class="lab">[원인]</span>광류 방정식 I<sub>x</sub>u + I<sub>y</sub>v + I<sub>t</sub> = 0은 <b>기울기(그래디언트) 방향</b>의 움직임만 정한다. 경계를 따라가는 방향은 밝기가 변하지 않아 정보가 없다. 예를 들어 세로 경계만 보이면(I<sub>y</sub> = 0) 가로 성분은 정해지지만 세로 성분은 알 수 없다. 이발소 간판의 줄무늬가 옆으로 돌아도 위로 올라가는 것처럼 보이는 것이 같은 이유다.</p>
+    <p><span class="lab">[해결]</span>창을 키우거나 여러 픽셀의 식을 함께 쓰면 된다. <b>LK</b>는 이웃 픽셀이 같은 흐름을 가진다고 보고 창 안의 식을 모아 최소제곱으로 푼다. 이때 창 안에 <b>여러 방향의 기울기</b>가 있어야, 곧 <b>모서리(코너)</b>여야 해가 하나로 정해진다(AᵀA의 두 고유값이 모두 큼). <b>HS</b>는 흐름이 매끄럽다는 조건으로 주변 정보를 끌어와 모호한 곳을 채운다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-3" data-k="10-3" data-w="10" data-star="1">
+  <div class="q-h"><span class="q-no">10-3</span><span class="q-wk">10주차 03 · 04절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. Lucas-Kanade 방법과 Horn-Schunck 방법을 가정 · 범위 · 풀이 방법 · 장단점 중심으로 비교하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. Horn-Schunck에서 α의 역할을 설명하시오.</li><li>Q. 희소(sparse) 광류와 조밀(dense) 광류를 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week10.html#lk">03 Lucas-Kanade</a><a class="go-a" href="computer-vision-week10.html#hs">04 Horn-Schunck</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv10-21-two-methods.jpg" alt="10주차 교안 21p — 광류를 구하는 두 방법"><figcaption><b>10주차 교안 21p </b>— 광류를 구하는 두 방법</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[공통 출발]</span>둘 다 밝기 항상성 + 작은 움직임에서 나온 I<sub>x</sub>u + I<sub>y</sub>v + I<sub>t</sub> = 0(식 1개 · 미지수 2개)을 출발점으로, 부족한 식을 <b>서로 다른 가정</b>으로 채운다.</p>
+    <p><span class="lab">[Lucas-Kanade]</span><b>가정</b>: 작은 창(예: 5×5) 안의 이웃 픽셀은 <b>같은 흐름</b>을 가진다. <b>범위</b>: 국소(local) · 희소(sparse) &mdash; 특징점에서만 구한다. <b>풀이</b>: 25개 식을 쌓은 A(25×2)로 <b>최소제곱</b> (AᵀA)⁻¹Aᵀb를 한 번에 푼다. <b>장점</b>: 빠르고 모서리에서 정확하며 잡음에 강하다. <b>단점</b>: 질감이 없거나 직선 경계만 있는 곳에서는 AᵀA가 특이해 풀리지 않고, 큰 움직임에는 피라미드가 필요하다.</p>
+    <p><span class="lab">[Horn-Schunck]</span><b>가정</b>: 흐름장 전체가 <b>매끄럽다</b>. <b>범위</b>: 전역(global) · 조밀(dense) &mdash; 모든 픽셀에서 구한다. <b>풀이</b>: 밝기 항상성 오차 + α²·매끄러움 항의 <b>에너지를 최소화</b>하며, 이웃 평균에서 밝기 오차만큼 보정하는 식을 <b>반복</b>한다. <b>α가 클수록</b> 더 매끄럽다. <b>장점</b>: 질감 없는 곳까지 흐름을 채운다. <b>단점</b>: 반복이라 느리고, 물체 경계에서 흐름이 번진다.</p>
+    <p><span class="lab">[한 줄]</span>LK = 국소 · 희소 · 최소제곱 · 빠름 / HS = 전역 · 조밀 · 에너지 최소화 · 반복.</p>
+  </details>
+</article>
+<article class="q" id="q-10-4" data-k="10-4" data-w="10">
+  <div class="q-h"><span class="q-no">10-4</span><span class="q-wk">10주차 03절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 피라미드 Lucas-Kanade가 필요한 이유와 동작 과정(coarse-to-fine)을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 4주차 가우시안 피라미드가 광류 추정에 어떻게 쓰이는지 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week10.html#lk">03 Lucas-Kanade</a><a class="go-a" href="computer-vision-week04.html">4주차 피라미드</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv10-29-pyramid.jpg" alt="10주차 교안 29p — 피라미드 LK"><figcaption><b>10주차 교안 29p </b>— 피라미드 LK</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[필요한 이유]</span>LK는 테일러 전개(선형화)에 기대므로 <b>작은 움직임</b>일 때만 맞다. 한 프레임에 수십 픽셀씩 움직이면 가정이 깨져 틀린 흐름이 나온다.</p>
+    <p><span class="lab">[아이디어]</span>영상을 <b>가우시안 피라미드</b>로 줄이면 움직임도 함께 줄어든다. 원본에서 10픽셀이던 움직임이 층마다 5 → 2.5 → 1.25픽셀이 되어, 맨 위층에서는 작은 움직임 가정이 성립한다.</p>
+    <p><span class="lab">[과정]</span>① 두 프레임의 피라미드를 만든다 → ② <b>가장 거친(작은) 층</b>에서 LK로 흐름을 구한다 → ③ 흐름을 2배로 키워 아래층의 <b>초기값</b>으로 넘기고, 그만큼 영상을 옮긴 뒤(warp) 남은 작은 차이만 다시 LK로 구한다 → ④ 원본 해상도까지 반복하며 다듬는다(<b>coarse-to-fine</b>).</p>
+    <p><span class="lab">[효과]</span>큰 움직임도 추적하면서 마지막에는 원본 해상도의 정밀도를 얻는다. 위층은 픽셀 수가 적어 계산도 싸다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-5" data-k="10-5" data-w="10">
+  <div class="q-h"><span class="q-no">10-5</span><span class="q-wk">10주차 06절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. KLT 추적기에서 ‘좋은 특징’이란 무엇인지 Lucas-Kanade와 Harris 코너의 관계로 설명하고, KLT의 단계를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. AᵀA의 두 고유값으로 평탄 · 경계 · 모서리를 구분하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week10.html#klt">06 KLT 추적기</a><a class="go-a" href="computer-vision-week05.html">5주차 Harris</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv10-49-ata-harris.jpg" alt="10주차 교안 49p — AᵀA = Harris 행렬"><figcaption><b>10주차 교안 49p </b>— AᵀA = Harris 행렬</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[연결]</span>LK 최소제곱의 정규 방정식 행렬 <b>AᵀA</b>는 창 안의 I<sub>x</sub>², I<sub>x</sub>I<sub>y</sub>, I<sub>y</sub>²의 합으로, 5주차 <b>Harris 코너의 2차 모멘트(구조 텐서) 행렬과 똑같다</b>. LK가 잘 풀리려면 이 행렬이 역행렬을 가져야 하고, 잡음에 강하려면 두 고유값이 모두 커야 한다.</p>
+    <p><span class="lab">[고유값 세 경우]</span>두 고유값이 <b>모두 작으면 평탄</b>한 영역(어디로 움직여도 변화 없음, 풀 수 없음). <b>하나만 크면 경계</b>(조리개 문제, 한 방향만 정해짐). <b>둘 다 크면 모서리</b> &mdash; 흐름이 하나로 정해진다. 그래서 <b>좋은 특징 = min(λ₁, λ₂)가 임계값보다 큰 점</b>(Shi-Tomasi)이다.</p>
+    <p><span class="lab">[단계]</span>① 첫 프레임에서 <b>좋은 특징(모서리)</b>을 검출한다 → ② 각 특징을 <b>(피라미드) LK</b>로 다음 프레임까지 따라간다 → ③ 오차가 크거나 화면 밖으로 나간 특징은 버린다 → ④ 특징이 줄면 새로 검출해 채우며 반복한다.</p>
+    <p><span class="lab">[정리]</span>KLT = “추적하기 좋은 점(Harris/Shi-Tomasi)”을 고르고 “그 점을 LK로 잇는다”는 두 아이디어의 결합이다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-6" data-k="10-6" data-w="10" data-star="1">
+  <div class="q-h"><span class="q-no">10-6</span><span class="q-wk">10주차 07 · 08절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. Mean shift 추적의 원리를 서술하고, CAMshift가 Mean shift를 어떻게 개선했는지 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 히스토그램 역투영(back projection)이 무엇인지 설명하시오.</li><li>Q. 바타차리야 계수로 두 히스토그램의 유사도를 재는 방법을 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week10.html#meanshift">07 Mean shift</a><a class="go-a" href="computer-vision-week10.html#camshift">08 CAMshift</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv10-62-camshift.jpg" alt="10주차 교안 62p — CAMshift"><figcaption><b>10주차 교안 62p </b>— CAMshift</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[Mean shift 원리]</span>추적할 물체를 <b>색 히스토그램</b>(목표 모델)으로 표현한다. 새 프레임의 각 픽셀에 “그 색이 목표에 얼마나 많은가”를 가중치로 매기면(<b>히스토그램 역투영</b>) 물체가 있을 법한 곳이 밝은 가능도 영상이 된다. 현재 창 안 픽셀 위치의 <b>가중 평균</b>으로 창의 중심을 옮기고, 이동량이 작아질 때까지 반복하면 창이 가능도의 <b>봉우리(모드)</b>로 올라간다.</p>
+    <p><span class="lab">[특징]</span>모양이 바뀌거나 일부 가려져도 색 분포는 비슷해 강하고, 계산이 가볍다. 다만 <b>창 크기가 고정</b>이라 물체가 다가오거나 멀어지면 맞지 않고, 배경이 비슷한 색이면 흔들린다.</p>
+    <p><span class="lab">[CAMshift]</span><b>Continuously Adaptive Mean shift</b>. Mean shift로 위치가 수렴하면 창 안의 0차 모멘트(가중치 합)로 <b>창 크기</b>를, 2차 모멘트로 <b>회전(방향)</b>을 다시 계산해 다음 프레임에 쓴다. 그래서 크기 · 회전이 변하는 물체(얼굴 등)를 따라간다.</p>
+    <p><span class="lab">[유사도]</span>목표와 후보의 히스토그램은 <b>바타차리야 계수</b> ρ = Σ√(p<sub>m</sub>q<sub>m</sub>)으로 비교한다. 두 분포의 제곱근 벡터의 코사인이라 같으면 1이고, 거리는 √(1 − ρ)이다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-7" data-k="10-7" data-w="10">
+  <div class="q-h"><span class="q-no">10-7</span><span class="q-wk">10주차 05절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 시각 추적(visual tracking)의 어려움과 주요 이슈를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 추적에서 표류(drift)가 생기는 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week10.html#track">05 Visual Tracking</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv10-43-challenges.jpg" alt="10주차 교안 43p — 추적의 어려움"><figcaption><b>10주차 교안 43p </b>— 추적의 어려움</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의]</span><b>시각 추적</b>은 첫 프레임에서 정한 물체의 위치를 다음 프레임들에서 계속 찾아 궤적을 얻는 일이다.</p>
+    <p><span class="lab">[어려움]</span>① <b>기하 변화</b> &mdash; 크기 · 자세 · 시점이 바뀐다. ② <b>광도 변화</b> &mdash; 조명 · 그림자. ③ <b>가림</b> &mdash; 다른 물체에 가려졌다 나타난다. ④ <b>비선형 · 빠른 움직임</b> &mdash; 예측과 다르게 움직인다. ⑤ <b>저해상도 · 흐림</b>. ⑥ <b>비슷한 물체 · 복잡한 배경</b>.</p>
+    <p><span class="lab">[이슈]</span>여러 물체를 추적할 때는 궤적의 <b>시작과 종료</b>(언제 새 물체로, 언제 사라진 것으로 볼지), 물체가 <b>합쳐지거나 뒤바뀌는</b> 문제(ID 교체)가 있다. 또 매 프레임의 작은 오차가 쌓여 배경으로 미끄러지는 <b>표류(drift)</b>가 생긴다.</p>
+    <p><span class="lab">[대응]</span>KLT는 좋은 특징만 골라 오차가 큰 점을 버리고, Mean shift · CAMshift는 색 분포로 모양 변화와 가림에 버티며 창 크기 · 회전을 적응한다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 11주차 · Classification (1) ===================== -->
+<section class="sec pb" id="w11">
+  <div class="sec-head"><span class="sec-badge">W11</span><h2 class="sec-title">11주차 · Classification (1)<small>BoW · TF-IDF · KNN · Naive Bayes · SVM</small></h2></div>
+<details class="viz" open><summary>랩업 슬라이드 · 14주차 교안 56p <small>이 주차 한 장 요약</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-56.jpg" alt="14주차 교안 56p — 정리 — 분류 (1)"><figcaption><b>14주차 교안 56p </b>— 정리 — 분류 (1)</figcaption></figure></div></details>
+<article class="q" id="q-11-1" data-k="11-1" data-w="11" data-star="1">
+  <div class="q-h"><span class="q-no">11-1</span><span class="q-wk">11주차 02 · 03절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. Bag of (Visual) Words를 문서의 BoW와 대응시켜 정의하고, BoW로 영상을 분류하는 과정과 장점 · 한계를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 코드북(시각 사전)을 만드는 방법과 K의 영향을 설명하시오.</li><li>Q. BoW에서 크기 · 회전 불변성은 어디서 오는가.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week11.html#exam">11주차 예상문답 11-1</a><a class="go-a" href="computer-vision-week11.html#bowpipe">03 BoW 파이프라인</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv11-28.jpg" alt="11주차 교안 28p — 표준 BoW 세 단계"><figcaption><b>11주차 교안 28p </b>— 표준 BoW 세 단계</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의]</span><b>Bag of Words</b>는 데이터 하나를 <b>특징의 히스토그램</b>으로 표현한다. 특징은 서로 독립으로 보고 <b>위치(순서) 정보는 버린 채</b> 어떤 특징이 몇 번 나왔는지만 센다. 문서 ↔ 영상, 단어 ↔ <b>시각 단어</b>(특징 군집의 중심), 사전 ↔ <b>코드북</b>, 단어 순서를 버림 ↔ 특징의 공간 배치를 버림으로 대응한다.</p>
+    <p><span class="lab">[① 사전 학습]</span>학습 영상에서 격자 또는 관심점 위치의 패치를 뽑아 <b>SIFT 기술자</b>를 계산하고, 이를 <b>K-평균</b>으로 군집화한다. 군집 중심 K개가 시각 단어, 그 모음이 코드북이다.</p>
+    <p><span class="lab">[② 인코딩]</span>영상마다 특징을 뽑아 각각 <b>가장 가까운 시각 단어</b>로 양자화하고, 단어별 개수를 세어 길이 K의 <b>히스토그램</b>을 만든다(TF-IDF 가중치 · 정규화를 더할 수 있다).</p>
+    <p><span class="lab">[③ 분류]</span>히스토그램을 <b>SVM</b> · Naive Bayes · KNN 같은 분류기에 넣어 학습하고, 테스트 영상도 같은 코드북으로 인코딩해 분류한다.</p>
+    <p><span class="lab">[장점 · 한계]</span>위치를 버려 물체 위치 · <b>가림</b>에 강하고, SIFT 덕분에 <b>크기 · 회전</b>에 불변이며, 특징 개수와 상관없이 <b>고정 길이 벡터</b>가 된다. 반면 <b>공간 배치 정보를 잃고</b>(바퀴가 차체 아래에 있다는 관계), 양자화 오차가 있으며, K 선택에 민감하고, 특징을 사람이 설계해 CNN에 밀렸다.</p>
+  </details>
+</article>
+<article class="q" id="q-11-2" data-k="11-2" data-w="11" data-star="1">
+  <div class="q-h"><span class="q-no">11-2</span><span class="q-wk">11주차 02절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. TF-IDF의 정의를 쓰고, 이를 시각 단어 히스토그램에 적용하는 방법과 필요한 이유를 예를 들어 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 영상 검색에서 TF-IDF와 코사인 유사도를 쓰는 이유를 설명하시오.</li><li>Q. IDF가 0이 되는 경우는 언제인가.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week11.html#exam">11주차 예상문답 11-2</a><a class="go-a" href="computer-vision-week11.html#bow">02 Bag of Words</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv11-26.jpg" alt="11주차 교안 26p — TF-IDF"><figcaption><b>11주차 교안 26p </b>— TF-IDF</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의]</span><b>TF</b>(단어 빈도)는 한 문서 안에서 단어가 나온 횟수, <b>IDF</b>(역문서 빈도)는 log(전체 문서 수 / 그 단어가 나온 문서 수)다. 가중치는 <b>TF × IDF</b>로, “이 문서에서 자주 나오면서 전체에서는 드문” 단어일수록 커진다.</p>
+    <p><span class="lab">[영상에 적용]</span>문서를 <b>영상</b>, 단어를 <b>시각 단어</b>로 바꾼다. TF = BoW 히스토그램의 각 칸(그 시각 단어로 양자화된 특징 수), DF = 그 단어가 나온 학습 영상 수다. IDF는 학습 영상으로 한 번 계산해 두고 테스트에도 같은 값을 쓴다. 각 칸에 IDF를 곱하고 정규화한 뒤 <b>코사인 유사도</b>로 비교하거나 분류기에 넣는다.</p>
+    <p><span class="lab">[필요한 이유]</span>모든 단어가 똑같이 중요하지 않다. <b>하늘 · 아스팔트 · 흰 벽</b> 같은 패치는 거의 모든 영상에 나와 개수는 많지만 클래스를 가르는 데 도움이 안 된다. 모든 영상에 나오는 단어는 IDF = log(1) = <b>0</b>이 되어 지워지고, 바퀴 · 털처럼 특정 물체에만 나오는 단어가 강조되어 <b>구별력</b>이 커진다.</p>
+  </details>
+</article>
+<article class="q" id="q-11-3" data-k="11-3" data-w="11">
+  <div class="q-h"><span class="q-no">11-3</span><span class="q-wk">11주차 04절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. KNN 분류기의 원리를 쓰고, k를 정하는 방법과 k가 너무 작거나 클 때의 문제, 그리고 KNN을 영상 픽셀에 바로 쓰지 않는 이유를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 맨해튼(L1) 거리와 유클리드(L2) 거리를 비교하시오.</li><li>Q. KNN이 ‘학습은 빠르고 예측은 느린’ 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week11.html#exam">11주차 예상문답 11-3 · 11-4</a><a class="go-a" href="computer-vision-week11.html#knn">04 분류 · KNN</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv11-53.jpg" alt="11주차 교안 53p — 영상에 KNN을 쓰지 않는 이유"><figcaption><b>11주차 교안 53p </b>— 영상에 KNN을 쓰지 않는 이유</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[원리]</span><b>KNN</b>은 질의점에서 <b>가장 가까운 k개</b> 학습 데이터의 <b>다수결</b>로 클래스를 정하는 비모수적 분류기다. 학습은 데이터를 저장하는 것뿐이고 계산은 모두 예측 때 한다. 거리는 L1(성분 차이의 절댓값 합, 격자 길) 또는 L2(직선 거리, 큰 차이를 더 벌함)를 쓰고, 특징마다 크기가 다르면 먼저 <b>정규화</b>한다.</p>
+    <p><span class="lab">[k 정하기]</span><b>교차 검증</b>으로 여러 값을 시험해 고른다. k가 <b>너무 작으면</b>(k = 1) 잡음 점 하나에 결과가 흔들리고, <b>너무 크면</b> 다른 클래스 점이 섞여 경계가 뭉개진다.</p>
+    <p><span class="lab">[픽셀에 안 쓰는 이유]</span>① <b>예측이 너무 느리다</b> &mdash; 영상 한 장마다 모든 학습 영상과 거리를 재야 하고 데이터를 모두 들고 있어야 한다. ② <b>픽셀 거리가 의미와 맞지 않는다</b> &mdash; 일부를 가리거나 조금 옮기거나 색조를 바꾼 영상이 원본과 같은 L2 거리를 가질 수 있고, 최근접 이웃이 같은 물체가 아니라 배경색이 비슷한 영상이 된다. ③ <b>차원의 저주</b> &mdash; 고차원에서는 거리가 모두 비슷해진다. 그래서 BoW나 CNN 특징 공간으로 바꾼 뒤에 쓴다.</p>
+  </details>
+</article>
+<article class="q" id="q-11-4" data-k="11-4" data-w="11">
+  <div class="q-h"><span class="q-no">11-4</span><span class="q-wk">11주차 04 · 05절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 판별 모델과 생성 모델의 차이를 서술하고, Naive Bayes 분류기의 원리(MAP · 조건부 독립)를 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. Naive Bayes에서 로그 확률을 쓰는 이유와 0 확률 문제를 설명하시오.</li><li>Q. 결정 규칙과 결정 경계의 관계를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week11.html#nb">05 Naive Bayes</a><a class="go-a" href="computer-vision-week14.html#gen">14주차 판별 vs 생성</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv11-58.jpg" alt="11주차 교안 58p — MAP 추정과 조건부 독립"><figcaption><b>11주차 교안 58p </b>— MAP 추정과 조건부 독립</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[판별 vs 생성]</span><b>판별 모델</b>은 입력 x에서 클래스 z로 가는 <b>경계</b>, 곧 p(z|x)를 직접 배운다(KNN · SVM). <b>생성 모델</b>은 클래스마다 데이터가 어떻게 생기는지 p(x|z)와 사전 확률 p(z)를 배운 뒤 <b>베이즈 규칙</b>으로 p(z|x)를 계산한다(Naive Bayes). 어느 쪽이든 결정 규칙이 특징 공간을 결정 영역으로 나눈다.</p>
+    <p><span class="lab">[Naive Bayes]</span>사후 확률이 가장 큰 클래스를 고르는 <b>MAP 추정</b>을 쓴다. 베이즈 규칙으로 p(z|x) ∝ p(x|z)p(z)이고, 특징(시각 단어)들이 클래스가 주어지면 서로 <b>독립</b>이라고 가정(<b>naive</b>)해 p(x|z)를 각 특징 확률의 곱으로 쪼갠다. 그래서 클래스별로 단어 빈도만 세면 학습이 끝난다.</p>
+    <p><span class="lab">[실전]</span>작은 확률을 많이 곱하면 0에 가까워져 계산이 깨지므로 <b>로그 확률의 합</b>으로 바꾼다. 학습 때 한 번도 안 나온 단어는 확률 0이 되어 전체 곱을 0으로 만들므로 <b>스무딩</b>(작은 값 더하기)을 한다. 독립 가정은 실제로 틀리지만 단순 · 빠르고 의외로 잘 동작한다.</p>
+  </details>
+</article>
+<article class="q" id="q-11-5" data-k="11-5" data-w="11" data-star="1">
+  <div class="q-h"><span class="q-no">11-5</span><span class="q-wk">11주차 06 · 07절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. SVM의 결정 경계 · 서포트 벡터 · 마진을 정의하고 마진을 최대화하는 이유를 서술하시오. 선형 분리가 안 될 때의 두 가지 해결 방법(커널 트릭 · 소프트 마진)도 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 소프트 마진에서 C가 클 때와 작을 때의 차이를 설명하시오.</li><li>Q. 커널 트릭이 ‘트릭’인 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week11.html#exam">11주차 예상문답 11-5</a><a class="go-a" href="computer-vision-week11.html#svm">06 SVM</a><a class="go-a" href="computer-vision-week11.html#kernel">07 커널 · 소프트 마진</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv11-66.jpg" alt="11주차 교안 66p — 최대 여백"><figcaption><b>11주차 교안 66p </b>— 최대 여백</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의]</span><b>SVM</b>은 두 클래스를 나누는 선형 경계 가운데 <b>마진이 가장 큰 것</b>을 고르는 판별 분류기다. <b>결정 경계</b>는 초평면 w·x + b = 0, <b>서포트 벡터</b>는 경계에 가장 가까운 최전방의 점들(w·x + b = ±1 위), <b>마진</b>은 경계에서 서포트 벡터까지의 폭으로 <b>2/‖w‖</b>이다.</p>
+    <p><span class="lab">[최대화 이유]</span>경계가 두 클래스 한가운데에서 가장 멀리 떨어져 있으면 새 데이터가 조금 흔들려도 잘못 분류될 가능성이 작다 &mdash; <b>일반화</b>가 좋고 가장 안정적이다. 최적화 문제는 모든 i에 대해 yᵢ(w·xᵢ + b) ≥ 1일 때 ½‖w‖²를 최소화하는 <b>볼록 이차 계획</b>이라 해가 하나로 정해진다. 경계는 서포트 벡터만으로 정해진다.</p>
+    <p><span class="lab">[커널 트릭]</span>선형으로 안 나뉘면 데이터를 <b>고차원으로 사상(φ)</b>해 그곳에서 선형으로 나눈다. SVM은 데이터를 <b>내적</b>으로만 쓰므로, φ를 직접 계산하지 않고 내적을 <b>커널 함수</b> K(xᵢ, xⱼ) = φ(xᵢ)·φ(xⱼ)로 바꾸기만 하면 된다 &mdash; 그래서 “트릭”이다(다항식 · RBF 커널).</p>
+    <p><span class="lab">[소프트 마진]</span>이상점 때문에 완벽히 나눌 수 없으면 <b>슬랙 변수 ξ</b>로 마진 침범을 허용하고, ½‖w‖² + C·Σξ를 최소화한다. <b>C가 크면</b> 실수를 크게 벌해 마진이 좁고 과적합 위험이, <b>C가 작으면</b> 마진이 넓고 실수를 더 허용한다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 12주차 · Classification (2) ===================== -->
+<section class="sec pb" id="w12">
+  <div class="sec-head"><span class="sec-badge">W12</span><h2 class="sec-title">12주차 · Classification (2)<small>특징 → CNN · 합성곱 층 · 풀링 · AlexNet · ResNet · ViT</small></h2></div>
+<details class="viz" open><summary>랩업 슬라이드 · 14주차 교안 57p <small>이 주차 한 장 요약</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-57.jpg" alt="14주차 교안 57p — 정리 — 분류 (2)"><figcaption><b>14주차 교안 57p </b>— 정리 — 분류 (2)</figcaption></figure></div></details>
+<article class="q" id="q-12-1" data-k="12-1" data-w="12" data-star="1">
+  <div class="q-h"><span class="q-no">12-1</span><span class="q-wk">12주차 01절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 딥러닝 이전의 영상 분류 방식(손으로 설계한 특징 + BoW + SVM)과 CNN을 비교하여 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. ‘종단간(end-to-end) 학습’의 의미를 설명하시오.</li><li>Q. CNN의 층별로 학습되는 특징을 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week12.html#why">01 특징 → ConvNet</a><a class="go-a" href="computer-vision-week11.html#bow">11주차 BoW</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv12-14.jpg" alt="12주차 교안 14p — 영상 특징 vs ConvNet"><figcaption><b>12주차 교안 14p </b>— 영상 특징 vs ConvNet</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[이전 방식]</span>픽셀 → <b>손으로 설계한 특징</b>(SIFT · HOG) → BoW 히스토그램 같은 <b>벡터</b> → <b>SVM</b> 분류. 특징 추출과 사전(K-평균)은 따로 만들고 <b>분류기만 학습</b>한다. 벡터로 바꾸는 과정에서 <b>공간 배치 정보</b>를 잃고, 특징이 과제에 맞게 최적화되지 않는다.</p>
+    <p><span class="lab">[CNN]</span>합성곱 필터 자체를 <b>손실에서 역전파로 학습</b>한다. 입력 픽셀에서 출력 클래스까지 한 번에 학습하는 <b>종단간(end-to-end)</b> 방법이다. 합성곱 · 풀링이 <b>공간 구조를 유지</b>하면서, 앞층은 경계 · 색 · 모서리, 깊은 층은 물체의 부분 · 전체처럼 <b>층마다 추상화</b>된 특징을 배운다.</p>
+    <p><span class="lab">[비교]</span>설계 vs 학습 / 분리된 단계 vs 종단간 / 공간 정보 손실 vs 유지 / 적은 데이터로 가능 vs 큰 데이터와 GPU가 필요. 2012년 AlexNet 이후 CNN이 이전 방식을 크게 앞섰다. 다만 3주차 손으로 고른 필터와 같은 <b>합성곱 연산</b>이 그대로 쓰인다는 점이 연결 고리다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-2" data-k="12-2" data-w="12" data-star="1">
+  <div class="q-h"><span class="q-no">12-2</span><span class="q-wk">12주차 03절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 합성곱 층이 완전 연결 층보다 영상에 적합한 이유를 국소 연결 · 가중치 공유로 설명하고, 출력 크기와 모수 수를 구하는 방법을 쓰시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 32×32×3 입력에 5×5 필터 6개(스트라이드 1, 패딩 0)를 적용한 출력 크기와 모수 수를 구하시오.</li><li>Q. 패딩과 스트라이드의 역할을 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week12.html#conv">03 합성곱 층</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv12-13.jpg" alt="12주차 교안 13p — 완전 연결 vs 합성곱의 가중치 수"><figcaption><b>12주차 교안 13p </b>— 완전 연결 vs 합성곱의 가중치 수</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[국소 연결]</span>출력 하나가 입력의 <b>작은 영역(수용 영역)</b>에만 연결된다. 영상에서 의미 있는 패턴(경계 · 모서리)은 가까운 픽셀끼리 만들기 때문이다.</p>
+    <p><span class="lab">[가중치 공유]</span>같은 필터를 영상 전체에 밀며 쓰므로 <b>어디에 있든 같은 패턴</b>을 같은 가중치로 찾는다. 모수가 크게 줄어든다 &mdash; 교안 예에서 완전 연결은 약 2억 개, 합성곱은 1,728개다. 필터 K개를 쓰면 출력 채널이 K개다.</p>
+    <p><span class="lab">[출력 크기]</span>입력 폭 w, 커널 k, 스트라이드 s, 패딩 p이면 출력 폭은 <b>⌊(w + 2p − k)/s⌋ + 1</b>이다. <b>패딩</b>은 가장자리 정보를 살리고 크기를 유지하며, <b>스트라이드</b>를 키우면 출력이 작아진다.</p>
+    <p><span class="lab">[모수 수]</span>필터 하나는 k×k×C<sub>in</sub>개의 가중치와 <b>편향 1개</b>를 가진다. 따라서 (k·k·C<sub>in</sub> + 1)·C<sub>out</sub>. 예: 32×32×3에 5×5 필터 6개면 출력은 (32 − 5)/1 + 1 = <b>28×28×6</b>, 모수는 (5·5·3 + 1)·6 = <b>456</b>개다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-3" data-k="12-3" data-w="12">
+  <div class="q-h"><span class="q-no">12-3</span><span class="q-wk">12주차 02 · 04절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. CNN을 이루는 ReLU · 풀링 · 드롭아웃 · 소프트맥스의 역할을 각각 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. ReLU가 시그모이드보다 나은 이유를 설명하시오.</li><li>Q. 최대 풀링과 평균 풀링을 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week12.html#nn">02 신경망 기초</a><a class="go-a" href="computer-vision-week12.html#pool">04 풀링 · 분류부</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv12-47.jpg" alt="12주차 교안 47p — 특징 추출부와 분류부"><figcaption><b>12주차 교안 47p </b>— 특징 추출부와 분류부</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[구조]</span>CNN은 <b>특징 추출부</b>(합성곱 → ReLU → 풀링 반복)와 <b>분류부</b>(평탄화 → 완전 연결 → 소프트맥스)로 나뉜다.</p>
+    <p><span class="lab">[ReLU]</span>max(0, x). 양수 쪽에서 <b>포화되지 않아</b> 기울기 소실이 적고, 계산이 빠르며 수렴이 빠르다. 단점은 출력이 0 중심이 아니고 음수 입력에서 기울기가 0이라는 것이다.</p>
+    <p><span class="lab">[풀링]</span>특징 지도의 <b>크기를 줄여</b> 계산량과 모수를 줄이고, 작은 위치 변화에 둔감한 <b>이동 불변성</b>을 준다. 채널(특징 지도)마다 독립적으로 적용하며, 가장 강한 반응을 남기는 <b>최대 풀링</b>, 평균을 내는 평균 풀링이 있다.</p>
+    <p><span class="lab">[드롭아웃]</span>학습 때 뉴런을 확률적으로(예: 0.5) 꺼서 특정 뉴런에 의존하지 않게 하는 <b>정규화</b>로, <b>과적합</b>을 줄인다. 주로 완전 연결 층에 쓴다.</p>
+    <p><span class="lab">[소프트맥스]</span>마지막 점수 z를 e<sup>z<sub>k</sub></sup>/Σe<sup>z</sup>로 바꿔 합이 1인 <b>클래스 확률</b>로 만든다. 교차 엔트로피 손실과 함께 쓴다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-4" data-k="12-4" data-w="12">
+  <div class="q-h"><span class="q-no">12-4</span><span class="q-wk">12주차 05절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. AlexNet이 ILSVRC 2012에서 성공한 핵심 기법을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. AlexNet의 구조를 쓰시오.</li><li>Q. 데이터 증강이 과적합을 줄이는 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week12.html#alexnet">05 AlexNet</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv12-63.jpg" alt="12주차 교안 63p — AlexNet 구조"><figcaption><b>12주차 교안 63p </b>— AlexNet 구조</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[구조]</span><b>합성곱 5층 + 완전 연결 3층</b>, 약 <b>6천만 개</b> 모수. ILSVRC 2012에서 top-5 오류 <b>15.3%</b>로 2위(약 26%)를 크게 앞서 딥러닝 시대를 열었다.</p>
+    <p><span class="lab">[기법]</span>① <b>GPU</b> 두 개로 병렬 학습 &mdash; 큰 모델을 현실적인 시간에 학습. ② <b>ReLU</b> &mdash; 기울기 소실을 줄이고 학습을 빠르게. ③ <b>겹치는 풀링</b> &mdash; 창보다 작은 보폭으로 풀링해 과적합을 조금 줄임. ④ <b>드롭아웃</b>(0.5, 앞의 두 FC 층) &mdash; 과적합 방지. ⑤ <b>데이터 증강</b> &mdash; 자르기 · 좌우 뒤집기 · 색 변화로 학습 데이터를 늘림.</p>
+    <p><span class="lab">[의미]</span>큰 데이터(ImageNet) + GPU + 깊은 CNN + 과적합 대책의 조합이 손으로 설계한 특징을 이긴다는 것을 보였다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-5" data-k="12-5" data-w="12" data-star="1">
+  <div class="q-h"><span class="q-no">12-5</span><span class="q-wk">12주차 06절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 깊은 신경망의 열화(degradation) 문제를 설명하고, ResNet의 잔차 학습이 이를 어떻게 해결하는지 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 병목(bottleneck) 블록의 구조와 목적을 설명하시오.</li><li>Q. 열화 문제가 과적합과 다른 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week12.html#resnet">06 ResNet</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv12-66.jpg" alt="12주차 교안 66p — 잔차 블록 · 병목 설계"><figcaption><b>12주차 교안 66p </b>— 잔차 블록 · 병목 설계</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[열화 문제]</span>층을 계속 쌓으면 성능이 좋아질 것 같지만, 어느 깊이를 넘으면 <b>학습 오차 자체가 커진다</b>. 학습 오차가 커지므로 <b>과적합이 아니라 최적화의 어려움</b>이다. 이론상 더 깊은 망은 추가 층을 항등 함수로 두면 얕은 망만큼은 해야 하지만, 여러 비선형 층이 항등 함수를 배우기가 어렵다.</p>
+    <p><span class="lab">[잔차 학습]</span>층이 원하는 함수 H(x)를 직접 배우는 대신 <b>잔차 F(x) = H(x) − x</b>를 배우고, 입력을 <b>지름길(skip connection)</b>로 더해 출력 <b>F(x) + x</b>를 만든다. 항등 함수가 최적이면 F를 0으로 만들기만 하면 되어 쉽다.</p>
+    <p><span class="lab">[왜 잘 되나]</span>역전파 때 덧셈의 지름길로 기울기가 <b>그대로(+1)</b> 전달되어 기울기 소실 없이 깊은 층까지 신호가 간다(기울기 고속도로). 그래서 152층까지 쌓아 ILSVRC 2015에서 우승했다.</p>
+    <p><span class="lab">[병목 블록]</span><b>1×1 → 3×3 → 1×1</b> 합성곱. 앞의 1×1이 채널을 줄이고, 3×3이 계산한 뒤, 뒤의 1×1이 채널을 되살린다 &mdash; 깊게 쌓으면서도 계산량을 줄인다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-6" data-k="12-6" data-w="12" data-star="1">
+  <div class="q-h"><span class="q-no">12-6</span><span class="q-wk">12주차 07절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. Vision Transformer(ViT)가 영상을 처리하는 과정을 단계별로 서술하고, CNN과 비교하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. ViT에서 위치 임베딩과 [class] 토큰의 역할을 설명하시오.</li><li>Q. ViT가 큰 데이터를 필요로 하는 이유를 귀납 편향으로 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week12.html#vit">07 Vision Transformer</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv12-76.jpg" alt="12주차 교안 76p — ViT 전체 일곱 단계"><figcaption><b>12주차 교안 76p </b>— ViT 전체 일곱 단계</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[과정]</span>① 영상(224×224)을 <b>16×16 패치</b>로 자른다(196개). ② 각 패치를 펴서 <b>선형 임베딩</b>(768차원)한다. ③ 맨 앞에 학습 가능한 <b>[class] 토큰</b>을 붙인다(197×768). ④ 패치 순서를 알려 주는 <b>위치 임베딩</b>을 더한다. ⑤ <b>트랜스포머 인코더</b>(층 정규화 → 다중 헤드 셀프 어텐션 → 층 정규화 → MLP, 잔차 연결)를 여러 번 통과한다. ⑥ [class] 토큰의 출력을 <b>MLP 헤드</b>에 넣어 분류한다.</p>
+    <p><span class="lab">[셀프 어텐션]</span>각 패치를 Q · K · V로 바꾸고 softmax(QKᵀ/√d)V로 <b>모든 패치 쌍의 관계</b>를 가중합한다. 첫 층부터 영상 전체를 본다.</p>
+    <p><span class="lab">[CNN과 비교]</span>CNN은 <b>국소성 · 이동 불변</b>이라는 <b>귀납 편향</b>(영상에 대한 사전 가정)이 구조에 들어 있어 적은 데이터로도 잘 배운다. ViT는 이런 편향이 <b>적어</b> 패치 사이 관계를 데이터에서 스스로 배워야 하므로 <b>아주 큰 데이터</b>(JFT-300M 등)로 사전 학습해야 CNN을 넘는다. 대신 처음부터 <b>전역 관계</b>를 보고 데이터가 많을수록 성능이 계속 오른다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 13주차 · Detection &amp; Segmentation ===================== -->
+<section class="sec pb" id="w13">
+  <div class="sec-head"><span class="sec-badge">W13</span><h2 class="sec-title">13주차 · Detection &amp; Segmentation<small>검출 · 분할 · R-CNN 계열 · YOLO · SSD · NMS · FCN · Mask R-CNN · 평가 지표</small></h2></div>
+<details class="viz" open><summary>랩업 슬라이드 · 14주차 교안 58p <small>이 주차 한 장 요약</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-58.jpg" alt="14주차 교안 58p — 정리 — 검출 · 분할"><figcaption><b>14주차 교안 58p </b>— 정리 — 검출 · 분할</figcaption></figure></div></details>
+<article class="q" id="q-13-1" data-k="13-1" data-w="13">
+  <div class="q-h"><span class="q-no">13-1</span><span class="q-wk">13주차 01절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 분류 · 검출 · 분할을 구분하고, 분할의 세 종류(의미 · 인스턴스 · 판옵틱)를 비교하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 물체 검출이 ‘분류 + 회귀’인 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week13.html#overview">01 검출 · 분할 개요</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-09.jpg" alt="13주차 교안 9p — 의미 · 인스턴스 · 판옵틱 분할"><figcaption><b>13주차 교안 9p </b>— 의미 · 인스턴스 · 판옵틱 분할</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[세 과제]</span><b>분류</b>는 영상 전체에 레이블 하나(“고양이”). <b>검출</b>은 물체마다 <b>상자 + 레이블</b>(“어디에 무엇이”). <b>분할</b>은 <b>픽셀마다</b> 레이블.</p>
+    <p><span class="lab">[검출 = 분류 + 회귀]</span>상자 안이 무엇인지는 <b>분류</b>로, 상자의 위치(x, y, w, h)는 연속값이라 <b>회귀</b>로 예측한다. 물체 개수가 영상마다 달라 출력 길이가 정해지지 않는다는 점이 분류보다 어렵다.</p>
+    <p><span class="lab">[분할 세 종류]</span><b>의미 분할(semantic)</b>은 픽셀마다 <b>클래스</b>만 붙인다 &mdash; 붙어 있는 사람 둘이 같은 “사람”으로 칠해진다(FCN). <b>인스턴스 분할(instance)</b>은 셀 수 있는 물체를 <b>개체별로</b> 구분한다 &mdash; 사람 1, 사람 2(Mask R-CNN). <b>판옵틱 분할(panoptic)</b>은 둘을 합쳐, 하늘 · 도로 같은 배경(stuff)은 의미 분할로, 사람 · 차(things)는 개체별로 모든 픽셀에 레이블을 준다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-2" data-k="13-2" data-w="13" data-star="1">
+  <div class="q-h"><span class="q-no">13-2</span><span class="q-wk">13주차 02절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. R-CNN에서 Fast R-CNN, Faster R-CNN으로의 발전을 각 단계의 병목과 해결 방법 중심으로 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 선택적 탐색(selective search)과 RPN을 비교하시오.</li><li>Q. 앵커 상자(anchor box)가 무엇인지 설명하시오.</li><li>Q. 상자 회귀가 예측하는 값을 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week13.html#rcnn">02 R-CNN 계열</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-21.jpg" alt="13주차 교안 21p — R-CNN · Fast · Faster 속도 비교"><figcaption><b>13주차 교안 21p </b>— R-CNN · Fast · Faster 속도 비교</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[R-CNN]</span><b>선택적 탐색</b>으로 물체가 있을 법한 영역을 약 2,000개 제안 → 각 영역을 고정 크기로 잘라 <b>영역마다 CNN</b>으로 특징 추출 → <b>SVM</b>으로 분류 + <b>상자 회귀</b>로 위치 보정. <b>병목</b>: CNN을 2,000번 돌려 한 장에 약 50초, 단계가 따로따로 학습된다.</p>
+    <p><span class="lab">[Fast R-CNN]</span><b>영상 전체에 CNN을 한 번</b>만 돌려 특징 지도를 얻고, 제안 영역을 특징 지도 위에서 <b>RoI Pool</b>로 잘라 고정 크기로 만든 뒤 분류 · 회귀를 한 신경망에서 함께 학습한다. 약 2초(25배 빠름). <b>병목</b>: 영역 제안(선택적 탐색)이 여전히 CPU에서 느리다.</p>
+    <p><span class="lab">[Faster R-CNN]</span>영역 제안까지 신경망으로 하는 <b>RPN(Region Proposal Network)</b>을 넣는다. 특징 지도의 위치마다 크기 · 비율이 다른 <b>앵커 상자</b>를 두고 물체 여부와 보정량을 예측한다. 제안과 검출이 특징을 공유해 <b>종단간</b>이 되고 약 0.2초(250배)가 된다. 여전히 제안 → 분류의 <b>2단계 검출기</b>다.</p>
+    <p><span class="lab">[그다음]</span>Mask R-CNN이 Faster R-CNN에 <b>마스크 가지</b>와 <b>RoI Align</b>을 더해 인스턴스 분할로 넓혔다. 상자 회귀는 제안 상자 크기로 나눈 <b>중심 이동</b>과 <b>크기 비의 로그</b>를 예측한다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-3" data-k="13-3" data-w="13" data-star="1">
+  <div class="q-h"><span class="q-no">13-3</span><span class="q-wk">13주차 03절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 1단계 검출기와 2단계 검출기를 비교하고, YOLO의 동작 원리(격자 · 예측값 · 손실)와 SSD의 특징을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. YOLO가 작은 물체나 몰려 있는 물체에 약한 이유를 설명하시오.</li><li>Q. SSD가 여러 크기의 특징 지도를 쓰는 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week13.html#onestage">03 YOLO · SSD</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-22.jpg" alt="13주차 교안 22p — YOLO — S×S 격자"><figcaption><b>13주차 교안 22p </b>— YOLO — S×S 격자</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[1단계 vs 2단계]</span><b>2단계</b>(R-CNN 계열)는 영역을 먼저 제안하고 각 영역을 분류 · 보정해 <b>정확</b>하지만 느리다. <b>1단계</b>(YOLO · SSD · RetinaNet)는 제안 없이 영상 한 번으로 상자와 클래스를 <b>동시에</b> 예측해 <b>빠르고</b> 실시간이 가능하지만, 작은 물체 · 몰린 물체에서 정확도가 떨어지기 쉽다.</p>
+    <p><span class="lab">[YOLO]</span>영상을 <b>S×S 격자</b>로 나누고, 물체 중심이 들어간 칸이 그 물체를 맡는다. 칸마다 <b>상자 B개</b>(x, y, w, h + <b>신뢰도</b> = 물체 확률 × IoU)와 <b>클래스 확률</b>을 예측한다. 손실은 <b>위치 + 신뢰도 + 분류</b> 오차의 합이다. 겹친 상자는 <b>NMS</b>로 정리한다. 칸 하나가 상자를 몇 개만 내므로 작은 물체가 한 칸에 몰리면 놓친다.</p>
+    <p><span class="lab">[SSD]</span><b>여러 크기의 특징 지도</b>에서 각각 예측한다. 해상도가 큰 앞층 지도는 작은 물체를, 작은 뒷층 지도는 큰 물체를 맡고, 층마다 크기 · 비율이 다른 <b>기본 상자</b>를 둔다. 1단계의 속도를 유지하면서 다양한 크기의 물체를 잡는다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-4" data-k="13-4" data-w="13">
+  <div class="q-h"><span class="q-no">13-4</span><span class="q-wk">13주차 03 · 07절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. IoU의 정의와 쓰임을 쓰고, 비최대 억제(NMS)의 과정을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 검출 결과를 정답으로 인정하는 기준은 무엇인가.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week13.html#onestage">03 YOLO · SSD</a><a class="go-a" href="computer-vision-week13.html#eval">07 평가 지표</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-26.jpg" alt="13주차 교안 26p — NMS"><figcaption><b>13주차 교안 26p </b>— NMS</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[IoU]</span><b>IoU(Intersection over Union)</b> = 두 상자의 <b>겹친 넓이 / 합친 넓이</b>. 0(안 겹침)~1(완전히 같음). 쓰임은 세 가지다. ① 예측 상자를 정답으로 인정할지(보통 IoU ≥ 0.5면 TP) ② YOLO의 신뢰도 계산 ③ NMS에서 중복 판정.</p>
+    <p><span class="lab">[NMS 필요성]</span>검출기는 한 물체 주위에 비슷한 상자를 여러 개 낸다. 하나만 남겨야 한다.</p>
+    <p><span class="lab">[NMS 과정]</span>① 클래스별로 상자를 <b>점수 순으로 정렬</b>한다 → ② <b>가장 점수가 높은 상자</b>를 결과로 남긴다 → ③ 남은 상자 중 그 상자와 <b>IoU가 임계값(예: 0.5)보다 큰</b> 것을 지운다 → ④ 상자가 없어질 때까지 반복한다. 임계값이 너무 낮으면 붙어 있는 다른 물체까지 지우고, 너무 높으면 중복이 남는다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-5" data-k="13-5" data-w="13">
+  <div class="q-h"><span class="q-no">13-5</span><span class="q-wk">13주차 04절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 완전 합성곱 신경망(FCN)으로 의미 분할을 하는 방법을 서술하시오. 인코더-디코더 구조와 업샘플링 방법(언풀링 · 전치 합성곱)을 포함하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 슬라이딩 윈도 방식의 분할이 비효율적인 이유를 설명하시오.</li><li>Q. U-Net의 특징을 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week13.html#fcn">04 의미 분할 · FCN</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-35.jpg" alt="13주차 교안 35p — 인코더-디코더"><figcaption><b>13주차 교안 35p </b>— 인코더-디코더</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[슬라이딩 윈도의 한계]</span>픽셀마다 주변 조각을 잘라 CNN으로 분류하면, 겹치는 조각의 같은 계산을 수없이 반복해 <b>매우 느리다</b>.</p>
+    <p><span class="lab">[FCN]</span>완전 연결 층을 없애고 <b>합성곱만</b>으로 망을 만들어 영상 전체를 <b>한 번에</b> 넣고 픽셀마다 클래스 점수를 낸다. 입력 크기도 자유롭다.</p>
+    <p><span class="lab">[인코더-디코더]</span>해상도를 그대로 유지하면 계산이 너무 크므로, <b>인코더</b>에서 풀링 · 스트라이드 합성곱으로 <b>내려가며</b> 의미 있는 특징을 뽑고, <b>디코더</b>에서 원래 해상도로 <b>올라온다</b>.</p>
+    <p><span class="lab">[업샘플링]</span><b>언풀링</b>은 값을 빈칸에 채우거나(최근접), 인코더의 최대 풀링 위치를 기억해 그 자리에만 값을 되돌린다(<b>최대 언풀링</b>). <b>전치 합성곱</b>은 입력 값 하나로 필터를 가중해 출력에 찍어 더하며, 업샘플링 방법 자체를 <b>학습</b>한다. 출력 크기는 (w − 1)s + k다(14주차 DCGAN 생성자도 같은 연산).</p>
+    <p><span class="lab">[U-Net]</span>인코더의 같은 해상도 특징을 디코더에 <b>이어 붙여(skip)</b> 내려가며 잃은 세부 위치 정보를 되살린다. 의료 영상 분할과 확산 모델의 잡음 제거 망에 쓰인다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-6" data-k="13-6" data-w="13" data-star="1">
+  <div class="q-h"><span class="q-no">13-6</span><span class="q-wk">13주차 05절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. Mask R-CNN의 구조를 Faster R-CNN과 비교해 서술하고, RoI Align이 RoI Pool의 어떤 문제를 해결했는지 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. Mask R-CNN의 다중 과제 손실을 쓰시오.</li><li>Q. Mask R-CNN에서 클래스 예측과 마스크 예측을 분리한 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week13.html#maskrcnn">05 Mask R-CNN</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-41.jpg" alt="13주차 교안 41p — RoI Align"><figcaption><b>13주차 교안 41p </b>— RoI Align</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[구조]</span><b>Faster R-CNN + 마스크 가지</b>. 기존의 분류 · 상자 회귀 가지와 <b>나란히</b>, RoI마다 작은 FCN이 <b>클래스별 28×28 이진 마스크</b>를 예측한다. 그래서 검출과 동시에 <b>인스턴스 분할</b>을 한다.</p>
+    <p><span class="lab">[분리]</span>마스크는 클래스마다 따로 내고, 어느 클래스의 마스크를 쓸지는 분류 가지가 정한다. 클래스끼리 경쟁시키지 않아 마스크 학습이 쉬워진다. 손실은 <b>L = L<sub>cls</sub> + L<sub>box</sub> + L<sub>mask</sub></b>다.</p>
+    <p><span class="lab">[RoI Pool의 문제]</span>RoI 좌표를 특징 지도 칸에 맞추려고 <b>반올림</b>하고, 칸을 나눌 때도 다시 반올림한다. 상자 수준에서는 괜찮지만 픽셀 단위 마스크에서는 이 <b>어긋남(misalignment)</b>이 경계를 망친다.</p>
+    <p><span class="lab">[RoI Align]</span>반올림을 하지 않고 실수 좌표 그대로 두고, 칸마다 표본점의 값을 주변 네 칸에서 <b>쌍선형 보간</b>으로 계산한 뒤 풀링한다. 위치가 정확히 맞아 마스크 정확도가 크게 오른다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-7" data-k="13-7" data-w="13" data-star="1">
+  <div class="q-h"><span class="q-no">13-7</span><span class="q-wk">13주차 07절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 정확도의 한계를 설명하고, 정밀도 · 재현율 · F1 점수와 AP · mAP를 정의하시오. 정밀도와 재현율의 맞바꿈도 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 정밀도가 중요한 상황과 재현율이 중요한 상황을 예를 들어 설명하시오.</li><li>Q. ROC 곡선과 AUC를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week13.html#eval">07 평가 지표</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv13-54.jpg" alt="13주차 교안 54p — 정밀도-재현율 맞바꿈"><figcaption><b>13주차 교안 54p </b>— 정밀도-재현율 맞바꿈</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정확도의 한계]</span><b>정확도</b> = 맞힌 수 / 전체. 클래스가 <b>불균형</b>하면 속는다 &mdash; 환자가 1%뿐이면 모두 “정상”이라 해도 정확도가 99%다.</p>
+    <p><span class="lab">[정밀도 · 재현율]</span><b>정밀도</b> = TP / (TP + FP), “양성이라 한 것 중 진짜 양성 비율”. FP의 비용이 클 때 중요하다(스팸 필터가 정상 메일을 버리면 안 된다). <b>재현율</b> = TP / (TP + FN), “진짜 양성 중 찾아낸 비율”. FN의 비용이 클 때 중요하다(암 진단 · 보행자 검출에서 놓치면 안 된다).</p>
+    <p><span class="lab">[F1]</span>둘의 <b>조화 평균</b> 2PR/(P + R). 한쪽이 낮으면 크게 떨어져 둘을 함께 본다.</p>
+    <p><span class="lab">[맞바꿈]</span>점수 임계값을 높이면 확실한 것만 양성이라 해 정밀도는 오르고 재현율은 내려간다. 낮추면 반대다. 그래서 하나의 임계값이 아니라 곡선으로 평가한다.</p>
+    <p><span class="lab">[AP · mAP]</span><b>AP</b>는 정밀도-재현율 곡선의 <b>아래 넓이</b>(재현율 0~1에서의 평균 정밀도)로, 임계값과 무관하게 한 클래스의 검출 성능을 요약한다. <b>mAP</b>는 모든 클래스 AP의 평균이며, 검출에서는 IoU 기준(예: 0.5)을 함께 정한다. <b>ROC-AUC</b>는 거짓 양성률 대비 참 양성률 곡선의 넓이다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 14주차 · Generative Model ===================== -->
+<section class="sec pb" id="w14">
+  <div class="sec-head"><span class="sec-badge">W14</span><h2 class="sec-title">14주차 · Generative Model<small>생성 모델 분류 · PixelCNN · 오토인코더 · VAE · GAN · 확산 · 삼중고</small></h2></div>
+<details class="viz" open><summary>랩업 슬라이드 · 14주차 교안 59p <small>이 주차 한 장 요약</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-59.jpg" alt="14주차 교안 59p — 정리 — 영상 생성 모델"><figcaption><b>14주차 교안 59p </b>— 정리 — 영상 생성 모델</figcaption></figure></div></details>
+<article class="q" id="q-14-1" data-k="14-1" data-w="14" data-star="1">
+  <div class="q-h"><span class="q-no">14-1</span><span class="q-wk">14주차 01절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 판별 모델과 생성 모델을 비교하고, 생성 모델의 목표와 분류 체계(명시적 밀도 · 암묵적 밀도)를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 명시적 밀도 모델 가운데 계산 가능한 것과 근사하는 것을 예와 함께 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week14.html#gen">01 생성 모델 개요</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-07.jpg" alt="14주차 교안 7p — 생성 모델 분류 체계"><figcaption><b>14주차 교안 7p </b>— 생성 모델 분류 체계</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[판별 vs 생성]</span><b>판별 모델</b>은 지도 학습으로 데이터 사이의 <b>경계</b>를 배워 레이블을 맞힌다(p(y|x)). <b>생성 모델</b>은 주로 비지도 학습으로 <b>데이터 분포 자체</b>를 배워 <b>새 데이터를 만든다</b>(p(x)).</p>
+    <p><span class="lab">[목표]</span>학습 데이터가 주어지면 같은 분포에서 새 표본을 만든다. 곧 <b>p<sub>model</sub>(x)를 p<sub>data</sub>(x)에 가깝게</b> 배우고 거기서 표본을 뽑는다(밀도 추정 + 표본 추출).</p>
+    <p><span class="lab">[분류 체계]</span><b>명시적 밀도</b> &mdash; 밀도 함수를 식으로 정의한다. 그중 <b>계산 가능(tractable)</b>한 것은 PixelRNN/PixelCNN(가능도를 정확히 계산), <b>근사(approximate)</b>하는 것은 VAE(변분 하한), 볼츠만 머신(확률적), 확산 모델(DDPM · LDM)이다. <b>암묵적 밀도</b> &mdash; 밀도를 식으로 쓰지 않고 표본만 만든다. 직접 생성하는 <b>GAN</b>, 마르코프 연쇄를 쓰는 GSN이다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-2" data-k="14-2" data-w="14">
+  <div class="q-h"><span class="q-no">14-2</span><span class="q-wk">14주차 02절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. PixelCNN의 자기회귀 원리를 언어 모델(GPT)과 비교하여 설명하고, 마스크 합성곱의 역할과 장단점을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 연쇄 법칙으로 영상의 확률을 분해하시오.</li><li>Q. 마스크 A와 마스크 B의 차이를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week14.html#pixelcnn">02 PixelCNN</a><a class="go-a" href="computer-vision-week14.html#last-gen-live">마지막 수업 강조</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-09.jpg" alt="14주차 교안 9p — PixelCNN — 자기회귀 · 연쇄 법칙"><figcaption><b>14주차 교안 9p </b>— PixelCNN — 자기회귀 · 연쇄 법칙</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[자기회귀]</span>영상의 확률을 <b>연쇄 법칙</b>으로 p(x) = Π p(xᵢ | x₁, …, xᵢ₋₁)처럼 픽셀별 조건부 확률의 곱으로 쪼갠다. <b>앞서 만든 픽셀들을 조건으로 다음 픽셀</b>의 확률 분포를 예측해 하나씩 채운다.</p>
+    <p><span class="lab">[GPT와 비교]</span>수업에서 교수님이 든 예처럼, GPT가 “나는 기말 시험을 잘” 다음에 ‘망쳤다’보다 확률이 높은 ‘보았다’를 고르며 <b>앞 글자로 다음 글자</b>를 만드는 것과 같은 원리다. 단어 대신 픽셀, 문장 순서 대신 래스터 순서(왼쪽 위 → 오른쪽 아래)다.</p>
+    <p><span class="lab">[마스크 합성곱]</span>합성곱이 <b>아직 생성하지 않은 미래 픽셀</b>을 보면 안 되므로 필터의 뒤쪽 절반을 0으로 가린다. 첫 층의 <b>마스크 A</b>는 현재 픽셀 자신까지 가리고, 둘째 층부터의 <b>마스크 B</b>는 자신(이전 층에서 계산된 값)은 허용한다.</p>
+    <p><span class="lab">[장단점]</span>가능도를 <b>정확히 계산</b>할 수 있어 평가 지표가 분명하고 학습이 안정적이다. 그러나 생성할 때 픽셀을 <b>하나씩 순서대로</b> 만들어야 해 매우 <b>느리다</b>.</p>
+  </details>
+</article>
+<article class="q" id="q-14-3" data-k="14-3" data-w="14" data-star="1">
+  <div class="q-h"><span class="q-no">14-3</span><span class="q-wk">14주차 03 · 04절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 오토인코더의 구조와 학습 방법을 쓰고, 오토인코더로는 새 영상을 생성할 수 없는 이유와 VAE가 이를 어떻게 해결했는지 잠재 공간(z)의 차이로 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. VAE의 ‘V(Variational)’는 무엇을 바꾼 것인가.</li><li>Q. 오토인코더의 응용을 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week14.html#ae">03 오토인코더</a><a class="go-a" href="computer-vision-week14.html#vae">04 VAE</a><a class="go-a" href="computer-vision-week14.html#last-gen-live">마지막 수업 강조</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-19.jpg" alt="14주차 교안 19p — 오토인코더로는 생성 못 한다"><figcaption><b>14주차 교안 19p </b>— 오토인코더로는 생성 못 한다</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[오토인코더]</span>입력 X를 <b>인코더</b>가 작은 잠재 표현 Z로 줄이고, <b>디코더</b>가 Z에서 X̂로 되살린다. 레이블 없이 <b>재구성 손실</b> ‖X − X̂‖²를 줄이도록 학습한다. Z는 입력을 압축한 특징이라 차원 축소 · 특징 추출 · 잡음 제거(denoising) · 이상 탐지에 쓴다.</p>
+    <p><span class="lab">[생성 못 하는 이유]</span>오토인코더의 Z는 <b>벡터 공간의 한 점</b>이다. 학습된 점들이 공간에 불규칙하게 흩어져 있고 사이에 빈 곳이 많아, Z 공간의 모양을 모른다. 아무 Z나 골라 디코더에 넣으면 학습 때 본 적 없는 곳일 가능성이 커서 의미 없는 영상이 나온다.</p>
+    <p><span class="lab">[VAE의 해결]</span>교수님이 생성에서 <b>가장 중요한 부분</b>이라고 강조한 것이 이 <b>잠재 z</b>다. VAE는 인코더가 점 대신 <b>평균 μ와 분산 Σ</b>, 곧 z의 <b>확률 분포</b> q(z|x)를 내놓게 하고, 이 분포를 KL 항으로 <b>표준 정규 분포 N(0, I)</b> 근처에 모은다. 잠재 공간이 <b>입력 정보를 잘 압축한 확률 분포 공간</b>이 되어, N(0, I)에서 z를 꺼내 디코더에 넣으면 새 영상이 나온다. 이것이 V(Variational)가 붙은 이유다.</p>
+    <p><span class="lab">[연결]</span>Stable Diffusion도 영상을 잠재 공간으로 줄여 확산한 뒤 <b>VAE의 디코더</b>로 영상을 복원한다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-4" data-k="14-4" data-w="14" data-star="1">
+  <div class="q-h"><span class="q-no">14-4</span><span class="q-wk">14주차 04절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. VAE의 학습 목표를 서술하시오. 가능도를 직접 최대화할 수 없는 이유, 근사 사후 분포, ELBO의 두 항, 재매개변수화 트릭을 포함하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. KL 발산의 의미를 설명하고 VAE에서 하는 역할을 쓰시오.</li><li>Q. VAE 샘플이 흐릿한 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week14.html#vae">04 VAE</a><a class="go-a" href="computer-vision-week14.html#vae-posterior-live">22p 강의 강조</a><a class="go-a" href="computer-vision-week14.html#kl-live">KL 강의 강조</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-22.jpg" alt="14주차 교안 22p — 근사 사후 분포 · 재매개변수화"><figcaption><b>14주차 교안 22p </b>— 근사 사후 분포 · 재매개변수화</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[막히는 이유]</span>원래 하고 싶은 것은 데이터 가능도 p(x) = ∫p(z)p(x|z)dz를 키우는 것이다. 그런데 <b>모든 z에 대해 적분</b>해야 해 계산할 수 없다. 사후 분포 p(z|x)도 베이즈 규칙의 분모가 바로 그 p(x)라 구할 수 없다.</p>
+    <p><span class="lab">[근사 사후 분포]</span>그래서 진짜 사후 분포 대신 신경망 <b>q<sub>φ</sub>(z|x)</b>(인코더)를 배워 근사한다(<b>변분 추론</b>). 교수님은 VAE 이후로 <b>사후 분포가 굉장히 중요해졌다</b>고 강조했다. 사후 분포는 인코더 쪽(x → z), 가능도 p(x|z)는 디코더 쪽(z → x)이다.</p>
+    <p><span class="lab">[ELBO]</span>로그 가능도를 정리하면 계산 가능한 <b>하한(ELBO)</b> = <b>재구성 항</b>(z에서 x를 잘 되살리는가, 디코더) − <b>KL 항</b>(q(z|x)가 사전 분포 N(0, I)와 얼마나 다른가, 인코더)이 나온다. 버린 나머지 KL은 항상 0 이상이라 이 값은 하한이고, 이것을 <b>최대화</b>한다. <b>KL 발산</b>은 두 분포의 차이(유사도)를 재며, 두 분포가 같으면 0이다.</p>
+    <p><span class="lab">[재매개변수화]</span>z를 분포에서 그냥 뽑으면 무작위 과정이라 역전파가 끊긴다. 그래서 ε ~ N(0, I)를 따로 뽑고 <b>z = μ + σ·ε</b>로 쓴다. 무작위성은 ε로 빼고 μ, σ로는 미분이 흐르게 하는 것이다.</p>
+    <p><span class="lab">[장단점]</span>잠재 공간이 <b>매끄럽고 해석 가능</b>해 보간 · 속성 조절이 되고 생성이 빠르다. 그러나 하한을 최적화하고 재구성을 평균적으로 맞추다 보니 샘플이 <b>흐릿</b>하다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-5" data-k="14-5" data-w="14" data-star="1">
+  <div class="q-h"><span class="q-no">14-5</span><span class="q-wk">14주차 05절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. GAN의 구조와 학습 원리를 minimax 목적 함수로 서술하고, GAN의 장단점과 DCGAN의 특징을 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. minimax에서 min과 max는 각각 누구의 목표인가.</li><li>Q. 모드 붕괴(mode collapse)를 설명하시오.</li><li>Q. GAN의 변형(CGAN · CycleGAN · StyleGAN · SRGAN)을 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week14.html#gan">05 GAN</a><a class="go-a" href="computer-vision-week14.html#gan7-note">GAN 일곱 가지</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-31.jpg" alt="14주차 교안 31p — minimax 목적 함수"><figcaption><b>14주차 교안 31p </b>— minimax 목적 함수</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[아이디어]</span>GAN은 밀도를 식으로 쓰는 것을 <b>포기</b>하고, 간단한 노이즈 z를 영상으로 바꾸는 변환만 배운다(암묵적 밀도). 수업에서 교수님 표현으로는 “만든 것을 <b>감독</b>해 보자” &mdash; 사람이 일일이 잘했다 · 못했다 보는 대신 <b>식별 함수(판별자)</b>가 대신 판별한다.</p>
+    <p><span class="lab">[구조]</span><b>생성자 G</b>는 노이즈 z에서 가짜 영상 G(z)를 만들어 판별자를 속이려 하고, <b>판별자 D</b>는 진짜와 가짜를 구분해 “진짜일 확률”(0~1)을 낸다. 둘이 서로 경쟁하는 <b>두 사람의 게임</b>이다.</p>
+    <p><span class="lab">[minimax]</span>목적 함수는 <b>min<sub>G</sub> max<sub>D</sub></b> [ E log D(x) + E log(1 − D(G(z))) ]다. <b>앞의 min이 생성자</b> &mdash; D(G(z))를 키워 이 값을 줄이려 하고, <b>뒤의 max가 판별자</b> &mdash; 진짜에는 1, 가짜에는 0을 내어 이 값을 키우려 한다. 번갈아 학습하면 이론적으로 생성 분포가 데이터 분포와 같아지고 D가 1/2을 내는 균형에 이른다.</p>
+    <p><span class="lab">[장단점]</span>표본이 <b>선명하고 품질이 높으며</b> 생성이 한 번에 끝나 <b>빠르다</b>. 그러나 두 망의 균형이 깨지기 쉬워 <b>학습이 불안정</b>하고, 데이터의 여러 모드 중 일부만 만드는 <b>모드 붕괴</b>로 <b>다양성</b>이 떨어진다. 가능도를 계산할 수 없어 평가도 어렵다.</p>
+    <p><span class="lab">[DCGAN]</span>MLP 대신 <b>CNN</b>을 쓴다. 생성자는 <b>전치 합성곱</b>으로 업샘플링하고, 풀링 대신 스트라이드 합성곱, 배치 정규화, ReLU/LeakyReLU를 써 학습을 안정시켰다. 잠재 벡터 연산(안경 쓴 남자 − 남자 + 여자 = 안경 쓴 여자)이 가능함을 보였다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-6" data-k="14-6" data-w="14" data-star="1">
+  <div class="q-h"><span class="q-no">14-6</span><span class="q-wk">14주차 06절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 확산 모델의 전방 과정과 역방 과정을 서술하고, 학습 목표(노이즈 예측)와 장단점을 설명하시오. Stable Diffusion이 무엇을 바꾸었는지도 쓰시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 전방 과정에서 임의의 시점 t의 영상을 한 번에 만들 수 있는 이유를 설명하시오.</li><li>Q. 확산 모델의 손실을 구성하는 세 항을 설명하시오.</li><li>Q. 확산 모델의 활용을 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week14.html#diffusion">06 확산 모델</a><a class="go-a" href="computer-vision-week14.html#fwd-note">전방 과정 필기</a><a class="go-a" href="computer-vision-week14.html#dloss-essay">손실 세 항</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-38.jpg" alt="14주차 교안 38p — 전방 확산 과정"><figcaption><b>14주차 교안 38p </b>— 전방 확산 과정</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[전방 과정]</span>원본 x₀에 <b>가우시안 노이즈를 T단계</b>에 걸쳐 조금씩 더해 마지막 x<sub>T</sub>를 순수한 노이즈로 만든다. 각 단계는 바로 앞 단계에만 의존하는 <b>고정된 마르코프 연쇄</b>라 학습할 모수가 없다. 가우시안의 성질 덕분에 원본에서 <b>임의의 t시점 영상을 한 번에</b> 만들 수 있어 학습이 빠르다. 노이즈를 얼마나 빨리 늘릴지는 노이즈 일정(선형 · 코사인 등)으로 정한다.</p>
+    <p><span class="lab">[역방 과정]</span>노이즈 x<sub>T</sub>에서 출발해 <b>신경망(U-Net)</b>이 한 단계씩 노이즈를 걷어 내며 x₀으로 되돌아간다(<b>디노이징</b>). 생성할 때는 새 노이즈에서 출발하므로 매번 새 영상이 나온다.</p>
+    <p><span class="lab">[학습 목표]</span>아무 t나 골라 x₀에 노이즈 ε를 섞어 x<sub>t</sub>를 만들고, 신경망이 <b>섞인 노이즈 ε를 맞히도록</b> 둘의 제곱 오차를 줄인다(L<sub>simple</sub>). 원래 손실은 역방 분포와 전방 사후 분포의 KL이지만 정리하면 이 단순한 노이즈 예측이 된다.</p>
+    <p><span class="lab">[장단점]</span>품질이 높고(선명) <b>다양성</b>도 좋으며 학습이 안정적이다. 그러나 수백~1,000단계를 차례로 걷어 내야 해 생성이 <b>느리다</b>.</p>
+    <p><span class="lab">[Stable Diffusion]</span>수업에서 강조한 대로, 디노이징을 픽셀 공간이 아니라 <b>잠재 공간</b>에서 한다(LDM). VAE 인코더로 영상을 작은 잠재로 줄여 거기서 확산하고, 문장 조건을 넣으며, 마지막에 <b>VAE 디코더로 복원</b>한다. 계산이 크게 줄어 개인 PC에서도 돈다. 구조를 더 보강한 것이 SDXL이다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-7" data-k="14-7" data-w="14" data-star="1">
+  <div class="q-h"><span class="q-no">14-7</span><span class="q-wk">14주차 06절 · 44p</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. VAE · GAN · 확산 모델을 품질 · 다양성 · 속도의 생성 모델 삼중고(trilemma)로 비교하여 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 자기회귀 · VAE · GAN · 확산 모델의 구조를 한 줄씩 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week14.html#tri-note">44p 트릴레마 정리</a><a class="go-a" href="computer-vision-week14.html#last-gen-live">59p 강의 강조</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-44.jpg" alt="14주차 교안 44p — 네 생성 모델 비교 · 삼중고"><figcaption><b>14주차 교안 44p </b>— 네 생성 모델 비교 · 삼중고</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[삼중고]</span>생성 모델이 바라는 세 가지는 <b>고품질 표본 · 빠른 생성 · 다양성(모드 커버리지)</b>이다. 세 모델은 각각 <b>둘은 잘하고 하나가 약하다</b>. 약점만 외우면 강점은 나머지 둘이다.</p>
+    <p><span class="lab">[VAE]</span><b>빠르고 다양하지만 품질이 낮다</b>. 디코더 한 번으로 생성해 빠르고, 잠재 공간 전체를 덮도록 배워 다양하지만, 하한을 최적화하고 평균적으로 재구성해 흐릿하다.</p>
+    <p><span class="lab">[GAN]</span><b>품질이 높고 빠르지만 다양성이 낮다</b>. 판별자를 속이도록 배워 선명하고 생성자 한 번이라 빠르지만, 판별자를 속이기 쉬운 일부 모드만 만드는 모드 붕괴가 생긴다.</p>
+    <p><span class="lab">[확산 모델]</span><b>품질과 다양성은 좋지만 느리다</b>. 노이즈를 단계별로 걷어 내며 데이터 분포 전체를 배워 선명하고 다양하지만, 수백~1,000단계를 차례로 거쳐야 한다(DDIM 같은 빠른 샘플러, 잠재 확산으로 보완).</p>
+    <p><span class="lab">[구조 한 줄]</span>자기회귀 = 앞 것을 보고 다음 것 하나씩(정확한 가능도 · 느림), VAE = 인코더 → 확률적 z → 디코더(변분 하한 최대화), GAN = 생성자와 판별자의 적대적 학습, 확산 = 노이즈를 점점 더하고 거꾸로 걷어 냄.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 엮는 문제 ===================== -->
+<section class="sec pb" id="cross">
+  <div class="sec-head"><span class="sec-badge">MIX</span><h2 class="sec-title">주차를 엮는 문제<small>한 주제를 여러 주차의 교안으로 이어 쓰기 &mdash; 중간고사 범위와 이어지는 것도 포함</small></h2></div>
+<article class="q" id="q-X-1" data-k="X-1" data-w="X" data-star="1">
+  <div class="q-h"><span class="q-no">X-1</span><span class="q-wk">6 · 7 · 9주차</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 두 장의 사진으로 장면의 깊이를 구하는 과정을 지금까지 배운 내용과 엮어 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 스테레오 비전에서 RANSAC이 쓰이는 곳을 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week09.html#summary">9주차 핵심 정리</a><a class="go-a" href="computer-vision-week07.html">7주차 RANSAC</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[① 특징 매칭]</span>두 영상에서 <b>SIFT · ORB</b> 같은 특징을 검출 · 기술하고(5 · 6주차) 비율 검사로 짝을 찾는다(7주차).</p>
+    <p><span class="lab">[② 기하 추정]</span>잘못된 짝을 걸러 내며 <b>RANSAC + 8점 알고리즘</b>으로 기본 행렬 F를 추정한다. 이로써 짝을 찾을 범위가 <b>에피폴라 선</b>(1차원)으로 줄어든다. K를 알면 E = K′ᵀFK로 바꿔 <b>R, t</b>를 꺼낸다.</p>
+    <p><span class="lab">[③ 정류]</span>R, t로 두 영상을 돌리고 배율을 맞춰 에피폴라 선을 <b>수평 주사선</b>으로 만든다 &mdash; 짝이 같은 줄에 온다.</p>
+    <p><span class="lab">[④ 조밀 매칭]</span>모든 픽셀에서 같은 줄을 따라 창을 옮기며 <b>SAD · NCC</b>로 짝을 찾는다(DSI). 두 카메라의 노출 차이 때문에 밝기 보정 척도가 낫고, 동적 계획법 · 에너지 최소화 · 좌우 일관성으로 빈칸과 얼룩을 줄인다.</p>
+    <p><span class="lab">[⑤ 깊이]</span>짝의 가로 좌표 차이인 <b>시차 d</b>에서 <b>Z = bf/d</b>로 깊이를 얻는다. 시차는 깊이에 반비례하므로 먼 곳일수록 오차가 크다. 카메라 행렬을 알면 <b>삼각측량</b>으로 3차원 점을 직접 복원할 수도 있다.</p>
+  </details>
+</article>
+<article class="q" id="q-X-2" data-k="X-2" data-w="X" data-star="1">
+  <div class="q-h"><span class="q-no">X-2</span><span class="q-wk">6 · 11 · 12주차</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 영상을 표현하는 방법이 SIFT에서 BoW, CNN, ViT로 어떻게 발전했는지 각 방법의 한계와 다음 방법의 해결로 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 손으로 설계한 특징과 학습된 특징을 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week11.html#bow">11주차 BoW</a><a class="go-a" href="computer-vision-week12.html#conv">12주차 CNN</a><a class="go-a" href="computer-vision-week12.html#vit">12주차 ViT</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="778" loading="lazy" src="../materials/%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B9%84%EC%A0%84/figs/cv14-57.jpg" alt="14주차 교안 57p — 정리 — 분류 (2)"><figcaption><b>14주차 교안 57p </b>— 정리 — 분류 (2)</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[SIFT]</span>키포인트마다 128차원 기술자를 만든다(6주차). 크기 · 회전에 강하지만 <b>영상마다 특징 개수가 달라</b> 분류기에 바로 넣기 어렵다.</p>
+    <p><span class="lab">[BoW]</span>SIFT를 K-평균 코드북으로 양자화해 <b>고정 길이 히스토그램</b>을 만든다(11주차). 분류기(SVM)에 넣을 수 있게 되었지만 <b>공간 배치를 버리고</b> 특징은 여전히 사람이 설계한다.</p>
+    <p><span class="lab">[CNN]</span>합성곱 필터를 데이터에서 <b>학습</b>하고, 공간 구조를 유지하며 층마다 경계 → 부분 → 물체로 추상화한다(12주차). 다만 합성곱은 <b>국소적</b>이라 멀리 떨어진 영역의 관계는 층을 많이 쌓아야 본다.</p>
+    <p><span class="lab">[ViT]</span>영상을 패치 토큰으로 나눠 <b>셀프 어텐션</b>으로 처음부터 <b>전역 관계</b>를 본다(12주차). 귀납 편향이 적어 큰 데이터가 필요하다.</p>
+    <p><span class="lab">[흐름]</span>지역 특징 → 고정 길이 표현 → 학습된 계층적 특징 → 전역 관계를 학습하는 토큰. 각 단계가 앞 방법의 한계(개수 · 공간 정보 · 설계 · 국소성)를 하나씩 풀었다.</p>
+  </details>
+</article>
+<article class="q" id="q-X-3" data-k="X-3" data-w="X">
+  <div class="q-h"><span class="q-no">X-3</span><span class="q-wk">5 · 10주차</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. Harris 코너 검출기의 2차 모멘트 행렬과 Lucas-Kanade 광류의 관계를 설명하고, 이것이 KLT 추적기에서 어떻게 쓰이는지 서술하시오.</p>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week10.html#klt">10주차 KLT</a><a class="go-a" href="computer-vision-week05.html">5주차 Harris</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[같은 행렬]</span>Harris는 창을 조금 옮겼을 때의 밝기 변화를 2×2 행렬 M = Σ[I<sub>x</sub>², I<sub>x</sub>I<sub>y</sub>; I<sub>x</sub>I<sub>y</sub>, I<sub>y</sub>²]로 근사해, 두 고유값이 모두 크면 코너로 본다. LK는 창 안 픽셀의 광류 식을 모아 최소제곱으로 풀며, 그 정규 방정식의 행렬 <b>AᵀA가 정확히 이 M</b>이다.</p>
+    <p><span class="lab">[의미]</span>LK가 해를 하나로 정하려면 AᵀA가 역행렬을 가져야 하고, 잡음에 강하려면 두 고유값이 모두 커야 한다. 곧 <b>“광류가 잘 풀리는 곳 = Harris가 코너라고 하는 곳”</b>이다. 경계에서는 고유값 하나만 커서 조리개 문제가 생긴다.</p>
+    <p><span class="lab">[KLT]</span>그래서 KLT는 min(λ₁, λ₂)가 큰 점(<b>좋은 특징</b>)을 골라 그 점만 <b>피라미드 LK</b>로 프레임마다 따라간다. 검출(5주차)과 움직임 추정(10주차)이 같은 수학으로 이어진다.</p>
+  </details>
+</article>
+<article class="q" id="q-X-4" data-k="X-4" data-w="X">
+  <div class="q-h"><span class="q-no">X-4</span><span class="q-wk">13 · 14주차</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 해상도를 키우는 연산(업샘플링)이 의미 분할과 생성 모델에서 어떻게 쓰이는지 서술하시오.</p>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="computer-vision-week13.html#fcn">13주차 FCN</a><a class="go-a" href="computer-vision-week14.html#gan">14주차 DCGAN</a><a class="go-a" href="computer-vision-week14.html#diffusion">14주차 U-Net</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[업샘플링]</span>작은 특징 지도를 큰 해상도로 되돌리는 연산이다. 고정된 방법(최근접 · 쌍선형 보간 · 최대 언풀링)과 학습하는 방법(<b>전치 합성곱</b>)이 있다.</p>
+    <p><span class="lab">[의미 분할]</span>FCN · U-Net은 인코더에서 줄인 특징을 디코더에서 <b>원래 해상도까지 올려</b> 픽셀마다 클래스를 낸다. U-Net은 인코더 특징을 이어 붙여 경계 위치를 되살린다(13주차).</p>
+    <p><span class="lab">[생성 모델]</span>DCGAN 생성자는 노이즈 벡터를 <b>전치 합성곱</b>으로 계속 키워 영상을 만들고, VAE 디코더도 잠재 z를 영상 크기로 키운다. 확산 모델의 잡음 제거 신경망은 <b>U-Net</b>으로, 같은 크기의 영상을 받아 같은 크기의 노이즈를 낸다(14주차).</p>
+    <p><span class="lab">[정리]</span>“내려갔다 올라오는” 인코더-디코더 구조가 분할과 생성에 함께 쓰인다 &mdash; 분할은 픽셀 레이블을, 생성은 픽셀 값을 만든다는 점만 다르다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 헷갈리는 짝 ===================== -->
+<section class="sec pb" id="pairs">
+  <div class="sec-head"><span class="sec-badge">PAIR</span><h2 class="sec-title">헷갈리는 짝 비교표<small>&ldquo;A와 B를 비교하시오&rdquo; 유형 대비 &mdash; 주차를 함께 적었다</small></h2></div>
+<div class="tbl-wrap"><table>
+  <tr><th>짝</th><th>주차</th><th>A</th><th>B</th></tr>
+  <tr><td>에피폴 vs 에피폴라 선</td><td>9</td><td>기준선이 영상 평면을 뚫는 점 = 상대 카메라 중심의 상</td><td>에피폴라 평면과 영상 평면의 교선 · 모두 에피폴을 지남</td></tr>
+  <tr><td>본질 행렬 E vs 기본 행렬 F</td><td>9</td><td>보정된 카메라 좌표 · E = [t]×R · R, t만</td><td>픽셀 좌표 · F = K′⁻ᵀEK⁻¹ · 내부 파라미터 포함</td></tr>
+  <tr><td>본질 행렬 vs 호모그래피</td><td>7 · 9</td><td>점 → 선 · 일반 3차원 장면</td><td>점 → 점 · 평면 장면이나 순수 회전</td></tr>
+  <tr><td>수렴 카메라 vs 평행 카메라</td><td>9</td><td>에피폴이 영상 근처 · 선이 부채꼴</td><td>에피폴 무한대 · 선이 평행한 수평선</td></tr>
+  <tr><td>SAD · SSD vs NCC</td><td>9</td><td>차이의 합 · 작을수록 비슷 · 밝기 변화에 약함</td><td>정규화 상관 · 클수록 비슷 · 밝기 곱 변화에 강함</td></tr>
+  <tr><td>광류 vs 특징 추적</td><td>10</td><td>픽셀마다 움직임 · 밝기 변화로</td><td>모서리 같은 특징점만 여러 프레임에 걸쳐</td></tr>
+  <tr><td>Lucas-Kanade vs Horn-Schunck</td><td>10</td><td>이웃 흐름이 같다 · 국소 · 희소 · 최소제곱 · 빠름</td><td>흐름장이 매끄럽다 · 전역 · 조밀 · 에너지 최소화 · 반복</td></tr>
+  <tr><td>Mean shift vs CAMshift</td><td>10</td><td>색 분포의 봉우리로 창 이동 · 창 크기 고정</td><td>모멘트로 창 크기 · 회전까지 적응</td></tr>
+  <tr><td>판별 모델 vs 생성 모델</td><td>11 · 14</td><td>경계 p(z|x)를 직접 (KNN · SVM)</td><td>p(x|z)p(z)를 배워 베이즈로 · 새 데이터 생성</td></tr>
+  <tr><td>L1 vs L2 거리</td><td>11</td><td>절댓값 합 · 격자 길 · 이상치에 덜 민감</td><td>직선 거리 · 큰 차이를 크게 벌함 · 회전 불변</td></tr>
+  <tr><td>SVM의 C 큼 vs 작음</td><td>11</td><td>실수를 크게 벌함 · 좁은 마진 · 과적합 위험</td><td>실수를 허용 · 넓은 마진</td></tr>
+  <tr><td>커널 트릭 vs 소프트 마진</td><td>11</td><td>고차원 사상으로 비선형 경계</td><td>슬랙 변수로 이상점 · 겹침 허용</td></tr>
+  <tr><td>BoW-SVM vs CNN</td><td>11 · 12</td><td>설계한 특징 · 분류기만 학습 · 공간 정보 손실</td><td>필터까지 학습 · 종단간 · 공간 구조 유지</td></tr>
+  <tr><td>최대 풀링 vs 평균 풀링</td><td>12</td><td>가장 강한 반응 · 뚜렷한 특징</td><td>평균 · 부드러운 요약</td></tr>
+  <tr><td>CNN vs ViT</td><td>12</td><td>국소성 · 이동 불변 귀납 편향 · 적은 데이터로 가능</td><td>전역 셀프 어텐션 · 귀납 편향 적음 · 큰 데이터 필요</td></tr>
+  <tr><td>열화 문제 vs 과적합</td><td>12</td><td>학습 오차도 커짐 · 최적화 문제 → 잔차 연결</td><td>학습 오차는 작고 테스트 오차만 커짐 → 드롭아웃 · 증강</td></tr>
+  <tr><td>2단계 vs 1단계 검출기</td><td>13</td><td>제안 → 분류 · 회귀 · 정확 (R-CNN 계열)</td><td>한 번에 · 빠름 · 작은 물체에 약함 (YOLO · SSD)</td></tr>
+  <tr><td>선택적 탐색 vs RPN</td><td>13</td><td>손으로 만든 영역 제안 · CPU · 느림</td><td>앵커 기반 신경망 제안 · 특징 공유 · 빠름</td></tr>
+  <tr><td>RoI Pool vs RoI Align</td><td>13</td><td>반올림 · 어긋남 · 상자에는 충분</td><td>보간 · 반올림 없음 · 마스크에 필요</td></tr>
+  <tr><td>의미 vs 인스턴스 분할</td><td>13</td><td>클래스만 · 같은 클래스는 한 덩어리</td><td>개체별로 구분 · 판옵틱은 둘을 합침</td></tr>
+  <tr><td>언풀링 vs 전치 합성곱</td><td>13 · 14</td><td>정해진 방식으로 채움 (최대 위치 기억)</td><td>업샘플링 필터를 학습</td></tr>
+  <tr><td>정밀도 vs 재현율</td><td>13</td><td>TP/(TP+FP) · FP 비용이 클 때 (스팸)</td><td>TP/(TP+FN) · FN 비용이 클 때 (암 진단)</td></tr>
+  <tr><td>AP vs mAP</td><td>13</td><td>한 클래스의 PR 곡선 아래 넓이</td><td>모든 클래스 AP의 평균</td></tr>
+  <tr><td>오토인코더 z vs VAE z</td><td>14</td><td>벡터 공간의 한 점 · 빈 곳이 많아 생성 불가</td><td>확률 분포(μ, Σ) · N(0, I) 근처 · 꺼내서 생성</td></tr>
+  <tr><td>사후 분포 vs 가능도 (VAE)</td><td>14</td><td>q(z|x) · x → z · 인코더</td><td>p(x|z) · z → x · 디코더</td></tr>
+  <tr><td>ELBO의 재구성 항 vs KL 항</td><td>14</td><td>z에서 x를 잘 되살리게 (디코더)</td><td>q(z|x)를 N(0, I)에 가깝게 (인코더)</td></tr>
+  <tr><td>GAN의 min vs max</td><td>14</td><td>생성자 G가 줄이려 함 · 판별자를 속임</td><td>판별자 D가 키우려 함 · 진짜 1, 가짜 0</td></tr>
+  <tr><td>전방 vs 역방 확산</td><td>14</td><td>노이즈를 더함 · 고정 마르코프 연쇄 · 학습 없음</td><td>노이즈를 걷어 냄 · U-Net이 ε 예측 · 학습</td></tr>
+  <tr><td>VAE · GAN · 확산의 약점</td><td>14</td><td>VAE = 품질 ✗ · GAN = 다양성 ✗</td><td>확산 = 속도 ✗ (강점은 나머지 둘)</td></tr>
+</table></div>
+</section>
+
+<p class="src">출처 — 컴퓨터비전 9~14주차 교안(2026-2학기, 최재영 교수)과 이 사이트의 주차별 정리 페이지 · 14주차 마지막 수업 필기<br>
+문항은 각 주차 페이지의 &lsquo;핵심 정리&rsquo; · &lsquo;서술형으로 묶는다면&rsquo; · 강의 강조 상자를 바탕으로 세운 <b>예상</b> 문제다. 실제 출제와 다를 수 있다. 11주차는 <a class="ext" href="computer-vision-week11.html#exam">11주차 페이지의 예상문답</a>을 줄여 옮겼다.</p>
+
+</div>
+
+<a href="#top" class="top-btn" aria-label="맨 위로">↑</a>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var tabs = document.querySelectorAll('.tab-bar a');
+  var sections = document.querySelectorAll('.sec');
+  function setActive() {
+    var cur = '';
+    sections.forEach(function (s) { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+    tabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      setTimeout(function () {
+        var bar = document.getElementById('tabbar');
+        var active = bar.querySelector('.active');
+        if (active) bar.scrollLeft = active.offsetLeft - bar.clientWidth / 2 + active.clientWidth / 2;
+      }, 300);
+    });
+  });
+
+  /* ---- 개념 설명 말풍선 ---- */
+  var terms = document.querySelectorAll('.term');
+  if (!terms.length) return;
+  var tip = document.createElement('div');
+  tip.id = 'tipbox';
+  tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  var current = null;
+
+  function hide() {
+    tip.classList.remove('on');
+    if (current) { current.classList.remove('on'); current = null; }
+  }
+  function show(el) {
+    tip.textContent = el.getAttribute('data-tip') || '';
+    tip.classList.add('on');
+    if (current && current !== el) current.classList.remove('on');
+    current = el;
+    el.classList.add('on');
+    var pad = 8;
+    var r = el.getBoundingClientRect();
+    var t = tip.getBoundingClientRect();
+    var left = r.left + r.width / 2 - t.width / 2;
+    left = Math.max(pad, Math.min(left, window.innerWidth - t.width - pad));
+    var top = r.top - t.height - 10;
+    if (top < pad) top = r.bottom + 10;
+    top = Math.min(top, window.innerHeight - t.height - pad);
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+  }
+  terms.forEach(function (el) {
+    el.addEventListener('mouseenter', function () { show(el); });
+    el.addEventListener('mouseleave', function () { if (current === el) hide(); });
+    el.addEventListener('focus', function () { show(el); });
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (current === el && tip.classList.contains('on')) hide(); else show(el);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el); }
+      if (e.key === 'Escape') hide();
+    });
+  });
+  document.addEventListener('click', hide);
+  window.addEventListener('scroll', hide, { passive: true });
+  window.addEventListener('resize', hide);
+});
+</script>
+
+<script>
+/* 주차 슬라이서 · ★ 중요 · 북마크 (이 브라우저에 저장) · 답 접기 — 인쇄할 때는 모두 펴고 필터를 무시한다 */
+(function () {
+  var KEY = 'cv-final-essay-v1';
+  var CLAUDE_URL = '';   /* 계정 동기화 버전(claude.ai) */
+  var st = { weeks: [], star: false, bmOnly: false, bm: {}, pending: false, ck: [] };
+  try { var sv = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (sv.bm) st.bm = sv.bm; if (Array.isArray(sv.weeks)) st.weeks = sv.weeks; st.pending = !!sv.pending; } catch (e) {}
+  function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify({ bm: st.bm, weeks: st.weeks, pending: st.pending })); } catch (e) {} }
+
+  /* ---- Claude 계정 저장소: claude.ai에서 열었을 때만 연결된다 ---- */
+  var ref = null, writing = false, again = false;
+  function syncMsg(cls, txt, link) {
+    var el = document.getElementById('sync'); el.className = 'sync ' + (cls || '');
+    var t = el.querySelector('span'); t.textContent = txt;
+    var old = el.querySelector('a'); if (old) old.remove();
+    if (link) { var a = document.createElement('a'); a.href = link[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = link[0]; el.appendChild(a); }
+  }
+  async function push() {
+    if (!ref) return;
+    if (writing) { again = true; return; }
+    writing = true; again = false; syncMsg('', '저장 중…');
+    try { await ref.set({ bm: st.bm, at: Date.now() }); st.pending = false; saveLocal();
+      syncMsg('on', 'Claude 계정에 저장됨 · 다른 기기에서도 같은 북마크'); }
+    catch (e) { syncMsg('err', '계정 저장 실패 · 이 브라우저에는 저장됨'); }
+    writing = false; if (again) push();
+  }
+  async function initCloud() {
+    var hasClaude = window.claude && typeof window.claude.use === 'function';
+    if (!hasClaude) {
+      if (CLAUDE_URL.indexOf('http') === 0) syncMsg('', '북마크는 이 브라우저에 저장됩니다 ·', ['기기 간 동기화 버전(Claude 로그인) 열기 ↗', CLAUDE_URL]);
+      return;
+    }
+    syncMsg('', 'Claude 계정에 연결하는 중…');
+    try {
+      var db = await window.claude.use('db'), user = await window.claude.use('user');
+      var id = user && await user.id();
+      if (!db || !id) { syncMsg('', 'Claude에 로그인하면 북마크가 계정에 저장됩니다 · 지금은 이 브라우저에만 저장'); return; }
+      ref = db.doc('data/users/' + id + '/bookmarks');
+      var snap = await ref.get(), d = snap.exists ? (snap.data() || {}) : {};
+      var cloudBm = d.bm || {};
+      /* 계정 기록이 기준. 이 브라우저에서 연결 전에 바꾼 것이 있으면 합친다 */
+      var merged = st.pending ? Object.assign({}, cloudBm, st.bm) : Object.assign({}, cloudBm);
+      var changed = JSON.stringify(merged) !== JSON.stringify(cloudBm);
+      st.bm = merged; saveLocal(); render(); apply();
+      if (changed || !snap.exists) push(); else syncMsg('on', 'Claude 계정에 저장됨 · 다른 기기에서도 같은 북마크');
+      ref.onSnapshot(function (s) {
+        if (!s.exists || s.metadata.hasPendingWrites || writing) return;
+        var bm = (s.data() || {}).bm || {};
+        if (JSON.stringify(bm) === JSON.stringify(st.bm)) return;
+        st.bm = Object.assign({}, bm); saveLocal(); render(); apply();
+      }, function () { syncMsg('err', '실시간 동기화가 끊김 · 새로고침하면 다시 연결됩니다'); });
+    } catch (e) { syncMsg('err', '계정 저장소에 연결하지 못함 · 이 브라우저에는 저장됨'); }
+  }
+  var cards = [].slice.call(document.querySelectorAll('article.q[data-k]'));
+  var WEEKS = [['9','9주차'],['10','10주차'],['11','11주차'],['12','12주차'],['13','13주차'],['14','14주차'],['X','엮는 문제']];
+  var bar = document.getElementById('fbar'), tab = document.getElementById('tabbar');
+  function place() { bar.style.top = window.innerWidth >= 720 ? (tab ? tab.offsetHeight : 0) + 'px' : ''; }
+  place(); window.addEventListener('resize', place);
+  function chip(label, n, on, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+    b.textContent = label; if (n != null) { var c = document.createElement('span'); c.className = 'c'; c.textContent = n; b.appendChild(c); }
+    b.setAttribute('aria-pressed', on); b.onclick = fn; return b;
+  }
+  function count(w) { return cards.filter(function (c) { return (!w || c.dataset.w === w) && (!st.star || c.dataset.star) && (!st.bmOnly || st.bm[c.dataset.k]); }).length; }
+  function render() {
+    var box = document.getElementById('wkchips'); box.innerHTML = '';
+    box.appendChild(chip('전체', count(null), st.weeks.length === 0, function () { st.weeks = []; update(); }));
+    WEEKS.forEach(function (w) {
+      box.appendChild(chip(w[1], count(w[0]), st.weeks.indexOf(w[0]) >= 0, function () {
+        var i = st.weeks.indexOf(w[0]); if (i >= 0) st.weeks.splice(i, 1); else st.weeks.push(w[0]); update(); }));
+    });
+    document.getElementById('fStar').setAttribute('aria-pressed', st.star);
+    document.getElementById('fBm').setAttribute('aria-pressed', st.bmOnly);
+    document.getElementById('fBm').textContent = '북마크 ' + Object.keys(st.bm).length;
+  }
+  function apply() {
+    var shown = 0, filtering = st.weeks.length || st.star || st.bmOnly || st.ck.length;
+    cards.forEach(function (c) {
+      var on = (!st.weeks.length || st.weeks.indexOf(c.dataset.w) >= 0) && (!st.star || c.dataset.star) && (!st.bmOnly || st.bm[c.dataset.k])
+        && (!st.ck.length || st.ck.some(function (k) { return c._ck && c._ck[k]; }));
+      c.hidden = !on; if (on) shown++;
+      var b = c.querySelector('.bm'), m = !!st.bm[c.dataset.k];
+      b.setAttribute('aria-pressed', m); b.title = m ? '북마크 해제' : '북마크'; b.setAttribute('aria-label', b.title);
+      c.classList.toggle('is-bm', m);
+    });
+    document.querySelectorAll('.sec').forEach(function (s) {
+      var qs = s.querySelectorAll('article.q[data-k]');
+      if (qs.length) s.hidden = ![].some.call(qs, function (c) { return !c.hidden; });
+      else s.hidden = !!filtering;           /* 안내 · 비교표는 필터를 쓰는 동안 숨긴다 */
+    });
+    document.getElementById('fstat').textContent = shown + ' / ' + cards.length + '문항 표시';
+    document.getElementById('fempty').hidden = !(st.bmOnly && !Object.keys(st.bm).length);
+    if (window._ckPaint) window._ckPaint();
+  }
+  function update() { saveLocal(); render(); apply(); }
+  /* 개념 슬라이서 — 개념을 고르면 그 개념이 나오는 문항만 보인다 */
+  var CK = [
+    ['9', [['에피폴', /에피폴(?!라)|epipole/i], ['에피폴라 선', /에피폴라 선|에피폴라 제약|epipolar/i], ['본질 행렬', /본질 행렬|essential/i], ['기본 행렬', /기본 행렬|fundamental/i], ['8점 알고리즘', /8점|eight/i], ['삼각측량', /삼각측량|triangulation/i], ['정류', /정류|rectif/i], ['시차', /시차|disparity/i], ['SAD · NCC', /\bSAD\b|\bNCC\b/]]],
+    ['10', [['광류', /광류|optical flow/i], ['밝기 항상성', /밝기 항상성/], ['조리개 문제', /조리개/], ['Lucas-Kanade', /Lucas|\bLK\b/], ['Horn-Schunck', /Horn|\bHS\b/], ['피라미드', /피라미드|pyramid/i], ['KLT', /\bKLT\b/], ['고유값', /고유값|고윳값|eigen/i], ['Mean shift', /mean shift/i], ['CAMshift', /CAMshift/i]]],
+    ['11', [['BoW', /\bBoW\b|Bag of/i], ['TF-IDF', /TF-IDF|\bIDF\b/], ['K-평균', /K-평균|k-means/i], ['KNN', /\bKNN\b/], ['L1 · L2', /\bL1\b|\bL2\b|맨해튼|유클리드/], ['Naive Bayes', /Naive Bayes/i], ['SVM', /\bSVM\b/], ['커널', /커널 트릭|커널 함수|kernel/i], ['소프트 마진', /소프트 마진|슬랙/]]],
+    ['12', [['합성곱', /합성곱|convolution/i], ['풀링', /풀링|pooling/i], ['ReLU', /ReLU/], ['드롭아웃', /드롭아웃|dropout/i], ['소프트맥스', /소프트맥스|softmax/i], ['AlexNet', /AlexNet/], ['ResNet', /ResNet|잔차/], ['ViT', /\bViT\b|트랜스포머|어텐션/], ['귀납 편향', /귀납 편향/]]],
+    ['13', [['R-CNN', /R-CNN/], ['RPN · 앵커', /\bRPN\b|앵커/], ['YOLO', /YOLO/], ['SSD', /\bSSD\b/], ['NMS', /\bNMS\b|비최대 억제/], ['IoU', /\bIoU\b/], ['FCN', /\bFCN\b|완전 합성곱/], ['전치 합성곱', /전치 합성곱|언풀링/], ['U-Net', /U-Net/], ['Mask R-CNN', /Mask R-CNN|RoI Align/], ['정밀도 · 재현율', /정밀도|재현율|\bAP\b|mAP/]]],
+    ['14', [['생성 모델', /생성 모델/], ['PixelCNN', /PixelCNN|자기회귀/], ['오토인코더', /오토인코더/], ['VAE', /\bVAE\b/], ['ELBO', /ELBO|하한/], ['KL', /\bKL\b/], ['재매개변수화', /재매개변수화/], ['GAN', /\bGAN\b|DCGAN/], ['minimax', /minimax/i], ['모드 붕괴', /모드 붕괴/], ['확산', /확산|diffusion/i], ['잠재 공간', /잠재/]]]
+  ];
+  var CKRE = {};
+  CK.forEach(function (g) { g[1].forEach(function (c) { CKRE[c[0]] = c[1]; }); });
+  /* 문항마다 어떤 개념이 나오는지 미리 표시 (그림 설명 · 바로가기 링크 문구는 빼고 본문만 본다) */
+  function ckText(c) {
+    return [].map.call(c.querySelectorAll('.q-txt, .cand li, details.ans p'), function (e) { return e.textContent; }).join(' ');
+  }
+  cards.forEach(function (c) { var t = ckText(c); c._ck = {}; Object.keys(CKRE).forEach(function (k) { if (CKRE[k].test(t)) c._ck[k] = 1; }); });
+  var ckPanel = document.getElementById('ck-panel'), ckBtn = document.getElementById('ck-toggle'), ckSel = document.getElementById('ck-sel');
+  function ckToggle(k) { var i = st.ck.indexOf(k); if (i >= 0) st.ck.splice(i, 1); else st.ck.push(k); update(); }
+  CK.forEach(function (g) {
+    var row = document.createElement('div'); row.className = 'ck-row';
+    var lb = document.createElement('b'); lb.textContent = g[0] + '주차'; row.appendChild(lb);
+    g[1].forEach(function (c) {
+      var n = cards.filter(function (x) { return x._ck[c[0]]; }).length;
+      if (!n) return;
+      var b = chip(c[0], n, false, function () { ckToggle(c[0]); }); b.dataset.ck = c[0]; row.appendChild(b);
+    });
+    ckPanel.appendChild(row);
+  });
+  ckBtn.onclick = function () {
+    var open = ckPanel.hidden; ckPanel.hidden = !open;
+    ckBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    ckBtn.textContent = open ? '개념 슬라이서 접기 ▴' : '개념 슬라이서 펼치기 ▾';
+  };
+  function ckPaint() {
+    ckPanel.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', st.ck.indexOf(b.dataset.ck) >= 0 ? 'true' : 'false'); });
+    ckSel.innerHTML = '';
+    st.ck.forEach(function (k) { var b = chip(k, null, true, function () { ckToggle(k); }); b.title = '선택 해제'; ckSel.appendChild(b); });
+    if (st.ck.length) {
+      var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'ck-clear'; cl.textContent = '모두 해제';
+      cl.onclick = function () { st.ck = []; update(); }; ckSel.appendChild(cl);
+    }
+  }
+  window._ckPaint = ckPaint;
+  cards.forEach(function (c) {
+    c.querySelector('.bm').addEventListener('click', function (e) {
+      e.stopPropagation(); var k = c.dataset.k;
+      if (st.bm[k]) delete st.bm[k]; else st.bm[k] = 1;
+      if (!ref) st.pending = true; update(); push();
+    });
+  });
+  document.getElementById('fStar').onclick = function () { st.star = !st.star; update(); };
+  document.getElementById('fBm').onclick = function () { st.bmOnly = !st.bmOnly; update(); };
+  var all = document.querySelectorAll('details.ans');
+  function setAll(open) { all.forEach(function (d) { d.open = open; }); }
+  document.getElementById('fold-all').onclick = function () { setAll(false); };
+  document.getElementById('open-all').onclick = function () { setAll(true); };
+  /* 교안 그림 한꺼번에 펼치기 · 접기 — 이 기기에만 기억 (북마크 저장과 별개) */
+  var vizs = document.querySelectorAll('details.viz'), figBtn = document.getElementById('fig-toggle');
+  function setFigs(open) {
+    vizs.forEach(function (d) { d.open = open; });
+    figBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    figBtn.textContent = open ? '교안 그림 접기' : '교안 그림 펼치기';
+    try { localStorage.setItem('cv-final-essay-figs', open ? '1' : '0'); } catch (e) {}
+  }
+  figBtn.onclick = function () { setFigs(figBtn.getAttribute('aria-pressed') !== 'true'); };
+  try { if (localStorage.getItem('cv-final-essay-figs') === '0') setFigs(false); } catch (e) {}
+  window.addEventListener('beforeprint', function () {
+    setAll(true);
+    vizs.forEach(function (d) { d.open = true; });
+    document.querySelectorAll('.sec[hidden], article.q[hidden]').forEach(function (x) { x.hidden = false; });
+  });
+  window.addEventListener('afterprint', apply);
+  update();
+
+  /* 개념 바로가기: 떠나기 전에 지금 문항을 주소에 남겨, 뒤로가기로 돌아오면 그 문항으로 */
+  cards.forEach(function (c) {
+    c.querySelectorAll('.go-a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { history.replaceState(history.state, '', '#q-' + c.dataset.k); } catch (e) {}
+      });
+    });
+  });
+  function backToQuestion() {
+    var m = /^#q-([0-9XP]+-[0-9]+)$/.exec(location.hash); if (!m) return;
+    var c = document.getElementById('q-' + m[1]); if (!c) return;
+    if (c.hidden) { st.weeks = []; st.star = false; st.bmOnly = false; st.ck = []; update(); }
+    requestAnimationFrame(function () {
+      c.scrollIntoView({ block: 'start', behavior: 'instant' });
+      c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+    });
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) backToQuestion(); });
+  window.addEventListener('hashchange', backToQuestion);
+  backToQuestion();
+  initCloud();
+})();
+</script>
+
+<script>
+/* 교안 그림 확대 보기 — 좌우 이동 · 닫으면 보던 자리로 */
+(function () {
+  var allFigs = Array.prototype.slice.call(document.querySelectorAll('.qf'));
+  if (!allFigs.length) return;
+  /* 필터로 숨긴 문항·접힌 그림은 넘기기에서 뺀다 */
+  var slides = allFigs;
+  function visibleFigs() { return allFigs.filter(function (f) { return f.offsetParent !== null; }); }
+
+  var lb = document.createElement('div');
+  lb.id = 'lb';
+  lb.innerHTML =
+    '<button class="prev" type="button" aria-label="이전 슬라이드">&#10094;</button>' +
+    '<img alt="">' +
+    '<button class="next" type="button" aria-label="다음 슬라이드">&#10095;</button>' +
+    '<button class="x" type="button" aria-label="닫기">&#10005;</button>' +
+    '<p class="cap"></p>';
+  document.body.appendChild(lb);
+
+  var big = lb.querySelector('img'),
+      cap = lb.querySelector('.cap'),
+      bPrev = lb.querySelector('.prev'),
+      bNext = lb.querySelector('.next'),
+      bX = lb.querySelector('.x');
+
+  var idx = -1, openedIdx = -1, savedY = 0, pushed = false, prevRestore = null;
+
+  function lock() {
+    savedY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = (-savedY) + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+  /* html{scroll-behavior:smooth} 때문에 되돌아갈 때 화면이 흘러가지 않도록 잠깐 끈다 */
+  function instantly(fn) {
+    var de = document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto';
+    fn();
+    void de.offsetHeight;
+    de.style.scrollBehavior = prev;
+  }
+  function unlock() {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    var target = (idx >= 0 && idx !== openedIdx) ? slides[idx] : null;
+    function place() {
+      instantly(function () {
+        window.scrollTo(0, savedY);
+        /* 넘겨 본 슬라이드가 있으면 그 슬라이드 자리로, 아니면 보던 자리 그대로 */
+        if (target) target.scrollIntoView({ block: 'center' });
+      });
+    }
+    place();
+    /* 기기 뒤로가기로 닫을 때 브라우저가 옛 스크롤을 덮어쓰므로 한 프레임 뒤 한 번 더 */
+    if (window.requestAnimationFrame) window.requestAnimationFrame(place);
+    setTimeout(place, 0);
+  }
+
+  function preload(i) {
+    if (i < 0 || i >= slides.length) return;
+    var im = slides[i].querySelector('img');
+    if (im) { var p = new Image(); p.src = im.currentSrc || im.src; }
+  }
+
+  function render(i) {
+    idx = i;
+    var f = slides[i], im = f.querySelector('img'), fc = f.querySelector('figcaption');
+    big.src = im.currentSrc || im.src;
+    big.alt = im.alt || '';
+    cap.innerHTML = '';
+    cap.appendChild(document.createTextNode(fc ? fc.textContent : ''));
+    var num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = (i + 1) + ' / ' + slides.length + ' · ← → 로 넘기기';
+    cap.appendChild(num);
+    bPrev.disabled = (i === 0);
+    bNext.disabled = (i === slides.length - 1);
+    preload(i + 1); preload(i - 1);
+  }
+
+  function open(i) {
+    openedIdx = i;
+    lock();
+    render(i);
+    lb.classList.add('on');
+    if (!pushed && window.history && window.history.pushState) {
+      try {
+        if ('scrollRestoration' in window.history && prevRestore === null) {
+          prevRestore = window.history.scrollRestoration;
+          window.history.scrollRestoration = 'manual';
+        }
+        window.history.pushState({ lb: 1 }, '');
+        pushed = true;
+      } catch (e) { pushed = false; }
+    }
+  }
+  function closeNow() {
+    if (!lb.classList.contains('on')) return;
+    lb.classList.remove('on');
+    unlock();
+    idx = openedIdx = -1;
+    if (prevRestore !== null) {
+      try { window.history.scrollRestoration = prevRestore; } catch (e) {}
+      prevRestore = null;
+    }
+  }
+  function closeByUser() {
+    if (pushed) { pushed = false; window.history.back(); }  /* popstate 가 닫는다 */
+    else { closeNow(); }
+  }
+  function go(step) {
+    var n = idx + step;
+    if (n < 0 || n >= slides.length) return;
+    render(n);
+  }
+
+  allFigs.forEach(function (f) {
+    f.querySelector('img').addEventListener('click', function () {
+      slides = visibleFigs();
+      open(Math.max(0, slides.indexOf(f)));
+    });
+  });
+
+  bPrev.addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
+  bNext.addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+  bX.addEventListener('click', function (e) { e.stopPropagation(); closeByUser(); });
+  big.addEventListener('click', function (e) { e.stopPropagation(); });
+  cap.addEventListener('click', function (e) { e.stopPropagation(); });
+  lb.addEventListener('click', closeByUser);
+
+  window.addEventListener('popstate', function () {
+    if (lb.classList.contains('on')) { pushed = false; closeNow(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeByUser(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  });
+
+  /* 모바일 — 좌우로 쓸어 넘기기 */
+  var tx = 0, ty = 0;
+  lb.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+</script>
+
+</body>
+</html>
