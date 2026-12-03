@@ -159,8 +159,13 @@ h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:-.02em;text-wrap:balan
 .empty{margin-top:40px;text-align:center;color:var(--muted)}
 .confirm{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--no)}
 .totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);background:var(--surface);border-radius:999px;width:42px;height:42px;cursor:pointer;font-size:16px;color:var(--muted)}
-#ckRow .chip{font-size:12.5px;padding:3px 9px}
-#ckRow .more{font-size:12px}
+#ckBody{display:grid;gap:8px;max-height:min(42vh,360px);overflow-y:auto;overscroll-behavior:contain;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--surface)}
+#ckBody[hidden]{display:none}
+#ckBody .grp{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#ckBody .gl{flex:0 0 100%;font-size:12px;font-weight:700;color:var(--accent);font-family:var(--f-mono);letter-spacing:.04em}
+#ckBody .chip{font-size:12.5px;padding:3px 9px}
+#ckToggle[aria-expanded="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.cknote{font-size:12px;color:var(--muted)}
 .wchip .c.x{color:var(--no)}
 .chip[aria-pressed="true"] .c.x{color:inherit}
 .was{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--no-soft);color:var(--no)}
@@ -178,7 +183,7 @@ h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:-.02em;text-wrap:balan
   <header class="top">
     <div class="eyebrow"><a href="../../courses/nlp-week14.html" style="color:inherit">← 자연어처리 14주차</a> · 기말고사 대비</div>
     <h1>9–14주차 문제 은행 600제</h1>
-    <p class="lede">중간고사 이후 9~14주차의 Claude 버전 100문제를 한곳에 모았습니다. 주차를 골라 보거나 여러 주차를 섞어 풀 수 있고, 주차 하나를 고르면 그 주의 <b>개념 슬라이서</b>가 열립니다. 주차별 Claude 버전에서 풀어 둔 <b>답안 · 북마크 · 틀린 문제 기록</b>을 그대로 이어받았습니다.</p>
+    <p class="lede">중간고사 이후 9~14주차의 Claude 버전 100문제를 한곳에 모았습니다. 주차를 골라 보거나 여러 주차를 섞어 풀 수 있고, <b>개념 슬라이서</b>를 펼치면 고른 주차의 개념별로 문제를 추려 볼 수 있습니다. 주차별 Claude 버전에서 풀어 둔 <b>답안 · 북마크 · 틀린 문제 기록</b>을 그대로 이어받았습니다.</p>
     <div class="sync" id="sync"><i></i><span>기록 저장소 연결 중…</span></div>
   </header>
 
@@ -191,7 +196,12 @@ h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:-.02em;text-wrap:balan
     <div class="mini" id="mini"><span id="miniTxt"></span><button class="tool" id="expand" aria-label="필터 펼치기">필터 ▾</button></div>
     <div class="rows">
       <div class="row" id="weekRow"><span class="lbl">주차</span></div>
-      <div class="row" id="ckRow" hidden><span class="lbl">개념</span></div>
+      <div class="row" id="ckRow"><span class="lbl">개념</span>
+        <button class="tool" id="ckToggle" aria-expanded="false" aria-controls="ckBody">개념 슬라이서 펼치기 ▾</button>
+        <button class="tool" id="ckClear" hidden>선택 해제</button>
+        <span class="cknote" id="ckNote"></span>
+      </div>
+      <div id="ckBody" hidden></div>
       <div class="row" id="lvRow"><span class="lbl">난이도</span></div>
       <div class="row">
         <span class="lbl">보기</span>
@@ -199,7 +209,6 @@ h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:-.02em;text-wrap:balan
         <button class="tool t-no" id="fWrong" aria-pressed="false" title="지금 오답이거나, 한 번이라도 틀렸던 문제">틀린 문제</button>
         <button class="tool" id="fTodo" aria-pressed="false">안 푼 문제만</button>
         <button class="tool" id="fReveal" aria-pressed="false">정답 모두 보기</button>
-        <input class="search" id="q" type="search" placeholder="문제·보기 검색" aria-label="문제 검색">
       </div>
       <div class="status" id="status"></div>
       <button class="tool fold" id="collapse" aria-label="필터 접기" hidden>필터 접기 ▴</button>
@@ -229,7 +238,7 @@ const qkey = q => q.w + "-" + q.id;
 const cxOf = q => (DATA.cx[q.w]||{})[q.c];
 
 // ans: 문제 → 고른 보기, bm: 북마크, wr: 한 번이라도 틀린 문제(다시 풀어 맞혀도 남는 오답 기록)
-const st = { weeks:new Set(), lv:new Set(), ck:new Set(), bmOnly:false, wrong:false, todo:false, reveal:false, text:"", ans:{}, bm:{}, wr:{}, memos:[], imp:{}, view:"quiz" };
+const st = { weeks:new Set(), lv:new Set(), ck:new Set(), bmOnly:false, wrong:false, todo:false, reveal:false, ans:{}, bm:{}, wr:{}, memos:[], imp:{}, view:"quiz" };
 
 /* ---------- storage: this browser (cache) + account store (all devices) ---------- */
 try{
@@ -338,35 +347,38 @@ function chip(label, count, pressed, onclick, extra){
   b.append(label); if(count!=null){ const c=el("span","c",count); b.append(c); }
   b.setAttribute("aria-pressed", pressed); b.onclick = onclick; return b;
 }
-let ckAll = false;
+let ckOpen = false;   // 개념 슬라이서 펼침 (열 때마다 접힌 상태로 시작)
+function keepScroll(fn){ const b=$("#ckBody"), t=b.scrollTop; fn(); b.scrollTop=t; }
 function renderChips(){
   const wr = $("#weekRow"); wr.querySelectorAll(".chip").forEach(c=>c.remove());
-  wr.append(chip("전체", DATA.qs.length, st.weeks.size===0, ()=>{ st.weeks.clear(); st.ck.clear(); update(); }));
+  wr.append(chip("전체", DATA.qs.length, st.weeks.size===0, ()=>{ st.weeks.clear(); update(); }));
   DATA.weeks.forEach(w=>{
-    const b = chip(w.w+"주차", null, st.weeks.has(w.w), ()=>{ toggle(st.weeks,w.w); st.ck.clear(); ckAll=false; update(); }, "wchip");
+    const b = chip(w.w+"주차", null, st.weeks.has(w.w), ()=>{ toggle(st.weeks,w.w); pruneCk(); update(); }, "wchip");
     const nx = DATA.qs.filter(q=>q.w===w.w && isWrong(q)).length;
     if (nx){ const c = el("span","c x","✕"+nx); c.title = "틀린 문제 "+nx; b.append(c); }
     b.title = w.t;
     wr.append(b);
   });
   const base = DATA.qs.filter(q => st.weeks.size===0 || st.weeks.has(q.w));
-  // 개념 슬라이서: 주차를 하나만 골랐을 때 그 주의 개념 칩
-  const cr = $("#ckRow"); cr.querySelectorAll(".chip,.more").forEach(c=>c.remove());
-  const one = st.weeks.size===1 ? [...st.weeks][0] : null;
-  cr.hidden = one==null;
-  if (one!=null){
-    const cx = DATA.cx[one] || {};
-    cr.append(chip("전체 개념", null, st.ck.size===0, ()=>{ st.ck.clear(); update(); }));
-    const keys = Object.keys(cx), LIM = 14;
-    const shown = (ckAll || keys.length<=LIM) ? keys : keys.filter((k,i)=>i<LIM || st.ck.has(one+":"+k));
-    shown.forEach(k=>{
-      const n = base.filter(q=>q.c===k).length;
-      cr.append(chip(cx[k].t, n, st.ck.has(one+":"+k), ()=>{ toggle(st.ck, one+":"+k); update(); }));
+  // 개념 슬라이서: 고른 주차(없으면 전체)의 개념 칩. 기본은 접힘
+  const tg = $("#ckToggle");
+  tg.setAttribute("aria-expanded", ckOpen);
+  tg.textContent = (ckOpen ? "개념 슬라이서 접기 ▴" : "개념 슬라이서 펼치기 ▾");
+  $("#ckClear").hidden = st.ck.size===0;
+  $("#ckNote").textContent = st.ck.size ? "개념 "+st.ck.size+"개 선택 — 그 개념의 문제만 보입니다" : (ckOpen ? "" : "개념을 고르면 그 개념의 문제만 풉니다");
+  const body = $("#ckBody"); body.hidden = !ckOpen; body.innerHTML = "";
+  if (ckOpen){
+    const ws = DATA.weeks.filter(w=>st.weeks.size===0 || st.weeks.has(w.w));
+    ws.forEach(w=>{
+      const g = el("div","grp");
+      if (ws.length>1) g.append(el("span","gl", w.w+"주차 · "+w.t));
+      const cx = DATA.cx[w.w] || {};
+      Object.keys(cx).forEach(k=>{
+        const n = DATA.qs.filter(q=>q.w===w.w && q.c===k).length;
+        g.append(chip(cx[k].t, n, st.ck.has(w.w+":"+k), ()=>{ toggle(st.ck, w.w+":"+k); keepScroll(update); }));
+      });
+      body.append(g);
     });
-    if (keys.length>LIM){
-      const m = el("button","tool more", ckAll ? "접기 ▴" : "개념 "+(keys.length-shown.length)+"개 더 ▾");
-      m.onclick = ()=>{ ckAll=!ckAll; renderChips(); }; cr.append(m);
-    }
   }
   const lr = $("#lvRow"); lr.querySelectorAll(".chip").forEach(c=>c.remove());
   lr.append(chip("전체", base.length, st.lv.size===0, ()=>{ st.lv.clear(); update(); }));
@@ -379,11 +391,11 @@ function renderChips(){
   [["#fBm","bmOnly"],["#fWrong","wrong"],["#fTodo","todo"],["#fReveal","reveal"]]
     .forEach(([id,k])=>$(id).setAttribute("aria-pressed", st[k]));
 }
+function pruneCk(){ if (st.weeks.size) [...st.ck].forEach(x=>{ if (!st.weeks.has(+x.split(":")[0])) st.ck.delete(x); }); }
 function toggle(set,v){ set.has(v) ? set.delete(v) : set.add(v); }
 
 /* ---------- filtering ---------- */
 function visible(){
-  const t = st.text.trim().toLowerCase();
   return DATA.qs.filter(q=>{
     if (st.weeks.size && !st.weeks.has(q.w)) return false;
     if (st.ck.size && !st.ck.has(q.w+":"+q.c)) return false;
@@ -392,10 +404,6 @@ function visible(){
     const a = st.ans[qkey(q)];
     if (st.wrong && !isWrong(q)) return false;
     if (st.todo && a!=null) return false;
-    if (t){
-      const cx = cxOf(q);
-      if (!(q.q+" "+q.o.join(" ")+" "+q.e+" "+(cx?cx.t:"")).toLowerCase().includes(t)) return false;
-    }
     return true;
   });
 }
@@ -636,7 +644,7 @@ function renderMemos(){
 function gotoQ(q){
   backTo = {y:0, key:qkey(q)};
   if (!document.getElementById("q"+qkey(q))){   // 지금 필터에 안 보이는 문제면 필터를 풀어서 보여 줌
-    st.weeks.clear(); st.lv.clear(); st.ck.clear(); st.bmOnly=st.wrong=st.todo=false; st.text=""; $("#q").value=""; update();
+    st.weeks.clear(); st.lv.clear(); st.ck.clear(); st.bmOnly=st.wrong=st.todo=false; update();
   }
   if (history.state && history.state.memo){ try{ history.back(); return; }catch(e){} }
   backToQuiz();
@@ -650,7 +658,8 @@ $("#fBm").onclick=()=>{ st.bmOnly=!st.bmOnly; update(); };
 $("#fWrong").onclick=()=>{ st.wrong=!st.wrong; if(st.wrong) st.todo=false; update(); };
 $("#fTodo").onclick=()=>{ st.todo=!st.todo; if(st.todo) st.wrong=false; update(); };
 $("#fReveal").onclick=()=>{ st.reveal=!st.reveal; update(); };
-let tm; $("#q").oninput=e=>{ clearTimeout(tm); tm=setTimeout(()=>{ st.text=e.target.value; update(); },180); };
+$("#ckToggle").onclick=()=>{ ckOpen=!ckOpen; renderChips(); };
+$("#ckClear").onclick=()=>{ st.ck.clear(); update(); };
 $("#totop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 
 update();
