@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>자연어처리 | 15주차 기말고사 서술형 예상문제 (9~14주차)</title>
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0c1a3a">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef; --surface:#fff; --border:#e2ddd6;
+  --ink:#1a1a2e; --muted:#6b7280;
+  --accent:#1b3f8b; --accent-light:#eef2fb;
+  --red:#b91c1c; --gold:#7c5c1e; --lime:#c9f24b; --green:#166534;
+  --radius:10px; --max:820px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans KR',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+.tab-bar{
+  background:var(--ink);padding:0 16px;overflow-x:auto;white-space:nowrap;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-bar a{
+  display:inline-block;color:rgba(255,255,255,.55);text-decoration:none;
+  font-size:13px;font-weight:500;padding:13px 12px;
+  border-bottom:2.5px solid transparent;transition:.15s;
+}
+.tab-bar a:hover,.tab-bar a.active{color:#fff;border-color:#7eb3ff}
+.wrap{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
+.backlink{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;
+  color:var(--accent);text-decoration:none;margin-bottom:14px;
+  border:1px solid var(--border);background:var(--surface);
+  padding:6px 12px;border-radius:999px;
+}
+.backlink:hover{background:var(--accent-light)}
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#122250,#24407f);
+  color:#fff;border-radius:14px;padding:22px 22px 20px;margin-bottom:26px;
+  box-shadow:0 8px 24px rgba(18,34,80,.16);
+}
+.hero .kicker{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.hero h1{font-size:clamp(20px,5vw,27px);font-weight:700;line-height:1.25;margin:6px 0 4px}
+.hero p{font-size:13px;color:#c9d3ee;line-height:1.6}
+.hero .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hero .chip{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  color:#eef2ff;font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:999px;
+}
+/* section */
+.sec{margin-bottom:44px}
+.sec-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:11px;margin-bottom:18px}
+.sec-badge{background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:4px;white-space:nowrap}
+.sec-title{font-size:clamp(16px,3.5vw,20px);font-weight:700;line-height:1.2}
+.sec-title small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
+.sub-title{font-size:14px;font-weight:700;margin:22px 0 10px;padding-left:10px;border-left:3px solid var(--accent)}
+/* boxes */
+.note-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.8;color:#2d3748}
+.note-box + .note-box{margin-top:10px}
+.note-box b{color:var(--ink)}
+.tip{background:#fffbeb;border:1px solid #f59e0b;border-radius:var(--radius);padding:12px 15px;font-size:13px;color:#78350f;line-height:1.75;margin:12px 0}
+.tip b{color:#92400e}
+.warn{background:#fef2f2;border:1px solid #ef4444;border-radius:var(--radius);padding:12px 15px;font-size:13px;color:#7f1d1d;line-height:1.75;margin:12px 0}
+.warn b{color:#b91c1c}
+.good{background:#f0fdf4;border:1px solid #22c55e;border-radius:var(--radius);padding:12px 15px;font-size:13px;color:#14532d;line-height:1.75;margin:12px 0}
+.good b{color:var(--green)}
+/* lists */
+.ul{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.ul li{font-size:13px;color:#4b5563;line-height:1.7;padding-left:13px;position:relative}
+.ul li::before{content:'';position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.6}
+.ul li b{color:var(--ink)}
+/* info rows */
+.info{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;background:var(--surface)}
+.info-row{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-key{background:#f8f7f4;padding:11px 14px;font-size:12.5px;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;line-height:1.35}
+.info-val{padding:11px 14px;font-size:13px;color:#374151;line-height:1.65}
+@media(max-width:440px){
+  .info-row{grid-template-columns:1fr}
+  .info-key{border-right:none;border-bottom:1px solid var(--border);background:var(--accent-light)}
+}
+/* concept cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.card2{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--radius);padding:13px 15px}
+.card2 h4{font-size:13.5px;font-weight:700;margin-bottom:5px}
+.card2 h4 em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500;display:block;margin-top:1px}
+.card2 p{font-size:12.5px;color:#4b5563;line-height:1.7}
+/* nesting diagram */
+.nest{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:12px 0}
+.nest-l{border:2px solid var(--accent);border-radius:10px;padding:12px 12px 12px;position:relative}
+.nest-l + .nest-l{margin-top:0}
+.nest-l > b{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.nest-l.l2{border-color:#4a72c9}
+.nest-l.l2 > b{color:#4a72c9}
+.nest-l.l3{border-color:#7c9fe0}
+.nest-l.l3 > b{color:#5b81cc}
+.nest-l.l4{border-color:var(--red);background:#fdf3f3}
+.nest-l.l4 > b{color:var(--red)}
+.nest-l.l4 p{font-size:12px;color:#7f1d1d;line-height:1.6}
+/* pipeline */
+.flow{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.fl{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 15px}
+.fl-n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fl h4{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.fl p{font-size:12.5px;color:#4b5563;line-height:1.7}
+@media(max-width:560px){.fl{grid-template-columns:1fr;gap:4px}}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:0;margin:12px 0}
+.tlx{display:grid;grid-template-columns:70px 1fr;gap:0}
+.tl-era{
+  position:relative;padding:14px 12px 14px 0;text-align:right;
+  border-right:2px solid var(--border);
+}
+.tl-era b{font-size:13px;font-weight:700;color:var(--accent);line-height:1.2;display:block}
+.tl-era::after{
+  content:'';position:absolute;right:-6px;top:19px;width:10px;height:10px;
+  border-radius:50%;background:var(--accent);border:2px solid var(--bg);
+}
+.tlx.cold .tl-era b{color:#64748b}
+.tlx.cold .tl-era::after{background:#94a3b8}
+.tl-body{padding:12px 0 14px 16px}
+.tl-body h4{font-size:13.5px;font-weight:700;line-height:1.4}
+.tl-who{font-size:11.5px;color:var(--muted);margin-top:2px}
+@media(max-width:440px){
+  .tlx{grid-template-columns:56px 1fr}
+  .tl-era b{font-size:11.5px}
+}
+/* table */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:12.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+th{background:#f8f7f4;font-weight:700;font-size:12px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td:first-child,th:first-child{font-weight:700;white-space:nowrap;background:#fcfbf9}
+/* links */
+a.ext{color:var(--accent);font-weight:500;text-decoration:none;border-bottom:1px solid rgba(27,63,139,.3)}
+a.ext:hover{border-bottom-color:var(--accent)}
+.link-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.link-list a{
+  display:block;background:var(--surface);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  padding:10px 14px;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;line-height:1.5;
+}
+.link-list a:hover{background:var(--accent-light)}
+.link-list a small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
+.docs{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.doc{
+  display:grid;grid-template-columns:44px 1fr auto;gap:13px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);
+  border-radius:0 var(--radius) var(--radius) 0;padding:13px 15px;
+}
+.doc-ico{
+  width:44px;height:52px;border-radius:5px;background:#fdecec;border:1px solid #f3c7c7;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:9px;font-weight:700;color:var(--red);letter-spacing:.04em;
+}
+.doc-ico span{font-size:16px;line-height:1}
+.doc-main{min-width:0}
+.doc-main a.doc-open{
+  display:block;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.45;
+}
+.doc-main a.doc-open:hover{color:var(--accent);text-decoration:underline}
+.doc-main p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.doc-dl{
+  display:inline-flex;align-items:center;gap:5px;background:var(--accent);color:#fff;
+  font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:8px;text-decoration:none;white-space:nowrap;
+}
+.doc-dl:hover{background:#16336f}
+@media(max-width:480px){
+  .doc{grid-template-columns:44px 1fr;row-gap:10px}
+  .doc-dl{grid-column:1 / -1;justify-content:center}
+}
+.src{font-size:11.5px;color:var(--muted);text-align:center;margin-top:36px;line-height:1.7}
+.top-btn{position:fixed;bottom:24px;right:20px;background:var(--ink);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s}
+.top-btn:hover{transform:translateY(-3px)}
+
+/* 주차 내비 */
+.weeknav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.weeknav a,.weeknav span{
+  font-size:12.5px;font-weight:700;text-decoration:none;border-radius:999px;
+  padding:6px 13px;border:1px solid var(--border);background:var(--surface);color:var(--accent);
+}
+.weeknav a:hover{background:var(--accent-light)}
+.weeknav .cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.weeknav .plan{color:var(--muted)}
+
+/* ===== 필기 표기 ===== */
+.hw{color:#b45309;font-weight:700;background:#fff7ed;border-radius:3px;padding:0 3px}
+.legend{
+  display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center;
+  background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);
+  padding:13px 15px;margin:0 0 24px;font-size:12px;color:var(--muted);line-height:1.6;
+}
+.legend i{font-style:normal;display:flex;align-items:center;gap:7px}
+.legend .legend-t{flex:0 0 100%;font-size:12.5px;font-weight:700;color:var(--ink)}
+.legend .legend-t2{flex:0 0 100%;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--border);padding-top:10px;margin-top:1px}
+
+/* ===== 주차 내비 ===== */
+.weeknav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.weeknav a,.weeknav span{
+  font-size:12.5px;font-weight:700;text-decoration:none;border-radius:999px;
+  padding:6px 13px;border:1px solid var(--border);background:var(--surface);color:var(--accent);
+}
+.weeknav a:hover{background:var(--accent-light)}
+.weeknav .cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.weeknav .plan{color:var(--muted)}
+
+/* ===== 자료별 구분 ===== */
+.matbar{
+  background:linear-gradient(135deg,#122250,#24407f);color:#fff;border-radius:14px;
+  padding:16px 18px;margin:34px 0 18px;box-shadow:0 6px 18px rgba(18,34,80,.15);
+}
+.matbar .tagline{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.matbar h2{font-size:clamp(16px,3.6vw,20px);font-weight:700;line-height:1.3;margin:5px 0 4px}
+.matbar p{font-size:12.5px;color:#c9d3ee;line-height:1.65}
+.matbar .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.matbar .acts a{
+  font-size:12px;font-weight:700;text-decoration:none;border-radius:8px;padding:6px 12px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;
+}
+.matbar .acts a.primary{background:var(--lime);border-color:var(--lime);color:#16233f}
+.partbar{
+  display:flex;align-items:center;gap:10px;margin:26px 0 14px;
+  font-size:13px;font-weight:700;color:var(--accent);
+}
+.partbar::after{content:'';flex:1;height:1px;background:var(--border)}
+.partbar b{background:var(--accent-light);border:1px solid #c4d2ee;border-radius:999px;padding:4px 11px;font-size:11.5px}
+
+/* ===== 한눈에 보기 ===== */
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:10px}
+.mapgrid a{
+  display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:9px;padding:10px 13px;transition:.15s;
+}
+.mapgrid a:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(18,34,80,.1)}
+.mapgrid b{display:block;font-size:12.5px;color:var(--ink)}
+.mapgrid span{font-size:11.5px;color:var(--muted);line-height:1.55}
+
+/* ===== 개념 하이라이트 + 툴팁 ===== */
+.term{
+  color:var(--accent);font-weight:700;cursor:help;
+  background:#eef6ff;border-bottom:2px dotted var(--accent);
+  border-radius:3px;padding:0 2px;
+}
+.term:hover,.term.on{background:#dce9fb}
+#tipbox{
+  position:fixed;z-index:999;max-width:min(330px,90vw);
+  background:#16233f;color:#f2f5fb;font-size:12.5px;font-weight:400;line-height:1.7;
+  padding:11px 13px;border-radius:10px;box-shadow:0 10px 26px rgba(12,26,58,.34);
+  opacity:0;visibility:hidden;transition:opacity .13s;pointer-events:none;
+  left:0;top:0;
+}
+#tipbox.on{opacity:1;visibility:visible}
+
+/* ===== 행렬 ===== */
+.mtx{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin:0 2px}
+.mtx .br{display:inline-block;width:7px;align-self:stretch;border:2px solid var(--ink);border-right:none;border-radius:3px 0 0 3px}
+.mtx .br.r{border:2px solid var(--ink);border-left:none;border-radius:0 3px 3px 0}
+.mtx .cells{display:grid;gap:2px 12px;padding:5px 2px;font-size:12.5px;text-align:center}
+.mtx .cells span{min-width:26px;line-height:1.5}
+.eq{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 14px;margin:10px 0;
+}
+.eq .op{font-size:14px;font-weight:700;color:var(--muted)}
+/* ===== 변환 카드 ===== */
+.xf{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.xf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:4px}
+.xf-head h4{font-size:14.5px;font-weight:700}
+.xf-head .en{font-size:11.5px;color:var(--muted)}
+.xf-dof{margin-left:auto;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.xf p{font-size:13px;color:#4b5563;line-height:1.78}
+.xf-keep{font-size:12.5px;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:7px 11px;margin-top:9px;line-height:1.65}
+.xf-sol{font-size:12.5px;color:#1b3f8b;background:#eef6ff;border:1px solid #c4d2ee;border-radius:8px;padding:7px 11px;margin-top:9px;line-height:1.7}
+
+/* 코드 블록 */
+pre.code{
+  background:#16233f;color:#e7edf9;border-radius:10px;padding:13px 15px;margin:10px 0;
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;font-size:12.5px;line-height:1.75;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:pre;
+}
+pre.code .cm{color:#8fa8d8}
+pre.code .st{color:#c9f24b}
+pre.code .fn{color:#7ec8ff}
+code{background:#eef2fb;border:1px solid #dbe3f5;border-radius:4px;padding:1px 5px;font-size:12.5px;
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;color:#1b3f8b;word-break:break-all}
+/* 교안 캡처 */
+.fig{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px}
+.fig img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.fig figcaption{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px;text-align:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.figs .fig{margin:0}
+/* 함수 카드 */
+.fnc{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);
+  border-radius:var(--radius);padding:13px 15px;margin:11px 0}
+.fnc h4{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.fnc .sig{
+  font-family:'Consolas','D2Coding',ui-monospace,monospace;font-size:12.5px;color:#1b3f8b;
+  background:#eef2fb;border:1px solid #dbe3f5;border-radius:6px;padding:7px 10px;margin:7px 0 9px;
+  overflow-x:auto;white-space:pre;
+}
+.fnc dl{display:grid;grid-template-columns:minmax(88px,auto) 1fr;gap:5px 12px;font-size:12.5px;line-height:1.65}
+.fnc dt{font-weight:700;color:var(--ink)}
+.fnc dd{color:#4b5563}
+@media(max-width:440px){.fnc dl{grid-template-columns:1fr;gap:2px}.fnc dd{margin-bottom:6px}}
+
+/* 수식 카드 · 풀이 예제 (기계학습특론 페이지와 같은 규칙) */
+.fx{background:#f8faff;border:1px solid #cfdcf5;border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:12px 15px;margin:10px 0}
+.fx-lab{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.fx-note{font-size:12px;color:#4b5563;line-height:1.7;margin-top:7px}
+.fx-note b{color:var(--ink)}
+.tex-d{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:9px 2px 5px;text-align:center}
+.tex-d .katex{font-size:1.08em}
+.ex{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;margin:10px 0}
+.ex-q{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.65;background:#f1f0ec;border-radius:7px;padding:9px 12px;margin-bottom:4px}
+.ex-q em{font-style:normal;color:var(--red);font-size:11px;font-weight:700;display:block;margin-bottom:3px}
+.step{display:grid;grid-template-columns:minmax(20px,auto) 1fr;gap:9px;align-items:baseline;font-size:12.5px;color:#4b5563;line-height:1.75;padding:5px 0}
+.step i{font-style:normal;font-weight:700;color:var(--accent);font-size:11.5px}
+.ex-ans{margin-top:8px;background:#f0fdf4;border:1px solid #22c55e;border-radius:8px;padding:9px 12px;font-size:12.5px;color:#14532d;line-height:1.7}
+.ex-ans b{color:var(--green)}
+.figs > .note-box{margin:0}
+/* 편집 거리 DP 표 */
+.lev table{min-width:0;width:auto;margin:0 auto;font-family:'Consolas','D2Coding',ui-monospace,monospace}
+.lev th,.lev td{text-align:center;padding:6px 10px;white-space:nowrap}
+.lev td.on{background:#fde68a;font-weight:700;color:#7c2d12}
+
+/* ===== 출처 뱃지 ===== */
+.bdg{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.bdg-gyo{background:#eef2fb;color:#1b3f8b;border:1px solid #c4d2ee}
+.bdg-flip{background:#fff7ed;color:#b45309;border:1px solid #f0c48a}
+.bdg-live{background:#fdf0f5;color:#9d174d;border:1px solid #f3bcd2}
+.bdg-plus{background:#f0fdfa;color:#0f766e;border:1px solid #99e0d6}
+.bdg-pres{background:#f5f0fd;color:#6d28d9;border:1px solid #d6c7f5}
+
+/* ===== 개념 카드 ===== */
+.pt{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px;margin:11px 0}
+.pt-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.45;margin-bottom:7px}
+.pt > p{font-size:13.5px;color:#3f4854;line-height:1.85}
+.pt > p + p{margin-top:9px}
+.pt > p b{color:var(--ink)}
+.pt.gyo{border-left-color:#1b3f8b}
+.pt.flip{border-left-color:#b45309}
+.pt.live{border-left-color:#9d174d}
+.pt.plus{border-left-color:#0f766e}
+.pt.pres{border-left-color:#6d28d9}
+.deep{background:#f5f3ff;border:1px solid #c4b5fd;border-left:4px solid #7c3aed;border-radius:0 var(--radius) var(--radius) 0;padding:11px 14px;margin:12px 0;font-size:13px;color:#3f4854;line-height:1.8}
+.deep b:first-child{color:#6d28d9}
+.pit{background:#fff7ed;border:1px solid #f0c48a;border-left:4px solid #ea580c;border-radius:0 var(--radius) var(--radius) 0;padding:11px 14px;margin:12px 0}
+.pit p{font-size:13px;color:#3f4854;line-height:1.8}
+.pit p + p{margin-top:7px}
+.pit .pit-h{font-size:12.5px;font-weight:800;color:#c2410c;margin-bottom:3px}
+.pt .sub-title{margin:18px 0 8px}
+.hi{background:linear-gradient(transparent 58%,#ffe9a8 58%);font-weight:700;color:var(--ink);padding:0 1px}
+.pt pre.code{margin:9px 0}
+
+/* 커널(마스크) 격자 */
+.kmat{display:inline-grid;grid-template-columns:repeat(3,26px);border:1.5px solid #1f2937;border-radius:3px;overflow:hidden;background:#fff;font:700 12px/24px Consolas,'D2Coding',ui-monospace,monospace;text-align:center;vertical-align:middle}
+.kmat.k2{grid-template-columns:repeat(2,26px)}
+.kmat.k1{grid-template-columns:26px}
+.kmat span{border:1px solid #d6dbe3;height:24px}
+.kmat .p{background:#dbeafe;color:#1e3a8a}
+.kmat .n{background:#fee2e2;color:#991b1b}
+.kmat .z{color:#9ca3af}
+.kmat.hl{box-shadow:0 0 0 3px #f59e0b}
+.kpair{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.kbox{display:inline-flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);line-height:1.4}
+.kbox b{font-size:11.5px;color:var(--ink)}
+.kbox em{font-style:normal;font-weight:700;color:#4b5563}
+.kbox.win em{color:#b45309}
+.ktbl td{vertical-align:middle}
+.ktbl td .kpair{justify-content:flex-start}
+.cmp{display:grid;grid-template-columns:repeat(3,auto);gap:12px 16px;justify-content:center;align-items:center;margin:12px 0}
+.cmp .mid{display:flex;align-items:center;justify-content:center}
+.dia{display:block;width:100%;max-width:580px;height:auto;margin:10px auto 4px;background:#fff;border:1px solid var(--border);border-radius:8px}
+.dia-cap{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:8px}
+.patch{display:inline-grid;grid-template-columns:repeat(3,30px);border:1.5px solid #1f2937;font:700 11px/30px Consolas,monospace;text-align:center}
+.patch span{height:30px}
+.chain{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.chain span{min-width:44px;text-align:center;border-radius:6px;padding:4px 2px;font:700 12px/1.3 Consolas,monospace}
+.chain small{display:block;font:600 10px/1.3 'Pretendard',sans-serif}
+.chain .s{background:#1f2937;color:#fff}
+.chain .wk{background:#dcfce7;color:#14532d;border:1px solid #22c55e}
+.chain .wd{background:#fee2e2;color:#991b1b;border:1px dashed #ef4444}
+.pt-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:10px 0}
+.pt-figs .sld{margin:0}
+table.acc{min-width:0}
+.acc td,.acc th{text-align:center;font-family:Consolas,monospace;padding:6px 6px;white-space:nowrap}
+.acc td.h1{background:#fef3c7}
+.acc td.h3{background:#b45309;color:#fff;font-weight:800}
+.chain .d{background:#f3f4f6;color:#9ca3af;border:1px dashed #d1d5db}
+
+/* 본문 속 짧은 보충 설명 상자 */
+.qa{background:#f0fdfa;border:1px solid #99e0d6;border-left:4px solid #0f766e;
+  border-radius:0 var(--radius) var(--radius) 0;padding:12px 15px;margin:11px 0;
+  font-size:13px;line-height:1.85;color:#134e4a}
+.qa::before{content:'보충설명';display:table;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  padding:3px 9px;border-radius:999px;margin-bottom:7px;background:#e3f7f3;color:#0f766e;border:1px solid #99e0d6}
+.qa b{color:#0f3d3a}
+.qa .ul li{color:#134e4a}
+.qa .ul li::before{background:#0f766e;opacity:.8}
+
+/* ===== 슬라이드 모아보기 ===== */
+.deck{background:#efeeea;border:1px solid var(--border);border-radius:var(--radius);padding:12px 12px 14px;margin-bottom:20px}
+.deck-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.deck-h span{font-size:11px;font-weight:400;color:var(--muted)}
+.deck-t{font-size:12px;font-weight:700;color:var(--accent);margin:13px 0 7px;padding-left:8px;border-left:3px solid var(--accent)}
+.deck-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.sld{background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;margin:0;cursor:zoom-in;transition:box-shadow .15s,transform .15s}
+.sld:hover{box-shadow:0 6px 16px rgba(18,34,80,.13);transform:translateY(-2px)}
+.sld img{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
+.sld figcaption{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px;text-align:center}
+.sld figcaption b{color:var(--accent)}
+
+/* ===== 한 줄 요약 ===== */
+.oneline{background:#16233f;color:#e7edf9;border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+.oneline > p{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--lime)}
+.oneline .ul li{color:#c5d0e8;font-size:13px}
+.oneline .ul li b{color:#fff}
+.oneline .ul li::before{background:var(--lime);opacity:.9}
+
+/* ===== 슬라이드 확대 보기 ===== */
+#lb{position:fixed;inset:0;background:rgba(9,15,31,.94);display:none;align-items:center;justify-content:center;
+  z-index:400;padding:52px 60px 64px;cursor:zoom-out;-webkit-user-select:none;user-select:none}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45);cursor:default}
+#lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#d9e1f3;font-size:12.5px;line-height:1.6;padding:0 20px;cursor:default}
+#lb .cap b{color:#fff}
+#lb .cap .num{display:block;font-size:11px;color:#9fb0d4;margin-top:4px;letter-spacing:.04em}
+#lb button{
+  position:absolute;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;
+  border-radius:50%;width:44px;height:44px;font-size:20px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .15s;
+  font-family:inherit;padding:0;
+}
+#lb button:hover{background:rgba(255,255,255,.22)}
+#lb button:disabled{opacity:.25;cursor:default}
+#lb .prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb .next{right:12px;top:50%;transform:translateY(-50%)}
+#lb .x{right:12px;top:12px;width:38px;height:38px;font-size:17px}
+@media(max-width:560px){
+  #lb{padding:48px 10px 92px}
+  #lb .prev{left:50%;top:auto;bottom:16px;transform:translateX(-64px)}
+  #lb .next{right:50%;top:auto;bottom:16px;transform:translateX(64px)}
+  #lb .cap{bottom:70px}
+}
+
+.kg{display:block;width:108px;height:42px;margin:0 auto}
+.svg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svg-scroll svg{display:block;width:100%;min-width:640px;height:auto;font-family:'Noto Sans KR',system-ui,sans-serif}
+
+/* ===== 8주차 서술형 자료집 ===== */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 26px}
+.ctrl button{font:700 12.5px/1 'Noto Sans KR',system-ui,sans-serif;border:1px solid var(--border);background:var(--surface);color:var(--accent);padding:9px 14px;border-radius:999px;cursor:pointer}
+.ctrl button:hover{background:var(--accent-light)}
+.q{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--ink);border-radius:var(--radius);padding:15px 16px 13px;margin:16px 0}
+.q-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.q-no{display:inline-block;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:4px 9px;border-radius:6px;line-height:1.3}
+.q-star{color:#d97706;font-size:12.5px;letter-spacing:1px;font-weight:700}
+.q-wk{font-size:11.5px;font-weight:700;color:#6d28d9;background:#f5f0fd;border:1px solid #d6c7f5;border-radius:999px;padding:2px 9px}
+.q-src{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid #c4d2ee;background:var(--accent-light);border-radius:999px;padding:3px 10px}
+.q-src:hover{background:#dce9fb}
+.q-txt{font-size:14.5px;font-weight:700;line-height:1.7;color:var(--ink)}
+.part{background:linear-gradient(transparent 55%,#ffe9a8 55%);padding:0 1px}
+.kw{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 2px;align-items:center}
+.kw b,.kwt{font-size:10.5px;font-weight:800;color:#0f766e;background:#e3f7f3;border:1px solid #99e0d6;border-radius:999px;padding:2px 9px;margin-right:2px}
+.kw span{font-size:11.5px;color:#1b3f8b;background:#eef2fb;border:1px solid #c4d2ee;border-radius:999px;padding:2px 9px;line-height:1.5}
+details.ans{margin-top:11px;border-top:1px dashed var(--border);padding-top:9px}
+details.ans > summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--green);list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:'▸';display:inline-block;transition:transform .15s}
+details.ans[open] > summary::before{transform:rotate(90deg)}
+details.ans:not([open]) > summary::after{content:'— 먼저 써 보고 눌러서 확인';font-weight:500;color:var(--muted);font-size:11.5px}
+.ans p{font-size:13.5px;line-height:1.9;color:#2d3748;margin-top:8px}
+.ans p b{color:var(--ink)}
+.q .deep,.q .pit{margin-bottom:2px}
+@media print{
+  @page{size:A4;margin:13mm 11mm 15mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:13px}
+  .tab-bar,.top-btn,.weeknav,.ctrl,.matbar .acts,.q-src{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero,.matbar,.oneline,.q-no,.sec-badge,.kw span,.kw b,.part,.tip,.pit,.deep,.good,th,td:first-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hero,.matbar{box-shadow:none}
+  .sec.pb{break-before:page}
+  .sec-head,.sub-title,.q-h,.q-txt{break-after:avoid}
+  .kw,.fl,.card2,tr{break-inside:avoid}
+  .ans p{orphans:3;widows:3}
+  details.ans > summary::before{content:''}
+  a{color:inherit}
+}
+
+.mine{display:inline-block;font-size:10.5px;font-weight:800;color:#166534;background:#f0fdf4;border:1px solid #86efac;border-radius:999px;padding:2px 9px}
+.fbar{position:relative;z-index:90;background:var(--bg);border-bottom:1px solid var(--border);padding:9px 0 8px;margin:-6px 0 22px;display:flex;flex-direction:column;gap:6px}
+@media(min-width:720px){.fbar{position:sticky;top:44px}}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flbl{font-size:11.5px;font-weight:800;color:var(--muted);width:40px;flex:none}
+#wkchips{display:contents}
+.chip{font:600 12.5px/1 'Noto Sans KR',system-ui,sans-serif;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip .c{font-size:11px;color:var(--muted);margin-left:4px}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed="true"] .c{color:#dbe6ff}
+.tool{font:600 12px/1 'Noto Sans KR',system-ui,sans-serif;border:1px solid var(--border);background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer}
+.tool:hover{color:var(--ink);border-color:var(--ink)}
+.tool[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-light)}
+#fStar[aria-pressed="true"]{color:#713f12;border-color:#eab308;background:#fef9c3}
+.fstat{font-size:11.5px;color:var(--muted);margin-left:auto}
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin:0}
+.sync i{width:7px;height:7px;border-radius:50%;background:#b6b0a5;flex:none}
+.sync.on i{background:#16a34a}
+.sync.err i{background:#dc2626}
+.sync a{color:var(--accent);font-weight:700;text-decoration:none}
+.sync a:hover{text-decoration:underline}
+.fempty{font-size:12.5px;color:var(--muted);padding:2px 0}
+.bm{margin-left:auto;flex:none;border:1px solid var(--border);background:transparent;border-radius:8px;width:32px;height:28px;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.q-src + .bm{margin-left:0}
+.bm svg{width:15px;height:15px}
+.bm:hover{border-color:var(--accent);color:var(--accent)}
+.bm[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-light)}
+.bm[aria-pressed="true"] svg path{fill:currentColor}
+.q.is-bm{box-shadow:inset 3px 0 0 var(--accent)}
+.sec[hidden],.q[hidden]{display:none!important}
+@media print{.fbar,.bm{display:none!important}}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px}
+.go b{font-size:11.5px;font-weight:800;color:var(--muted);margin-right:3px}
+.go-a{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;background:var(--accent-light);border:1px solid #c4d2ee;border-radius:999px;padding:3px 10px}
+.go-a::after{content:' →';opacity:.6}
+.go-a:hover{background:#dce9fb;border-color:var(--accent)}
+.q{scroll-margin-top:70px}
+@media(min-width:720px){.q{scroll-margin-top:150px}}
+.q.flash{animation:qflash 1.8s ease-out}
+@keyframes qflash{0%,30%{box-shadow:0 0 0 3px #f2b53c}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.q.flash{animation:none;box-shadow:0 0 0 3px #f2b53c}}
+@media print{.go{display:none!important}}
+.star{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:2px 9px 2px 7px;line-height:1.45;white-space:nowrap}
+.q:has(.q-h .star){border-top-color:#f2b53c}
+.cand{margin:9px 0 2px;background:#fafaf7;border:1px dashed #d6d3c9;border-radius:8px;padding:9px 12px}
+.cand b{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:3px}
+.cand ul{list-style:none;display:flex;flex-direction:column;gap:3px}
+.cand li{font-size:12.5px;color:#374151;line-height:1.6;padding-left:12px;position:relative}
+.cand li::before{content:'›';position:absolute;left:1px;color:var(--accent);font-weight:800}
+@media print{.star,.cand{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cand{break-inside:avoid}}
+.ans .lab{display:block;font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:1px}
+.ans p.add{border-left:3px solid #86efac;padding-left:10px;background:#f7fdf9}
+@media print{.mine,.ans p.add{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* 개념 슬라이서 — 고른 개념이 나오는 문항만 */
+.ck-panel{display:flex;flex-direction:column;gap:5px;max-height:34vh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
+.ck-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.ck-row > b{font-size:11px;font-weight:800;color:var(--muted);width:40px;flex:none}
+.ck-row .chip{padding:5px 9px;font-size:12px}
+.ck-row .chip[aria-pressed="true"]{background:#fde047;border-color:#eab308;color:#422006}
+.ck-row .chip[aria-pressed="true"] .c{color:#713f12}
+.ck-sel{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ck-sel .chip{padding:4px 9px;font-size:12px;background:#fde047;border-color:#eab308;color:#422006}
+.ck-sel .chip::after{content:' ✕';font-size:10px;opacity:.7}
+.ck-clear{font-size:11.5px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;padding:2px}
+@media print{.ck-panel,#ck-toggle,.ck-sel{display:none!important}}
+/* 문항별 교안 그림 — 펼치기 · 접기 */
+details.viz{margin-top:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:7px 11px}
+details.viz > summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#6d28d9;list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+details.viz > summary small{font-weight:600;color:var(--muted)}
+details.viz > summary::-webkit-details-marker{display:none}
+details.viz > summary::before{content:'▸';display:inline-block;transition:transform .15s}
+details.viz[open] > summary::before{transform:rotate(90deg)}
+.qf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0 3px}
+.qf-g.one{grid-template-columns:minmax(0,470px)}
+.qf{margin:0}
+.qf img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:zoom-in}
+.qf figcaption{font-size:11.5px;color:#4b5563;line-height:1.55;margin-top:5px}
+.qf figcaption b{color:var(--ink)}
+@media print{details.viz{break-inside:avoid;border:none;padding:0}details.viz > summary{display:none}.qf-g{grid-template-columns:repeat(2,1fr)}.qf-g.one{grid-template-columns:62%}.qf img{cursor:auto}}
+/* ===== 슬라이드 확대 보기 ===== */
+#lb{position:fixed;inset:0;background:rgba(9,15,31,.94);display:none;align-items:center;justify-content:center;
+  z-index:400;padding:52px 60px 64px;cursor:zoom-out;-webkit-user-select:none;user-select:none}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45);cursor:default}
+#lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#d9e1f3;font-size:12.5px;line-height:1.6;padding:0 20px;cursor:default}
+#lb .cap b{color:#fff}
+#lb .cap .num{display:block;font-size:11px;color:#9fb0d4;margin-top:4px;letter-spacing:.04em}
+#lb button{
+  position:absolute;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;
+  border-radius:50%;width:44px;height:44px;font-size:20px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .15s;
+  font-family:inherit;padding:0;
+}
+#lb button:hover{background:rgba(255,255,255,.22)}
+#lb button:disabled{opacity:.25;cursor:default}
+#lb .prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb .next{right:12px;top:50%;transform:translateY(-50%)}
+#lb .x{right:12px;top:12px;width:38px;height:38px;font-size:17px}
+@media(max-width:560px){
+  #lb{padding:48px 10px 92px}
+  #lb .prev{left:50%;top:auto;bottom:16px;transform:translateX(-64px)}
+  #lb .next{right:50%;top:auto;bottom:16px;transform:translateX(64px)}
+  #lb .cap{bottom:70px}
+}
+@media print{#lb{display:none!important}}
+</style>
+</head>
+<body id="top">
+
+<nav class="tab-bar" id="tabbar">
+  <a href="#guide">시험 안내</a>
+  <a href="#w9">9주차 QA · 번역 · 대화</a>
+  <a href="#w10">10주차 토픽 · 감성 · 독해</a>
+  <a href="#w11">11주차 딥러닝 Ⅰ</a>
+  <a href="#w12">12주차 딥러닝 Ⅱ</a>
+  <a href="#w13">13주차 형태소 · 의미 · 개체명</a>
+  <a href="#w14">14주차 딥러닝 QA · 번역 · 생성</a>
+  <a href="#cross">주차를 엮는 문제</a>
+  <a href="#pairs">헷갈리는 짝</a>
+</nav>
+
+<div class="wrap">
+<div class="weeknav">
+  <a href="nlp.html" class="plan">← 강의계획서</a>
+  <a href="nlp-week12.html">12주차 · 딥러닝 Ⅱ — RNN · Seq2Seq · 어텐션</a>
+  <a href="nlp-week13.html">13주차 · 형태소 분석 · 의미 분석 · 개체명 인식</a>
+  <a href="nlp-week14.html">14주차 · 딥러닝 질의 응답 · 번역 · 생성</a>
+  <span class="cur">15주차 · 기말고사 서술형 예상문제</span>
+  <a href="nlp-week08.html">8주차 · 중간 정리</a>
+</div>
+<section class="hero">
+  <p class="kicker">15주차 · 12.7 ~ 12.13 · 기말고사 · 2026-2학기</p>
+  <h1>15. 기말고사 서술형 예상문제 — 9~14주차를 이야기로 이어 쓰기</h1>
+  <p>기말 범위는 <b>중간고사 이후, 9주차 질의응답 · 기계번역 · 대화 시스템부터 14주차 딥러닝 기반 질의 응답 · 번역 · 생성까지</b>다. 후반부는 같은 세 과제(질의응답 · 번역 · 생성)를 <b>규칙 → 통계 → 신경망 → 사전학습 모델</b>로 두 번 훑는 구조라, 주차마다 따로 외우기보다 <b>앞 방법의 한계 → 다음 방법의 해결</b>로 이어 쓰면 답이 길게 나온다. 답은 그대로 옮겨 쓸 수 있는 <b>문단형 서술</b>로 적었고, 굵은 글씨가 채점 키워드다.</p>
+  <div class="chips"><span class="chip">15주차 기말고사</span><span class="chip">범위 9~14주차</span><span class="chip">서술형 40문항</span><span class="chip">★ 중요 20문항</span><span class="chip">600제와 함께</span></div>
+</section>
+
+<div class="fbar" id="fbar">
+  <div class="frow"><span class="flbl">주차</span><span id="wkchips"></span></div>
+  <div class="frow"><span class="flbl">보기</span>
+    <button type="button" class="tool" id="fStar" aria-pressed="false">★ 중요만</button>
+    <button type="button" class="tool" id="fBm" aria-pressed="false">북마크</button>
+    <button type="button" class="tool" id="fold-all">답 접기</button>
+    <button type="button" class="tool" id="open-all">답 펴기</button>
+    <button type="button" class="tool" id="fig-toggle" aria-pressed="true">교안 그림 접기</button>
+    <span class="fstat" id="fstat"></span>
+  </div>
+  <div class="frow"><span class="flbl">개념</span>
+    <button type="button" class="tool" id="ck-toggle" aria-expanded="false">개념 슬라이서 펼치기 ▾</button>
+    <span class="ck-sel" id="ck-sel"></span>
+  </div>
+  <div class="ck-panel" id="ck-panel" hidden></div>
+  <p class="sync" id="sync"><i></i><span>북마크는 이 브라우저에 저장됩니다</span></p>
+  <p class="fempty" id="fempty" hidden>아직 북마크한 문항이 없습니다. 문항 오른쪽 위의 책갈피 버튼을 눌러 추가하세요.</p>
+</div>
+
+<section class="sec" id="guide">
+  <div class="sec-head"><span class="sec-badge">GUIDE</span><h2 class="sec-title">시험 안내 · 공부 순서<small>14주차 교안 46p &lsquo;15주차는 기말 정리&rsquo; · 8주차 중간 정리 방식으로 정리</small></h2></div>
+<div class="info">
+  <div class="info-row"><div class="info-key">일시</div><div class="info-val">15주차(<b>12.7 ~ 12.13</b>) 수업 시간 &mdash; 정확한 날짜 · 장소는 수업 공지를 따른다</div></div>
+  <div class="info-row"><div class="info-key">범위</div><div class="info-val"><b>9~14주차</b> &mdash; 질의응답 · 기계번역 · 대화(9) / 토픽 모델링 · 감성 분석 · 기계 독해(10) / 딥러닝 Ⅰ: 신경망 · word2vec · Text-CNN(11) / 딥러닝 Ⅱ: RNN · LSTM · Seq2Seq · 어텐션(12) / 형태소 · 의미 · 개체명(13) / 딥러닝 QA · 번역 · 생성(14)</div></div>
+  <div class="info-row"><div class="info-key">형식 (추정)</div><div class="info-val">중간 정리(<a class="ext" href="nlp-week08.html#essay">8주차 예상 문제 · 서술</a>)처럼 <b>개념 설명 · 비교 · 계산</b>이 섞여 나온다고 보고, 서술형은 이 페이지로, 객관식 · 계산은 600제로 대비한다</div></div>
+</div>
+<div class="good"><b>객관식 · 계산은 600제로</b> &mdash; 9~14주차 100문제 여섯 세트를 묶은 기말 600제가 있다. 북마크 · 오답 기록이 그대로 따라온다.<br>
+<a class="ext" href="https://claude.ai/artifact/9Mcug9HeDqcAZnfLqGrUey" target="_blank" rel="noopener">기말 600제 — Claude 버전(계정에 저장) ↗</a> &nbsp;·&nbsp; <a class="ext" href="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/week15-quiz600.html" target="_blank" rel="noopener">기말 600제 — 사이트 버전(이 브라우저에 저장) ↗</a></div>
+<div class="note-box"><b>답 쓰는 방식</b> &mdash; 후반부는 <b>같은 과제가 방법만 바뀌어 다시 나온다</b>. 질의응답은 9주차(IR 기반 · KBQA · RAG) → 10주차(기계 독해 · BERT) → 14주차(샴 · 어텐션 · BERT 스팬)로, 번역은 9주차(규칙 · 통계) → 12주차(Seq2Seq · 어텐션) → 14주차(트랜스포머)로 이어진다. 그래서 하나를 물어도 <b>&ldquo;무엇이 문제였고 → 무엇으로 풀었고 → 그 방법의 한계는 무엇이라 → 다음이 나왔다&rdquo;</b>로 쓰면 자연스럽게 길어진다. 용어는 <b>영어 원어와 우리말을 함께</b> 적는다.</div>
+<div class="tip"><b>주차당 한두 문제 꼴</b> &mdash; 주차마다 맨 앞의 <b>&lsquo;전체 흐름&rsquo; 문항(9-0 · 10-0 …)</b>은 그 주를 한 편의 이야기로 묶은 것이라 먼저 읽는다. 그다음 <span class="star">★ 중요</span>를 본다. 문항마다 <b>&lsquo;이렇게도 나올 수 있다&rsquo;</b>로 같은 답을 다른 질문에 맞춰 꺼내 쓰는 연습을 하자.</div>
+<div class="note-box"><b>먼저 써 보고 답을 펴자</b> &mdash; 위쪽 <b>답 접기</b>를 누르면 문제만 남는다. <b>개념</b> 슬라이서에서 BLEU · LSTM · CRF 같은 개념을 고르면 그 개념이 나오는 문항만 모인다. 비교 문제는 맨 아래 <a class="ext" href="#pairs">헷갈리는 짝 비교표</a>로 한 번 더 정리한다.</div>
+</section>
+<!-- ===================== 9주차 ===================== -->
+<section class="sec pb" id="w9">
+  <div class="sec-head"><span class="sec-badge">W9</span><h2 class="sec-title">9주차 · 질의응답 · 기계번역 · 대화 시스템<small>IR 기반 QA · KBQA · RAG · 잡음 통로 모델 · BLEU · 5개 모듈 · 대화 관리</small></h2></div>
+<article class="q" id="q-9-0" data-k="9-0" data-w="9" data-star="1">
+  <div class="q-h"><span class="q-no">9-0</span><span class="q-wk">9주차 전체 흐름</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 질의응답 · 기계번역 · 대화 시스템이 공유하는 <b>공통 구조</b>를 설명하고, 세 응용이 규칙 → 통계 → 신경망으로 어떻게 발전했는지 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 기계번역의 &lsquo;탐색 · 정렬&rsquo; 단계에 해당하는 기법을 쓰고 그 역할을 설명하시오.</li><li>Q. 세 응용의 대표 평가 지표를 쓰고, 지표가 서로 다른 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#wrap">9.4 공통 구조</a><a class="go-a" href="nlp-week09.html#goal">강의 개요</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p>세 응용은 겉으로는 전혀 달라 보인다. 질의응답은 질문을 받아 답을 내고, 기계번역은 한 언어의 문장을 다른 언어로 옮기고, 대화 시스템은 사람과 말을 주고받는다. 그런데 안을 들여다보면 셋 다 같은 세 단계를 밟는다. <b>입력을 이해하고 → 필요한 것을 찾아 대응시키고 → 자연어로 내놓는 것</b>, 곧 <b>이해(Understand) → 탐색 · 정렬 → 생성(Generate)</b>이다.</p>
+    <p>질의응답에서 <b>이해</b>는 질문이 무엇을 묻는지, 곧 <b>질문 유형과 정답 유형</b>(인물인가 날짜인가)을 가려내는 일이다. <b>탐색 · 정렬</b>은 문서를 검색하고 정답 후보에 순위를 매기는 일이고, <b>생성</b>은 정답 문자열이나 근거를 붙인 답변을 내는 일이다. 기계번역에서는 원문을 형태소 · 구문 분석하거나 인코더로 읽어 들이는 것이 이해, 두 언어의 <b>단어를 정렬하거나 어텐션으로 대응시키고 빔 탐색으로 좋은 조합을 찾는 것</b>이 탐색 · 정렬, 목표 언어 문장을 쓰는 것이 생성이다. 대화 시스템에서는 <b>의도 분류와 슬롯 채우기</b>가 이해, <b>대화 상태 추적과 다음 행동을 정하는 정책 결정</b>이 탐색 · 정렬, 시스템의 응답 발화를 만드는 것이 생성이다.</p>
+    <p>이 뼈대는 그대로 둔 채 각 칸을 채우는 방법이 시대에 따라 바뀌었다. <b>규칙 기반</b> 시대에는 사람이 사전과 문법 규칙을 직접 썼다. 번역이라면 Vauquois 삼각형의 직접 · 변환 · 중간언어 방식이 여기에 속한다. 정확하지만 규칙을 만드는 데 비용이 크고 새 도메인으로 옮기기 어려웠다. <b>통계 기반</b> 시대에는 데이터가 규칙을 대신했다. 병렬 코퍼스에서 번역 확률을 세는 SMT, TF-IDF · BM25로 문서를 찾는 IR 기반 QA, 강화학습으로 대화 정책을 배우는 방식이 그렇다. <b>신경망</b> 시대에는 Seq2Seq · 어텐션 · Transformer가 이해와 생성을 한 모델 안에서 끝까지(end-to-end) 학습하고, QA는 BERT 독해기와 밀집 검색, RAG로, 대화는 LLM 기반으로 넘어갔다.</p>
+    <p>평가 지표가 다른 것도 생성하는 결과물의 성격이 달라서다. QA는 답이 짧고 정답이 분명해 <b>EM · F1</b>로, 번역은 정답 문장이 여러 가지일 수 있어 n-gram 겹침을 보는 <b>BLEU</b>(보완으로 chrF · COMET)로, 대화는 기능대화라면 <b>Slot Error Rate</b>와 작업 완료율로, 일상대화라면 사람 평가로 잰다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-1" data-k="9-1" data-w="9" data-star="1">
+  <div class="q-h"><span class="q-no">9-1</span><span class="q-wk">9주차 9.1.2절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 정보 검색(IR) 기반 질의응답의 <b>세 단계</b>를 설명하고, 이 구조에서 <b>오류 전파</b>가 일어나는 과정을 예를 들어 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 정보 검색과 질의응답의 차이를 설명하시오.</li><li>Q. 질의 재생성이 필요한 이유와 방법을 쓰시오.</li><li>Q. TF-IDF · BM25 같은 단어 일치 검색의 한계(어휘 불일치)를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#qa-intro">9.1.1 질의응답이란</a><a class="go-a" href="nlp-week09.html#qa-ir">9.1.2 IR 기반 QA</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[출발점]</span>검색 엔진은 질문을 받으면 <b>관련 문서 목록</b>을 준다. 질의응답은 한 걸음 더 나아가 그 문서를 읽고 <b>정답 그 자체</b>를 준다. IR 기반 질의응답은 이 일을 검색 기술 위에 세 단계로 쌓아 올린 구조다.</p>
+    <p><span class="lab">[① 질문 처리]</span>먼저 질문이 무엇을 원하는지 파악한다. 의문사로 <b>질문 유형</b>(누가 · 언제 · 어디서 …)을 나누고, 의문사와 개체명 · 형태소 정보로 기대되는 <b>정답 유형</b>(인물 · 날짜 · 장소)을 정한다. 질문은 짧고 조사 · 의문사가 섞여 검색에 불리하므로, 불용어를 빼고 원형을 복원하고 유의어로 넓혀 검색용 질의를 새로 만든다(<b>질의 재생성</b>). ‘인도의 독립 운동을 이끈 사람은 누구인가?’는 ‘인도 AND 독립운동 AND 지도자’가 된다.</p>
+    <p><span class="lab">[② 문서 처리]</span>재생성한 질의로 정답이 들어 있을 법한 문서와 문장을 찾는다. 단순한 불리언 모델은 순위를 못 매기므로 <b>TF-IDF와 코사인 유사도</b>, 문서 길이와 빈도 포화를 고려한 <b>BM25</b>로 관련도를 매긴다. 다만 이 방법들은 글자가 겹쳐야 찾을 수 있어, ‘독립 운동가’와 ‘민족 해방 지도자’처럼 뜻은 같고 단어가 다르면 놓친다(<b>어휘 불일치</b>).</p>
+    <p><span class="lab">[③ 정답 처리]</span>찾아 온 문장에 개체명 태그를 붙이고, <b>정답 유형과 같은 범주의 후보만</b> 뽑은 뒤, 질의 키워드를 얼마나 품었는지와 의미 유사도로 순위를 매겨 1위를 낸다.</p>
+    <p><span class="lab">[오류 전파]</span>세 단계는 독립이 아니라 앞 단계의 결과를 단서로 쓴다. 그래서 앞에서 틀리면 뒤에서 되돌릴 수 없다. ‘소금 행진이 시작된 곳은 어디인가?’에서 질문 처리가 정답 유형을 장소가 아니라 <b>날짜로 잘못 분류</b>했다고 하자. 문서 처리가 ‘1930년 간디는 아메다바드에서 단디까지…’라는 정확한 문장을 찾아 와도, 정답 처리는 날짜 태그가 붙은 ‘1930년’만 후보로 남기고 진짜 정답 ‘아메다바드’는 후보 추출에서 버린다. 이 한계 때문에 이후 질문과 문서를 한 모델로 함께 읽는 <b>신경망 기계독해와 end-to-end 학습</b>이 나왔다(<a class="ext" href="nlp-week14.html#s1">14주차</a>).</p>
+  </details>
+</article>
+<article class="q" id="q-9-2" data-k="9-2" data-w="9">
+  <div class="q-h"><span class="q-no">9-2</span><span class="q-wk">9주차 9.1.3절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 지식 기반 질의응답(KBQA)과 신경망 기반 질의응답(기계독해 MRC · Retriever–Reader · RAG)을 발전 순서대로 비교해 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 밀집 검색(DPR)이 BM25 같은 희소 검색보다 나은 점을 설명하시오.</li><li>Q. RAG가 LLM의 어떤 문제를 줄이는지 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#qa-neural">9.1.3 KBQA · MRC · RAG</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[KBQA]</span>지식 기반 질의응답은 답을 문서가 아니라 <b>지식 그래프</b>(주어 – 관계 – 목적어 삼중항)에서 찾는다. 자연어 질문을 SPARQL 같은 <b>구조화된 질의로 바꿔</b> 그래프에 묻기 때문에 답이 정확하고 근거가 분명하다. 대신 그래프에 없는 지식은 답할 수 없고, 질문을 질의어로 정확히 바꾸는 일이 어렵다.</p>
+    <p><span class="lab">[기계독해 MRC]</span>신경망 시대에는 지문과 질문을 함께 읽고, 지문 안에서 <b>정답 구간의 시작과 끝 위치</b>를 예측하는 기계독해가 중심이 되었다. 질문 처리 · 문서 처리 · 정답 처리를 손으로 나누지 않고 한 모델로 학습하므로 오류 전파가 줄어든다. 다만 지문이 주어져야 한다.</p>
+    <p><span class="lab">[Retriever–Reader]</span>지문이 없는 열린 질문에 답하려면 먼저 문서를 찾아야 한다. 그래서 <b>검색기(Retriever)</b>가 관련 문단을 찾고 <b>독해기(Reader)</b>가 그 안에서 답 구간을 고르는 두 단계 구조가 나왔다. 검색기도 신경망으로 바뀌어, 질문과 문서를 각각 벡터로 만들어 <b>내적으로 비교하는 밀집 검색(DPR)</b>이 쓰인다. 밀집 검색은 의미를 비교하므로 BM25가 놓치는 어휘 불일치 문제를 덜어 준다.</p>
+    <p><span class="lab">[RAG]</span>최근에는 독해기 자리에 <b>생성 모델(LLM)</b>이 들어간 <b>검색 증강 생성(RAG)</b>이 쓰인다. 검색한 문서를 프롬프트에 붙여 그 근거를 바탕으로 답을 <b>생성</b>한다. LLM이 학습 때 보지 못한 최신 정보나 내부 문서도 다룰 수 있고, 근거 없이 그럴듯한 말을 지어내는 <b>환각을 줄이며 출처를 제시</b>할 수 있다.</p>
+    <p><span class="lab">[흐름]</span>구조화된 지식에서 찾기(KBQA) → 지문에서 구간 고르기(MRC) → 찾고 나서 고르기(Retriever–Reader) → 찾고 나서 쓰기(RAG). 평가는 추출형이면 <b>EM과 토큰 F1</b>로 한다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-3" data-k="9-3" data-w="9" data-star="1">
+  <div class="q-h"><span class="q-no">9-3</span><span class="q-wk">9주차 9.2.2절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 통계 기반 기계번역(SMT)의 <b>잡음 통로 모델</b>을 베이즈 정리로 유도하고, 번역 모델과 언어 모델이 각각 맡는 역할을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 잡음 통로 모델에서 언어 모델 P(F)가 필요한 이유는?</li><li>Q. P(F|E)를 코퍼스에서 직접 세는 방법이 실패하는 이유(데이터 희소성)를 설명하시오.</li><li>Q. 단어 정렬과 구 기반 번역을 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#mt-smt">9.2.2 SMT</a><a class="go-a" href="nlp-week09.html#mt-rule">9.2.1 규칙 기반</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p>규칙 기반 번역은 사람이 문법과 사전을 직접 써서 정확했지만, 규칙을 만들고 고치는 비용이 끝이 없었다. 통계 기반 번역은 이 일을 데이터에 맡긴다. 두 언어로 같은 뜻을 적은 문장 쌍, 곧 <b>병렬 코퍼스</b>에서 번역 확률을 배워, 영어 문장 E가 들어오면 <b>가장 확률이 높은 프랑스어 문장 F</b>를 고른다. 식으로는 F* = argmax<sub>F</sub> P(F|E)다.</p>
+    <p>가장 단순하게는 코퍼스에서 E와 F가 짝으로 나온 횟수를 세면 된다. 하지만 세상의 문장은 무한하고, 입력 문장이 코퍼스에 한 번도 없으면 확률조차 구할 수 없다(<b>데이터 희소성</b>). 그래서 문장을 통째로 세지 않고 단어 · 구 단위로 쪼개 계산하며, 그 바탕이 되는 식을 베이즈 정리로 뒤집는다.</p>
+    <p><b>P(F|E) = P(E|F) · P(F) / P(E)</b>이다. 입력 E는 이미 주어져 고정이므로 P(E)는 어떤 F를 고르든 같은 값이고, 순위를 바꾸지 않으니 지울 수 있다. 그래서 <b>F* = argmax<sub>F</sub> P(E|F) · P(F)</b>가 된다. 원래 프랑스어 문장 F가 잡음 낀 통로를 지나며 영어 E로 일그러져 도착했다고 보고, 관측된 E에서 원래의 F를 되찾는다고 생각해 <b>잡음 통로 모델</b>이라 부른다.</p>
+    <p>이렇게 뒤집으면 일을 둘로 나눌 수 있다. <b>번역 모델 P(E|F)</b>는 F가 E의 뜻을 제대로 담았는지, 곧 <b>충실성</b>을 본다. 단어 대응을 배워야 하므로 귀한 병렬 코퍼스로 학습한다. <b>언어 모델 P(F)</b>는 F가 목표 언어로서 얼마나 자연스러운지, 곧 어순과 활용의 <b>유창성</b>을 본다. 이쪽은 훨씬 구하기 쉬운 단일 언어 코퍼스로 따로 배운다. 번역 모델만 있으면 ‘나는 먹었다 사과를’처럼 뜻은 맞고 어순이 틀린 문장도 높은 점수를 받는데, 언어 모델을 곱하면 ‘뜻도 맞고 말도 되는’ 문장이 이긴다.</p>
+    <p>번역 모델을 배우려면 문장 쌍 안에서 어떤 단어가 어떤 단어에 대응하는지 알아야 한다. 이 <b>단어 정렬</b>은 사람이 표시해 주지 않으므로 <b>IBM Model이 EM 알고리즘으로</b> 스스로 찾는다. 정렬은 1:1만이 아니라 1:다 · 다:1 · 교차로도 나타나며, 교차가 곧 어순 차이다. 나아가 숙어처럼 여러 단어를 한 번에 옮겨야 자연스러운 경우를 위해 <b>구 기반 번역</b>이 나왔다. 문장을 구로 나눠 구 번역 표에서 후보를 찾고, <b>빔 탐색</b>으로 확률 높은 조합만 남기며 이어 붙인 뒤 목표 언어 어순으로 재배열한다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-4" data-k="9-4" data-w="9">
+  <div class="q-h"><span class="q-no">9-4</span><span class="q-wk">9주차 9.2.3절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. BLEU의 정의를 쓰고, <b>clipping</b>과 <b>길이 벌점(BP)</b>이 각각 왜 필요한지 설명한 뒤 BLEU의 한계를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 참조 the cat is on the mat, 후보 the cat is on mat의 BLEU를 계산하시오.</li><li>Q. BLEU가 높아도 번역 품질이 나쁠 수 있는 경우를 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#mt-bleu">9.2.3 BLEU</a><a class="go-a" href="nlp-week14.html#s7">14주차 BLEU</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의]</span>BLEU는 기계 번역문이 사람이 만든 참조 번역문과 <b>n-gram을 얼마나 공유하는지</b>로 품질을 재는 지표다. 1~4-gram 정밀도 p<sub>n</sub>을 구해 <b>기하평균</b>하고, 너무 짧은 번역에 <b>길이 벌점 BP</b>를 곱한다. BLEU = BP · exp(Σ w<sub>n</sub> log p<sub>n</sub>), w<sub>n</sub> = 1/4이면 네 정밀도의 기하평균이다. 0~1 사이이고 클수록 참조와 비슷하다.</p>
+    <p><span class="lab">[clipping]</span>정밀도는 ‘후보의 n-gram 중 참조에도 있는 비율’이라, 같은 단어를 반복하면 부풀릴 수 있다. 참조 ‘the cat is on the mat’에 후보 ‘the the the the’를 내면 clipping 없이 p<sub>1</sub> = 4/4 = 1이다. clipping은 각 n-gram의 일치 횟수를 <b>참조에 나온 횟수까지만</b> 인정해 2/4로 깎는다.</p>
+    <p><span class="lab">[BP]</span>정밀도는 짧게 쓸수록 쉽게 높아진다. 자신 있는 단어 ‘cat’ 하나만 내면 p<sub>1</sub> = 1이다. 그래서 후보 길이 c가 참조 길이 r보다 짧거나 같으면 <b>BP = e<sup>1 − r/c</sup></b>(1보다 작다)를 곱해 깎고, 길면 1을 곱한다. clipping은 <b>중복</b>을, BP는 <b>짧음</b>을 막는다는 점에서 역할이 다르다.</p>
+    <p><span class="lab">[계산 예]</span>참조 the cat is on the mat(r = 6), 후보 the cat is on mat(c = 5)이면 p<sub>1</sub> = 5/5, p<sub>2</sub> = 3/4, p<sub>3</sub> = 2/3, p<sub>4</sub> = 1/2이다. 곱이 0.25이고 네제곱근은 약 0.707, BP = e<sup>−0.2</sup> ≈ 0.819이므로 BLEU ≈ 0.58이다. ‘the’ 하나가 빠졌을 뿐인데 그 자리에서 2 · 3 · 4-gram이 함께 깨지고 길이 벌점까지 받는다.</p>
+    <p><span class="lab">[한계]</span>BLEU는 글자가 겹치는지만 본다. 그래서 <b>동의어와 다른 어순</b>으로 옮긴 좋은 번역은 낮게 나오고, ‘the patient is not allergic’을 ‘the patient is allergic’으로 옮겨 <b>뜻이 정반대</b>가 되어도 n-gram 대부분이 맞아 높게 나온다. 4-gram이 하나도 안 맞으면 기하평균이 0이 되어 <b>문장 단위 점수는 믿기 어렵다</b>. 그래서 문자 단위 <b>chrF</b>, 동의어를 보는 METEOR, 의미 임베딩을 쓰는 <b>COMET · BERTScore</b>, 사람 평가로 보완한다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-5" data-k="9-5" data-w="9">
+  <div class="q-h"><span class="q-no">9-5</span><span class="q-wk">9주차 9.3.1절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 대화 시스템의 <b>다섯 모듈</b>을 처리 순서대로 설명하고, 자연어 이해(NLU)의 <b>의도 분류</b>와 <b>슬롯 채우기</b>를 예를 들어 비교하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 사용자 주도 대화 시스템과 시스템 주도 대화 시스템을 비교하시오.</li><li>Q. 의도 분류와 슬롯 채우기를 함께 학습(joint learning)하는 이유는?</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#ds-arch">9.3.1 대화 시스템 구성</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[흐름]</span>사용자가 말을 하면 <b>ASR(음성 인식)</b>이 음성 신호를 텍스트로 바꾼다. <b>NLU(자연어 이해)</b>가 그 텍스트를 ‘무엇을 원하고 어떤 정보를 줬는지’라는 의미 표현으로 바꾸고, <b>DM(대화 관리)</b>이 지금까지의 대화 상태를 갱신해 시스템이 할 다음 행동을 정한다. <b>NLG(자연어 생성)</b>는 그 행동을 문장으로 만들고, <b>TTS(음성 합성)</b>가 문장을 소리로 바꿔 들려준다. 앞 단계가 틀리면 뒤가 모두 틀리므로, 특히 첫 단계인 음성 인식의 정확도가 전제가 된다.</p>
+    <p><span class="lab">[의미 표현]</span>NLU는 발화를 <b>의도 + 슬롯</b>으로 표현한다. ‘토요일 저녁 7시에 강남에서 아바타 성인 2장 예매해줘’라면 의도는 movie_booking이고, 슬롯은 영화 = 아바타, 장소 = 강남, 날짜 = 토요일, 시간 = 저녁 7시, 인원 = 성인 2명이다.</p>
+    <p><span class="lab">[두 과제의 차이]</span><b>의도 분류</b>는 문장 전체에 범주 하나를 붙이는 <b>문장 분류</b> 문제다(5주차 텍스트 분류와 같은 틀). <b>슬롯 채우기</b>는 토큰마다 B-time, I-time, O 같은 태그를 붙이는 <b>시퀀스 라벨링</b> 문제로, 7 · 13주차 개체명 인식과 같은 BIO 틀을 쓴다. 두 과제는 서로 돕기 때문에 한 신경망으로 함께 학습하면 성능이 오른다. 의도가 movie_booking이면 ‘아바타’가 영화 제목일 가능성이 커지는 식이다.</p>
+    <p><span class="lab">[주도권]</span>대화의 주도권에 따라 <b>사용자 주도</b>(사용자가 자유롭게 묻는다, 유연하지만 ‘내일은?’ 같은 생략을 문맥으로 메워야 해 이해 실패 위험이 크다)와 <b>시스템 주도</b>(시스템이 필요한 정보를 차례로 묻는다, 안정적이지만 경직된다)로 나뉜다.</p>
+  </details>
+</article>
+<article class="q" id="q-9-6" data-k="9-6" data-w="9">
+  <div class="q-h"><span class="q-no">9-6</span><span class="q-wk">9주차 9.3.2 · 9.3.3절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 대화 관리(DM)의 <b>규칙 기반</b> 방식(FSA · Frame)과 <b>데이터 기반</b> 방식을 비교하고, 기능대화와 일상대화의 평가 방법이 달라야 하는 이유를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. Slot Error Rate의 정의를 쓰고 계산 예를 드시오.</li><li>Q. 강화학습 기반 대화 관리가 POMDP를 쓰는 이유를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#ds-dm">9.3.2 대화 관리</a><a class="go-a" href="nlp-week09.html#ds-eval">9.3.3 평가</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[FSA]</span>가장 단순한 대화 관리는 <b>유한 상태 오토마타(FSA)</b>다. ‘인원 묻기 → 날짜 묻기 → 시간 묻기 → 확인’처럼 상태와 전이를 미리 그려 두고 정해진 순서대로 묻는다. 예측 가능하고 만들기 쉽지만, 사용자가 순서를 벗어나 한꺼번에 여러 정보를 말하면 따라가지 못한다.</p>
+    <p><span class="lab">[Frame]</span><b>Frame 기반</b> 방식은 채워야 할 슬롯 목록(프레임)을 두고, <b>비어 있는 슬롯만</b> 묻는다. 사용자가 ‘토요일 7시에 두 명’이라고 한 번에 말하면 세 슬롯을 한꺼번에 채우고 남은 것만 묻기 때문에 FSA보다 유연하다. 그래도 규칙은 사람이 써야 한다.</p>
+    <p><span class="lab">[데이터 기반]</span>데이터 기반 방식은 대화 기록에서 정책을 배운다. <b>강화학습</b>은 대화를 상태 – 행동 – 보상의 순차 의사결정으로 보고, 작업을 성공하면 보상을 주어 좋은 행동을 학습한다. 음성 인식이 틀릴 수 있어 시스템은 사용자의 진짜 상태를 확률로만 알 수 있으므로 <b>POMDP</b>로 모델링한다. 신경망 <b>대화 상태 추적(DST)</b>은 매 턴 슬롯 값의 분포를 갱신한다. 규칙을 손으로 짜지 않아도 되고 예외에 강하지만 데이터가 많이 든다.</p>
+    <p><span class="lab">[평가가 다른 이유]</span><b>기능대화</b>(예약 · 상담)는 정답이 분명하다. 올바른 예약을 했는지로 성공을 정의할 수 있어 <b>Slot Error Rate</b>(틀린 슬롯 수 / 참조 슬롯 수), 작업 완료율, 턴 수로 기계적으로 잴 수 있다. <b>일상대화</b>는 적절한 응답이 여럿이라 정답 하나와 비교하면 좋은 응답도 오답이 된다. 그래서 perplexity와 함께 적절성 · 일관성 · 안전성을 <b>사람이 평가</b>한다. 목적이 작업 완료냐 관계 유지냐로 다르니 성공의 정의도 다른 것이다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 10주차 ===================== -->
+<section class="sec pb" id="w10">
+  <div class="sec-head"><span class="sec-badge">W10</span><h2 class="sec-title">10주차 · 토픽 모델링 · 감성 분석 · 기계 독해<small>BoW · LSA · LDA · 혼란도 · 응집도 · 극성 · N-gram · BERT 스팬 예측 · EM · F1</small></h2></div>
+<article class="q" id="q-10-0" data-k="10-0" data-w="10" data-star="1">
+  <div class="q-h"><span class="q-no">10-0</span><span class="q-wk">10주차 전체 흐름</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 한 문서를 <b>토픽 모델링 · 감성 분석 · 기계 독해</b>의 세 방향에서 분석한다고 할 때, 각각이 무엇을 묻고 어떤 방법으로 답하는지 비교해 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 토픽 모델링이 비지도 학습이고 감성 분석이 지도 학습인 이유를 설명하시오.</li><li>Q. 세 과제의 대표 평가 지표를 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week10.html#goal">10주차 개요</a><a class="go-a" href="nlp-week10.html#wrap10">10.4 요약</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p>영화 리뷰 천 건이 있다고 하자. 같은 문서 더미를 놓고도 던질 수 있는 질문은 여럿이다. ‘사람들이 주로 <b>무엇에 대해</b> 이야기하는가?’, ‘그것을 <b>좋게 보는가 나쁘게 보는가</b>?’, ‘이 리뷰에서 <b>감독이 누구라고</b> 하는가?’ 10주차의 세 과제는 각각 이 세 질문에 답한다.</p>
+    <p><b>토픽 모델링</b>은 첫 번째 질문, 곧 문서 묶음에 숨어 있는 <b>주제</b>를 찾는다. 정답 레이블 없이 단어가 함께 나오는 패턴만으로 주제를 묶어 내므로 <b>비지도 학습</b>이다. 문서를 단어 순서를 버린 <b>단어 모음(BoW)</b>으로 보고 <b>문서-단어 행렬</b>을 만든 뒤, 이 행렬을 특이값 분해하는 <b>LSA</b>나, 문서가 토픽의 혼합으로 생성된다고 가정하는 확률 모형 <b>LDA</b>로 토픽을 찾는다. 토픽의 이름은 사람이 상위 단어를 보고 붙인다.</p>
+    <p><b>감성 분석</b>은 두 번째 질문, 곧 글쓴이의 <b>태도</b>(긍정 · 부정의 <b>극성</b>과 그 <b>강도</b>)를 판단한다. ‘긍정 1 / 부정 0’처럼 감성 레이블이 달린 데이터로 학습하므로 <b>지도 학습</b>이고, 본질은 텍스트 분류다. TF-IDF나 N-gram으로 특징을 뽑아 로지스틱 회귀 같은 분류기를 학습하거나, TextBlob · VADER 같은 사전 기반 도구, 사전학습 언어 모델을 쓴다. 평가는 정확도 · 정밀도 · 재현율 · <b>F1</b>이다.</p>
+    <p><b>기계 독해</b>는 세 번째 질문, 곧 지문을 읽고 <b>질문에 대한 답</b>을 찾는다. 지문 · 질문 · 정답 위치가 달린 SQuAD · KorQuAD로 학습하며, BERT에 질문과 지문을 함께 넣고 <b>정답 구간의 시작과 끝 위치를 예측</b>한다. 평가는 예측이 정답과 글자 그대로 같은지 보는 <b>EM</b>과 토큰이 얼마나 겹치는지 보는 <b>F1</b>이다.</p>
+    <p>정리하면 셋은 문서를 보는 단위가 다르다. 토픽 모델링은 <b>문서 묶음 전체</b>에서 주제를, 감성 분석은 <b>문서(또는 문장 · 속성) 하나</b>의 태도를, 기계 독해는 <b>지문 속 한 구간</b>을 찾는다. 단어 순서를 버려도 되는 BoW부터 문맥을 깊게 읽어야 하는 BERT까지, 필요한 이해의 깊이도 그 순서로 깊어진다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-1" data-k="10-1" data-w="10" data-star="1">
+  <div class="q-h"><span class="q-no">10-1</span><span class="q-wk">10주차 10.1.3 ~ 10.1.5절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. LSA와 LDA의 <b>동작 원리</b>를 설명하고, 기반 이론 · 결과의 형태 · 입력 · 장단점을 비교하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. LDA의 문서 생성 과정을 단계별로 쓰시오.</li><li>Q. LDA의 하이퍼파라미터 α · β가 작을 때와 클 때의 차이를 설명하시오.</li><li>Q. LDA에 TF-IDF가 아니라 원시 빈도 행렬을 넣는 이유는?</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week10.html#lsa">10.1.3 LSA</a><a class="go-a" href="nlp-week10.html#lda">10.1.4 LDA</a><a class="go-a" href="nlp-week10.html#tm-eval">10.1.5 비교</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[공통 출발점]</span>두 방법 모두 문서를 <b>단어 모음(BoW)</b>으로 보고, 행은 문서 · 열은 단어인 <b>문서-단어 행렬</b>에서 출발한다. 그리고 ‘문서는 여러 토픽으로 이루어지고, 토픽은 함께 자주 나오는 단어들의 묶음이다’라는 가정을 공유한다. 다른 것은 그 숨은 토픽을 꺼내는 도구다.</p>
+    <p><span class="lab">[LSA]</span><b>잠재 의미 분석</b>은 선형대수로 푼다. 문서-단어 행렬 A(N × M)를 <b>특이값 분해</b>해 A ≈ UΣVᵀ로 쪼갠다. U(N × K)는 각 문서가 어떤 토픽으로 이루어졌는지, Σ는 토픽의 중요도(특이값), Vᵀ(K × M)는 각 단어가 어떤 토픽과 관련되는지를 담는다. 상위 K개 특이값만 남기는 <b>절단 SVD</b>로 차원을 줄이면 함께 나오는 단어들이 같은 축으로 묶여 <b>동의어 문제가 어느 정도 풀린다</b>. 빠르고 간단하지만 결과에 <b>음수가 섞여 확률로 해석하기 어렵고</b>, 새 문서로 공간을 갱신하려면 다시 분해해야 하며, ‘bank’ 같은 다의어는 한 벡터에 섞인다.</p>
+    <p><span class="lab">[LDA]</span><b>잠재 디리클레 할당</b>은 확률로 푼다. 문서가 이렇게 만들어진다고 가정한다. ① 문서마다 토픽 분포 θ를 디리클레 분포에서 뽑고(예: 스포츠 0.7 · 금융 0.2 · 요리 0.1), ② 단어 자리마다 θ에서 토픽 z를 뽑고, ③ 그 토픽의 단어 분포 φ에서 실제 단어 w를 뽑는다. 우리가 보는 것은 단어 w뿐이므로, 거꾸로 θ와 φ를 <b>깁스 샘플링이나 변분 추론</b>으로 추정하는 것이 학습이다. <b>α</b>는 문서-토픽 분포의 사전값으로 작으면 문서가 소수 토픽에 집중하고, <b>β</b>는 토픽-단어 분포의 사전값으로 작으면 토픽이 소수 단어로 뚜렷해진다. 결과가 합이 1인 <b>확률이라 해석이 직관적</b>이고 새 문서의 토픽 분포도 추론할 수 있지만, 반복 추론이라 느리고 짧은 문서에서는 근거가 부족해 약하다.</p>
+    <p><span class="lab">[입력의 차이]</span>LDA는 ‘단어를 하나씩 뽑는다’는 생성 과정을 가정하므로 행렬 원소가 <b>몇 번 뽑혔는지라는 개수</b>여야 한다. 그래서 LSA에는 TF-IDF 행렬을, LDA에는 <b>원시 빈도(Count) 행렬</b>을 넣는다.</p>
+    <p><span class="lab">[공통 한계]</span>둘 다 <b>토픽 개수 K를 사람이 정해야</b> 하고 단어 순서를 무시한다. K는 혼란도와 응집도 곡선으로 고른다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-2" data-k="10-2" data-w="10">
+  <div class="q-h"><span class="q-no">10-2</span><span class="q-wk">10주차 10.1.5절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 토픽 개수 K를 정하는 기준인 <b>혼란도(perplexity)</b>와 <b>응집도(coherence)</b>를 설명하고, 두 지표가 다른 K를 가리킬 때 어떻게 판단해야 하는지 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 한국어 토픽 모델링에서 주의할 전처리를 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week10.html#tm-eval">10.1.5 토픽 개수 평가</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[혼란도]</span>혼란도는 학습한 모델이 <b>새 문서의 단어를 얼마나 잘 예측하는지</b>를 잰다. 7주차 언어 모델의 퍼플렉서티와 같은 지표로, 모델이 덜 당황할수록, 곧 <b>낮을수록 좋다</b>. 그런데 K를 늘려 토픽을 잘게 쪼갤수록 모델이 데이터에 더 잘 맞아 혼란도는 대개 계속 내려간다. 통계적으로 잘 맞는다고 사람이 보기에 좋은 토픽이라는 보장은 없다.</p>
+    <p><span class="lab">[응집도]</span>응집도는 한 토픽의 <b>상위 단어들이 실제 문서에서 얼마나 자주 함께 나오는지</b>를 잰다. ‘goal, team, match, player’처럼 같이 다니는 단어가 묶이면 응집도가 높고, 사람이 읽고 이름 붙이기 쉬운 토픽이 된다. <b>높을수록 좋으며</b> gensim의 CoherenceModel로 계산한다.</p>
+    <p><span class="lab">[고르는 법]</span>실무에서는 K를 바꿔 가며 두 곡선을 그린다. 혼란도는 더 내려가도 이득이 작아지는 <b>엘보</b>에서, 응집도는 <b>최댓값</b>에서 K를 고른다. 두 지표가 다른 K를 가리키면, 토픽 모델링의 목적이 <b>사람이 주제를 이해하는 것</b>이므로 응집도를 더 믿고, 상위 단어를 직접 읽어 해석 가능한지 확인해 최종 결정한다.</p>
+    <p><span class="lab">[한국어]</span>한국어는 교착어라 ‘학교가 · 학교를 · 학교에’가 다른 단어로 흩어진다. 형태소 분석기(KoNLPy의 Okt · Mecab)로 <b>명사를 추출</b>하고, ‘것 · 수 · 등’ 같은 의존명사와 한 글자 단어를 불용어로 빼야 토픽이 깨끗해진다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-3" data-k="10-3" data-w="10">
+  <div class="q-h"><span class="q-no">10-3</span><span class="q-wk">10주차 10.2.5절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 감성 분석 모델의 <b>학습 다섯 단계</b>와 <b>피처 추출 방법</b>을 설명하고, N-gram이 감성 분석에서 중요한 이유를 예를 들어 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 감성 분석에서 불용어를 무조건 제거하면 안 되는 이유는?</li><li>Q. 감성 분석 모델의 평가 지표를 쓰고, 정확도만으로 부족한 경우를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week10.html#sa-train">10.2.5 학습 · 평가</a><a class="go-a" href="nlp-week10.html#sa-types">10.2.2 극성 · 강도</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[다섯 단계]</span>감성 분석은 텍스트 분류의 한 종류이므로 지도 학습의 순서를 그대로 따른다. ① 데이터를 <b>학습용과 테스트용으로 나누고</b>, ② 필요 없는 문자 등을 지우는 <b>전처리</b>를 하고, ③ 텍스트를 숫자 벡터로 바꾸는 <b>피처 추출</b>을 하고, ④ 로지스틱 회귀 같은 알고리즘으로 <b>모델을 학습</b>하고, ⑤ 처음 보는 문서의 <b>감성을 예측</b>한다.</p>
+    <p><span class="lab">[피처 추출]</span>가장 간단한 것은 단어 등장 횟수를 그대로 쓰는 <b>BoW(CountVectorizer)</b>다. 여기서 모든 문서에 흔한 단어를 눌러 변별력 있는 단어를 강조하면 <b>TF-IDF</b>가 되고, 감성 분석의 기본 선택이다. 문맥까지 반영하려면 Word2Vec이나 BERT 같은 <b>임베딩 · 사전학습 언어 모델</b>을 쓴다.</p>
+    <p><span class="lab">[N-gram이 중요한 이유]</span>단어 하나씩만 보면 ‘not good’은 {not, good} 두 피처가 되고, 강한 긍정 단어 ‘good’ 때문에 긍정으로 오판하기 쉽다. <b>ngram_range = (1, 2)</b>로 두 단어 묶음을 함께 쓰면 ‘not good’이 하나의 피처가 되어 부정 가중치를 따로 배울 수 있다. 같은 이유로 not · no · never를 <b>불용어로 지우면 의미가 뒤집힌다</b>. 감성 분석에서는 불용어 목록을 그대로 쓰지 않는다.</p>
+    <p><span class="lab">[평가]</span>정확도 = (TP + TN) / 전체, 정밀도 = 긍정이라 한 것 중 진짜 긍정, 재현율 = 진짜 긍정 중 찾아낸 비율, <b>F1</b>은 둘의 조화평균이다. 부정 리뷰가 10%뿐이라면 모두 긍정이라고 해도 정확도가 90%이므로, 클래스가 불균형할 때는 F1과 클래스별 지표를 봐야 한다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-4" data-k="10-4" data-w="10">
+  <div class="q-h"><span class="q-no">10-4</span><span class="q-wk">10주차 10.2.5절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 감성 분석이 어려운 이유를 <b>다섯 가지 이상</b> 예를 들어 설명하고, 이를 극복하는 방향을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 규칙 기반 감성 도구(VADER · TextBlob)와 학습 기반 모델을 비교하시오.</li><li>Q. 문서 · 문장 · 속성 수준 감성 분석을 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week10.html#sa-train">10.2.5 어려운 이유</a><a class="go-a" href="nlp-week10.html#sa-tools">10.2.4 도구</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p>감성 분석이 어려운 까닭은 사람이 감정을 <b>단어에 그대로 드러내지 않기 때문</b>이다.</p>
+    <p><span class="lab">[부정 표현]</span>‘이 영화는 좋지 않다’는 ‘좋다’만 보면 긍정이다. 부정어가 뒤에서 의미를 뒤집는다.</p>
+    <p><span class="lab">[반어와 풍자]</span>‘정말 훌륭한 서비스네요, 두 시간 기다렸습니다’는 표면의 단어는 긍정인데 실제 감성은 부정이다. 문장 전체의 상황을 읽어야 한다.</p>
+    <p><span class="lab">[도메인 의존성]</span>‘예측 가능한’은 영화 리뷰에서는 뻔하다는 부정, 자동차 리뷰에서는 믿을 만하다는 긍정이다. 같은 단어의 극성이 분야마다 바뀐다.</p>
+    <p><span class="lab">[비교 표현]</span>‘A보다는 낫다’는 A와 B 중 무엇을 평가한 것인지부터 가려야 한다.</p>
+    <p><span class="lab">[정제되지 않은 표현]</span>이모티콘 · 신조어 · 초성체(‘ㅋㅋ’, ‘ㄹㅇ’)는 사전에 없고 형태가 제각각이다.</p>
+    <p><span class="lab">[극복 방향]</span>단어마다 점수를 매겨 더하는 <b>사전 · 규칙 기반 도구</b>(TextBlob, 소셜 미디어용 VADER)는 빠르고 학습이 필요 없지만 위와 같은 문맥을 놓친다. <b>N-gram</b>으로 ‘not good’ 같은 짧은 문맥을 잡고, 나아가 문장 전체 문맥을 학습하는 <b>사전학습 언어 모델(BERT 등)을 해당 도메인 데이터로 미세조정</b>하는 것이 가장 효과적이다. 리뷰 하나에 ‘화면은 좋은데 배터리는 별로’처럼 여러 평가가 섞이면 문서 전체가 아니라 <b>속성 기반 감성 분석(ABSA)</b>으로 속성마다 극성을 따로 매긴다.</p>
+  </details>
+</article>
+<article class="q" id="q-10-5" data-k="10-5" data-w="10" data-star="1">
+  <div class="q-h"><span class="q-no">10-5</span><span class="q-wk">10주차 10.3절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. BERT 기반 기계 독해가 정답을 찾는 원리를 <b>입력 구성 → 시작 · 끝 예측 → 긴 문서 처리(stride)</b> 순서로 설명하고, EM과 F1의 차이를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 기계 독해 과제의 네 유형(빈칸 채우기 · 객관식 · 추출형 · 추상형)을 비교하시오.</li><li>Q. 기계 독해 모델의 발전(전통적 파이프라인 → BiDAF · DrQA → BERT)을 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week10.html#mrc-intro">10.3.1 기계 독해란</a><a class="go-a" href="nlp-week10.html#mrc-bert">10.3.2 BERT 원리</a><a class="go-a" href="nlp-week10.html#mrc-eval">10.3.3 EM · F1</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[발전 배경]</span>예전 기계 독해는 형태소 분석 · 개체명 인식 · 구문 분석을 단계별로 거쳐 규칙으로 답을 찾았고, 단계마다 오류가 쌓였다. 2017년 무렵 <b>BiDAF</b>(질문 ↔ 지문 양방향 어텐션)와 <b>DrQA</b>(문서 검색기 + 독해기) 같은 신경망 모델이 나왔고, 2018년 이후에는 대규모 말뭉치로 사전학습한 <b>BERT를 기계 독해 데이터로 미세조정</b>하는 방식이 SQuAD에서 사람 수준에 이르렀다. 언어에 대한 일반 지식은 사전학습에서 얻고, 과제별 지식만 적은 데이터로 배우는 것이다.</p>
+    <p><span class="lab">[입력 구성]</span>질문과 지문을 <b>[CLS] 질문 [SEP] 지문 [SEP]</b>의 한 시퀀스로 이어 붙이고, 세그먼트 임베딩으로 어느 쪽이 질문이고 지문인지 구분한다. BERT의 셀프 어텐션이 질문과 지문의 모든 토큰을 서로 비교하며 토큰마다 문맥이 반영된 벡터 h<sub>i</sub>를 만든다.</p>
+    <p><span class="lab">[시작 · 끝 예측]</span>출력층에는 <b>시작 벡터 S와 끝 벡터 E</b> 두 개만 새로 배운다. 각 지문 토큰의 h<sub>i</sub>와 S의 내적을 소프트맥스해 ‘여기가 답의 시작일 확률’을, E와의 내적으로 ‘끝일 확률’을 구한다. 그리고 <b>시작 ≤ 끝</b>인 조합 중 시작 점수 + 끝 점수가 가장 큰 구간을 답으로 고른다. 지문에 답이 없으면 [CLS] 위치를 가리키게 학습해 ‘답 없음’을 표현한다(SQuAD 2.0).</p>
+    <p><span class="lab">[stride]</span>BERT는 한 번에 512토큰까지만 읽는다. 지문이 길면 <b>겹치게 잘라</b> 여러 조각으로 나누는데, 겹치는 폭이 stride다. 경계에 걸친 답이 잘리지 않도록 겹쳐 자르고, 조각마다 찾은 후보 중 점수가 가장 높은 것을 고른다.</p>
+    <p><span class="lab">[EM과 F1]</span><b>EM(Exact Match)</b>은 예측이 정답과 <b>글자 그대로 완전히 같은 비율</b>이라 ‘1930년’과 ‘1930’도 틀린다. <b>F1</b>은 예측과 정답을 토큰으로 나눠 <b>겹치는 토큰의 정밀도와 재현율의 조화평균</b>을 구하므로 부분 점수를 준다. 그래서 같은 모델에서 F1이 EM보다 늘 같거나 높다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 11주차 ===================== -->
+<section class="sec pb" id="w11">
+  <div class="sec-head"><span class="sec-badge">W11</span><h2 class="sec-title">11주차 · 자연어처리 딥러닝 Ⅰ<small>표현 학습 · 순전파 · 역전파 · 원핫 · 분포 가설 · CBOW · Skip-gram · 네거티브 샘플링 · Text-CNN</small></h2></div>
+<article class="q" id="q-11-0" data-k="11-0" data-w="11" data-star="1">
+  <div class="q-h"><span class="q-no">11-0</span><span class="q-wk">11주차 전체 흐름</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 자연어처리가 <b>특징 공학에서 표현 학습으로</b> 넘어간 과정을 설명하고, 11주차의 문장 분류 파이프라인(토큰화 → 사전 → 임베딩 → 합성곱 · 풀링 → 분류)을 단계별로 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 딥러닝이 자연어처리에 가져온 변화를 쓰시오.</li><li>Q. 11주차 파이프라인에서 12 · 14주차에 바뀌는 부분은 어디인가?</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week11.html#s1">11.1 딥러닝과 NLP</a><a class="go-a" href="nlp-week11.html#s12">11.12 전체 파이프라인</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p>전통적인 자연어처리에서는 사람이 먼저 <b>어떤 특징을 볼지</b> 정했다. 스팸을 거르려면 ‘무료’라는 단어가 몇 번 나오는지, 품사가 무엇인지, 앞뒤 단어가 무엇인지를 사람이 골라 숫자로 만들어 분류기에 넣었다. 이것이 <b>특징 공학</b>이다. 성능이 특징을 얼마나 잘 설계했느냐에 달려 있었고, 과제가 바뀌면 특징을 다시 짜야 했다.</p>
+    <p>딥러닝은 이 일을 모델에 넘겼다. 원시 입력을 넣으면 <b>신경망이 과제에 쓸모 있는 표현을 스스로 배운다</b>. 이것이 <b>표현 학습</b>이다. 단어도 사람이 정한 번호가 아니라 학습된 <b>밀집 벡터</b>로 표현되고, 그 벡터는 비슷한 문맥의 단어끼리 가까워진다. 한 번 배운 표현을 다른 과제에 옮겨 쓰는 것도 가능해져, 이후 사전학습 언어 모델로 이어진다.</p>
+    <p>이 생각을 그대로 담은 것이 11주차의 문장 분류 파이프라인이다. ‘이 영화 정말 재미있다’라는 문장이 들어오면, 먼저 형태소나 BPE로 <b>토큰화</b>한다. 다음으로 자주 나오는 토큰부터 번호를 매긴 <b>단어 사전</b>을 만들고, 사전에 없는 말은 &lt;UNK&gt;로 둔다. 번호만으로는 의미가 없으므로 <b>임베딩</b>이 번호를 학습되는 벡터로 바꾼다. word2vec으로 미리 배운 벡터를 가져오거나, Embedding 계층에서 처음부터 함께 배운다.</p>
+    <p>이제 벡터들이 늘어선 문장에 <b>1차원 합성곱</b>을 건다. 폭 3짜리 필터는 연속된 세 단어, 곧 3-gram을 보는 패턴 탐지기다. ‘정말 재미있다’ 같은 패턴이 어디에 있든 그 자리에서 크게 반응한다. <b>전역 최대 풀링</b>은 필터마다 문장 전체에서 가장 큰 반응 하나만 남겨, 문장 길이와 상관없이 고정 길이 벡터를 만든다. 마지막으로 <b>Dense + 시그모이드(또는 소프트맥스)</b>가 긍정 · 부정을 분류한다.</p>
+    <p>이 골격은 뒤에도 계속 쓰인다. 12주차에는 ‘합성곱 · 풀링’ 자리에 <b>RNN · LSTM</b>이, 14주차에는 <b>트랜스포머</b>가 들어간다. 토큰화 → 사전 → 임베딩 → 문맥을 읽는 층 → 출력층이라는 뼈대는 그대로다.</p>
+  </details>
+</article>
+<article class="q" id="q-11-1" data-k="11-1" data-w="11">
+  <div class="q-h"><span class="q-no">11-1</span><span class="q-wk">11주차 11.2 · 11.3절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 신경망이 학습하는 과정을 <b>순전파 → 손실 → 역전파 → 경사하강법</b> 순서로 설명하고, 과적합을 판단하고 막는 방법을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 활성화 함수가 필요한 이유와 ReLU의 장점을 설명하시오.</li><li>Q. 배치 · 미니배치 · 에폭 · 이터레이션을 구분하시오.</li><li>Q. 학습률이 너무 크거나 작을 때의 문제를 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week11.html#s2">11.2 신경망 기초</a><a class="go-a" href="nlp-week11.html#s3">11.3 학습의 실제</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[순전파]</span>입력 x가 들어오면 층마다 가중치를 곱하고 편향을 더한 뒤(z = Wx + b) <b>활성화 함수</b>를 통과시켜 다음 층으로 넘긴다. 활성화 함수가 없으면 층을 아무리 쌓아도 선형 변환 하나와 같으므로, 비선형성을 주기 위해 넣는다. 깊은 신경망에서는 시그모이드의 기울기 소실을 피하려고 <b>ReLU</b>를 주로 쓴다. 마지막 층은 분류라면 <b>소프트맥스</b>로 클래스 확률을 낸다.</p>
+    <p><span class="lab">[손실]</span>예측이 정답에서 얼마나 벗어났는지를 숫자 하나로 잰다. 회귀는 평균제곱오차(MSE), 분류는 <b>교차 엔트로피</b>(정답 클래스 확률의 −log)를 쓴다. 정답 확률이 1에 가까우면 손실이 0에 가깝고, 0에 가까우면 크게 벌한다.</p>
+    <p><span class="lab">[역전파]</span>손실을 줄이려면 각 가중치를 어느 방향으로 얼마나 바꿀지, 곧 <b>손실에 대한 기울기</b>를 알아야 한다. 역전파는 출력층에서 입력층 쪽으로 <b>연쇄 법칙</b>을 거꾸로 적용해 모든 가중치의 기울기를 한 번에 구한다.</p>
+    <p><span class="lab">[경사하강법]</span>구한 기울기의 반대 방향으로 조금씩 이동한다. W ← W − η · ∂L/∂W이고, η가 <b>학습률</b>이다. 너무 크면 최솟값을 지나쳐 발산하고, 너무 작으면 학습이 매우 느리다. 데이터를 조금씩 나눈 <b>미니배치</b>마다 갱신하는 SGD를 기본으로, 관성을 더한 Momentum, 학습률을 조절하는 RMSProp, 둘을 합친 <b>Adam</b>을 많이 쓴다. 이 네 단계를 반복하는 것이 학습의 본질이다.</p>
+    <p><span class="lab">[과적합]</span><b>학습 곡선</b>을 그려, 학습 손실은 계속 내려가는데 <b>검증 손실이 다시 올라가기 시작하면</b> 과적합이다. 모델이 학습 데이터를 외워 처음 보는 데이터에 약해진 것이다. 학습 중 뉴런을 무작위로 끄는 <b>드롭아웃</b>, 가중치가 커지지 않게 벌점을 주는 <b>L1 · L2 규제</b>, 검증 손실이 나빠지기 전에 멈추는 <b>조기 종료</b>, 데이터를 늘리는 방법으로 막는다.</p>
+  </details>
+</article>
+<article class="q" id="q-11-2" data-k="11-2" data-w="11" data-star="1">
+  <div class="q-h"><span class="q-no">11-2</span><span class="q-wk">11주차 11.4 · 11.5절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 원핫 인코딩의 <b>두 가지 한계</b>를 설명하고, 이를 해결하는 분산 표현의 근거인 <b>분포 가설</b>과 <b>통계 기반 · 추론 기반</b> 방법을 비교하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 동시발생 행렬 · PPMI · SVD로 단어 벡터를 만드는 과정을 설명하시오.</li><li>Q. 통계 기반 방법의 한계를 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week11.html#s4">11.4 원핫 → 분산 표현</a><a class="go-a" href="nlp-week11.html#s5">11.5 분포 가설</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[원핫의 한계]</span>원핫 인코딩은 단어집 크기 V만큼의 벡터에서 자기 자리만 1이고 나머지는 0이다. 첫째, 단어가 수만 개면 벡터도 수만 차원이고 거의 다 0이라 <b>차원의 저주</b>에 빠진다. 둘째, 모든 단어 벡터가 서로 <b>직교</b>해 어떤 두 단어의 내적 · 코사인 유사도도 0이다. ‘고양이’와 ‘강아지’나 ‘고양이’와 ‘자동차’나 똑같이 멀다. 곧 <b>의미를 담지 못한다</b>.</p>
+    <p><span class="lab">[분포 가설]</span>해결은 단어를 짧고 촘촘한 실수 벡터, 곧 <b>분산 표현</b>으로 나타내는 것이다. 그 벡터를 어떻게 정하느냐의 근거가 <b>분포 가설</b>이다. ‘단어의 의미는 그 단어 주변에 나오는 단어들(맥락)이 만든다.’ ‘마셨다’ 앞에 ‘커피’도 ‘우유’도 나오니, 두 단어는 비슷한 맥락을 공유하고 비슷한 의미를 가질 것이다.</p>
+    <p><span class="lab">[통계 기반]</span>말뭉치 전체에서 단어마다 주변 단어가 몇 번 나왔는지 세어 <b>동시발생 행렬</b>을 만든다. ‘the’처럼 어디에나 나오는 단어의 영향을 줄이려고 <b>PPMI</b>(점별 상호정보량의 음수를 0으로 자른 값)로 바꾸고, <b>SVD로 차원을 줄여</b> 밀집 벡터를 얻는다. 말뭉치 전체의 통계를 한 번에 쓰지만, 어휘가 V개면 V × V 행렬을 다뤄야 하고 SVD 비용이 O(V³)라 대규모 말뭉치에서는 계산이 불가능하다. 새 단어가 생기면 처음부터 다시 계산해야 한다.</p>
+    <p><span class="lab">[추론 기반]</span>반대로 추론 기반 방법은 ‘맥락이 주어지면 가운데 단어를 맞혀라’ 같은 <b>예측 문제</b>를 신경망에 풀게 하고, 그 과정에서 배운 가중치를 단어 벡터로 쓴다. 데이터를 <b>미니배치로 나눠 조금씩</b> 학습하므로 말뭉치가 아무리 커도 다룰 수 있고, 새 단어가 생겨도 이어서 학습하면 된다. 이것이 word2vec(CBOW · Skip-gram)이다.</p>
+  </details>
+</article>
+<article class="q" id="q-11-3" data-k="11-3" data-w="11" data-star="1">
+  <div class="q-h"><span class="q-no">11-3</span><span class="q-wk">11주차 11.6 · 11.7절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. word2vec의 <b>CBOW</b>와 <b>Skip-gram</b>을 입력 · 출력 · 손실 함수로 비교하고, 학습이 끝난 뒤 단어 벡터가 어디에 남는지 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. “you say goodbye and I say hello”에서 윈도우 1의 맥락과 타깃을 쓰시오.</li><li>Q. Skip-gram이 저빈도 단어에 강한 이유를 설명하시오.</li><li>Q. 단어 벡터로 유추 문제(king − man + woman)를 푸는 원리를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week11.html#s6">11.6 CBOW</a><a class="go-a" href="nlp-week11.html#s7">11.7 Skip-gram</a><a class="go-a" href="nlp-week11.html#s9">11.9 평가 · 유추</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[CBOW]</span><b>CBOW</b>는 주변 단어로 가운데 단어를 맞힌다. 윈도우가 1이면 ‘you ? goodbye’에서 맥락 you와 goodbye를 보고 타깃 say를 예측한다. 맥락 단어들의 원핫 벡터에 입력 가중치 W<sub>in</sub>(V × H)을 곱해 각각 H차원 벡터를 얻고, 이것들을 <b>평균</b>해 은닉층을 만든 뒤, 출력 가중치 W<sub>out</sub>(H × V)을 곱하고 소프트맥스해 V개 단어 중 타깃의 확률을 낸다. 손실은 −log P(w<sub>t</sub> | w<sub>t−1</sub>, w<sub>t+1</sub>)이다.</p>
+    <p><span class="lab">[Skip-gram]</span><b>Skip-gram</b>은 CBOW를 뒤집어, 가운데 단어 하나로 주변 단어들을 맞힌다. say를 보고 you와 goodbye를 예측한다. 은닉층은 타깃 단어 하나의 벡터이고, 출력층은 맥락 개수만큼의 예측을 한다. 손실은 맥락마다의 손실을 더한 −log P(w<sub>t−1</sub> | w<sub>t</sub>) − log P(w<sub>t+1</sub> | w<sub>t</sub>)이다.</p>
+    <p><span class="lab">[비교]</span>CBOW는 여러 맥락을 평균해 한 번 예측하므로 <b>빠르고</b>, 자주 나오는 단어에 강하다. Skip-gram은 단어 하나로 여러 맥락을 각각 맞혀야 하는 더 어려운 문제를 풀어 학습이 느리지만, 단어마다 더 많은 학습 신호를 받기 때문에 <b>저빈도 단어와 유추 과제에서 대체로 더 좋은 벡터</b>를 만든다.</p>
+    <p><span class="lab">[벡터는 어디에]</span>학습의 목적은 예측 자체가 아니라 그 과정에서 생긴 가중치다. <b>W<sub>in</sub>의 각 행</b>이 곧 그 단어의 벡터이고, 보통 이것을 단어 벡터로 쓴다. 이렇게 배운 벡터 공간에서는 비슷한 문맥의 단어가 가까이 모이고, king − man + woman이 queen 근처에 오는 식으로 <b>관계가 방향으로 표현</b>된다. 거리는 코사인 유사도로 잰다.</p>
+  </details>
+</article>
+<article class="q" id="q-11-4" data-k="11-4" data-w="11">
+  <div class="q-h"><span class="q-no">11-4</span><span class="q-wk">11주차 11.8절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 어휘가 커질 때 word2vec의 <b>병목</b>이 어디서 생기는지 설명하고, <b>Embedding 계층</b>과 <b>네거티브 샘플링</b>이 각각 그 병목을 어떻게 해결하는지 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 네거티브 샘플링의 손실 함수를 쓰고 의미를 설명하시오.</li><li>Q. 네거티브 샘플을 뽑을 때 빈도에 0.75제곱을 하는 이유는?</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week11.html#s8">11.8 학습의 고속화</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[병목 두 곳]</span>어휘가 100만 개라고 하자. 첫째 병목은 <b>입력층</b>이다. 맥락 단어를 100만 차원 원핫 벡터로 만들어 W<sub>in</sub>과 행렬 곱을 하는데, 결과는 결국 W<sub>in</sub>의 한 행을 꺼내는 것과 같다. 둘째 병목은 <b>출력층</b>이다. 은닉층에 W<sub>out</sub>을 곱해 100만 개 점수를 모두 구하고, 소프트맥스 분모에서 100만 개의 exp를 더해야 한다. 학습 샘플 하나마다 이 계산을 반복하니 감당할 수 없다.</p>
+    <p><span class="lab">[Embedding 계층]</span>첫째 병목은 행렬 곱을 하지 않고 <b>단어 번호에 해당하는 행만 바로 꺼내는</b> Embedding 계층으로 푼다. 결과는 같고 계산은 거의 들지 않는다. 역전파 때도 꺼낸 그 행에만 기울기를 더해 준다.</p>
+    <p><span class="lab">[네거티브 샘플링]</span>둘째 병목은 문제를 바꿔서 푼다. ‘100만 단어 중 정답이 무엇인가’라는 <b>다중 분류</b>를, ‘이 단어가 정답인가 아닌가’라는 <b>이진 분류</b>로 근사한다. 정답 단어 하나(긍정 예)에 대해서는 ‘맞다’를, 무작위로 뽑은 오답 단어 k개(부정 예)에 대해서는 ‘아니다’를 맞히게 한다. 손실은 −log σ(정답 점수) − Σ log σ(−오답 점수)이고, 계산할 출력이 V개에서 <b>k + 1개</b>로 줄어든다(k는 보통 5~20).</p>
+    <p><span class="lab">[오답 뽑기]</span>부정 예는 단어 빈도에 따라 뽑되, 빈도에 <b>0.75제곱</b>을 해 자주 나오는 단어의 확률을 조금 낮추고 드문 단어의 확률을 조금 높인다. 그래야 ‘the’만 계속 뽑히지 않고 드문 단어도 오답으로 등장해 학습된다.</p>
+  </details>
+</article>
+<article class="q" id="q-11-5" data-k="11-5" data-w="11">
+  <div class="q-h"><span class="q-no">11-5</span><span class="q-wk">11주차 11.10 · 11.11절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 텍스트에 합성곱을 적용하는 <b>Text-CNN</b>(Kim, 2014)의 구조를 설명하고, <b>1차원 합성곱</b>과 <b>전역 최대 풀링</b>이 문장 분류에서 하는 역할을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 입력 길이 100, 커널 5, 패딩 0, 스트라이드 1인 Conv1D의 출력 길이를 구하시오.</li><li>Q. Text-CNN에서 임베딩 층을 쓰는 세 가지 방식(무작위 · 고정 · 미세조정)을 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week11.html#s10">11.10 CNN 기본 요소</a><a class="go-a" href="nlp-week11.html#s11">11.11 Text-CNN</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[왜 1차원인가]</span>영상은 가로 · 세로로 펼쳐진 2차원이지만, 문장은 <b>단어가 한 줄로 늘어선</b> 1차원 순서열이다. 문장을 (단어 수 × 임베딩 차원) 행렬로 놓고, 필터의 폭을 <b>임베딩 차원 전체</b>로 맞춰 <b>단어 방향으로만</b> 미끄러지게 하는 것이 1차원 합성곱이다. 출력 길이는 (n + 2p − k) / s + 1이므로 길이 100, 커널 5, 패딩 0, 스트라이드 1이면 96이다.</p>
+    <p><span class="lab">[합성곱 = n-gram 탐지기]</span>폭 3짜리 필터는 연속된 세 단어를 한꺼번에 보고, ‘정말 재미없다’ 같은 특정 패턴과 비슷하면 크게 반응한다. 필터를 여러 개 두면 각각 다른 패턴을 맡고, 같은 필터를 모든 위치에 쓰므로(<b>가중치 공유</b>) 그 패턴이 문장 <b>어디에 있든</b> 잡아낸다.</p>
+    <p><span class="lab">[전역 최대 풀링]</span>필터 하나가 만든 반응 열에서 <b>가장 큰 값 하나만</b> 남긴다. 그러면 ‘그 패턴이 문장 어딘가에 강하게 있었는가’만 위치와 상관없이 요약되고, 문장 길이가 달라도 <b>필터 수만큼의 고정 길이 벡터</b>가 나온다.</p>
+    <p><span class="lab">[Text-CNN 구조]</span>Kim(2014)은 임베딩 → <b>폭 3 · 4 · 5 필터를 병렬로</b>(각 100개) 적용 → 각각 전역 최대 풀링 → 이어 붙이기 → 드롭아웃 → 완전연결 + 소프트맥스로 분류했다. 3 · 4 · 5-gram을 동시에 보는 셈이다. 임베딩은 무작위로 시작해 함께 학습하거나, 미리 학습한 word2vec을 <b>고정</b>하거나, 가져와서 <b>미세조정</b>할 수 있고, 둘을 함께 쓰는 다중 채널도 있다. 구조가 단순하고 빠르면서 감성 분석 같은 문장 분류에서 강했지만, 필터 폭보다 먼 단어 사이의 관계는 보지 못해 12주차 RNN으로 이어진다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 12주차 ===================== -->
+<section class="sec pb" id="w12">
+  <div class="sec-head"><span class="sec-badge">W12</span><h2 class="sec-title">12주차 · 자연어처리 딥러닝 Ⅱ<small>순차 데이터 · RNN · BPTT · 기울기 소실 · LSTM · GRU · Seq2Seq · 교사 강요 · 빔 서치 · 어텐션</small></h2></div>
+<article class="q" id="q-12-0" data-k="12-0" data-w="12" data-star="1">
+  <div class="q-h"><span class="q-no">12-0</span><span class="q-wk">12주차 전체 흐름</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 순차 데이터를 다루는 모델이 <b>RNN → LSTM · GRU → Seq2Seq → 어텐션</b>으로 발전한 과정을 각 단계의 한계와 해결로 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. MLP로 문장을 처리할 때의 한계를 쓰시오.</li><li>Q. 어텐션이 Seq2Seq의 어떤 문제를 해결했는지 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week12.html#s11">12.1.1 순차 데이터</a><a class="go-a" href="nlp-week12.html#s15">12.1.5 LSTM</a><a class="go-a" href="nlp-week12.html#s24">12.2.4 병목</a><a class="go-a" href="nlp-week12.html#s25">12.2.5 어텐션</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p>‘개가 사람을 물었다’와 ‘사람이 개를 물었다’는 같은 단어로 이루어졌지만 뜻이 정반대다. 문장은 <b>순서가 의미를 만드는 순차 데이터</b>이고, 길이도 제각각이다. 11주차까지의 MLP는 입력 크기가 고정이고 순서를 따로 다루지 않으니, 이런 데이터를 담기에 맞지 않았다.</p>
+    <p>그래서 나온 것이 <b>RNN</b>이다. RNN은 단어를 하나씩 읽으면서 지금까지 읽은 내용을 <b>은닉 상태 h</b>에 담아 다음 시점으로 넘긴다. h<sub>t</sub> = tanh(W<sub>x</sub>x<sub>t</sub> + W<sub>h</sub>h<sub>t−1</sub> + b)이고, 모든 시점에서 <b>같은 가중치를 다시 쓰므로</b> 문장 길이가 달라도 처리할 수 있다. 그런데 학습할 때 기울기가 시간을 거슬러 가며 같은 W<sub>h</sub>를 계속 곱하게 되어, 1보다 작으면 <b>기울기가 사라지고</b> 크면 <b>폭주한다</b>. 결국 RNN은 문장 앞쪽의 정보를 끝까지 기억하지 못하는 <b>장기 의존성 문제</b>에 부딪혔다.</p>
+    <p><b>LSTM</b>은 이 문제를 기억 통로를 따로 두어 풀었다. 은닉 상태와 별도로 <b>셀 상태 C</b>를 두고, 망각 · 입력 · 출력 <b>게이트</b>가 무엇을 지우고 무엇을 새로 쓰고 무엇을 내보낼지 학습한다. 셀 상태가 곱셈이 아니라 <b>덧셈으로 갱신</b>되기 때문에 기울기가 먼 과거까지 덜 줄어든 채 흐른다. <b>GRU</b>는 이를 게이트 2개로 줄인 경량판이다.</p>
+    <p>이제 문장 하나를 읽는 것은 가능해졌지만, 번역처럼 <b>입력 문장을 다른 길이의 출력 문장으로 바꾸는</b> 과제가 남았다. <b>Seq2Seq</b>는 RNN 두 개를 이어 붙였다. <b>인코더</b>가 입력 문장을 끝까지 읽어 마지막 은닉 상태, 곧 <b>문맥 벡터</b> 하나로 요약하고, <b>디코더</b>가 그 벡터에서 출발해 출력 단어를 하나씩 만든다. 그런데 문장이 아무리 길어도 <b>고정 길이 벡터 하나</b>에 모든 것을 담아야 하니, 긴 문장일수록 정보가 새어 나가 번역 품질이 급격히 떨어졌다.</p>
+    <p>마지막 해결이 <b>어텐션</b>이다. 인코더의 마지막 상태만 쓰지 말고 <b>모든 시점의 은닉 상태를 남겨 두고</b>, 디코더가 단어를 하나 낼 때마다 그 단어와 관련 있는 입력 위치에 큰 가중치를 주어 <b>시점마다 다른 문맥 벡터</b>를 만든다. ‘school’을 낼 때는 ‘학교’를, ‘went’를 낼 때는 ‘갔다’를 본다. 이로써 긴 문장에서도 번역 품질이 유지되었고, 이 생각을 끝까지 밀어 순환 구조를 아예 없앤 것이 14주차 <b>트랜스포머</b>다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-1" data-k="12-1" data-w="12">
+  <div class="q-h"><span class="q-no">12-1</span><span class="q-wk">12주차 12.1.2 ~ 12.1.4절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. RNN의 순전파 구조와 <b>가중치 공유</b>의 의미를 설명하고, <b>BPTT</b> 과정에서 기울기 소실 · 폭주가 생기는 원리와 대책을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 가중치를 시점마다 다르게 두면 어떤 문제가 생기는가?</li><li>Q. 기울기 클리핑은 소실과 폭주 중 어느 쪽의 대책인가?</li><li>Q. 잘라낸 BPTT(Truncated BPTT)를 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week12.html#s12">12.1.2 RNN 구조</a><a class="go-a" href="nlp-week12.html#s14">12.1.4 BPTT · 소실 · 폭주</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[순전파]</span>RNN은 시점 t마다 입력 x<sub>t</sub>와 직전 은닉 상태 h<sub>t−1</sub>을 받아 <b>h<sub>t</sub> = tanh(W<sub>x</sub>x<sub>t</sub> + W<sub>h</sub>h<sub>t−1</sub> + b)</b>를 계산하고, 필요하면 y<sub>t</sub> = W<sub>y</sub>h<sub>t</sub>로 출력을 낸다. h는 지금까지 읽은 내용을 요약한 기억이다. 이를 시간 방향으로 펼치면 같은 셀이 시점 수만큼 이어진 깊은 신경망처럼 보인다.</p>
+    <p><span class="lab">[가중치 공유]</span>펼친 셀들은 모두 <b>같은 W<sub>x</sub>, W<sub>h</sub>, b를 쓴다</b>. 시점마다 다른 가중치를 두면 파라미터가 문장 길이에 비례해 늘고, 학습 때 본 길이와 다른 문장은 처리할 수 없다. 공유하기 때문에 ‘어느 위치에 나오든 같은 규칙으로 읽는다’는 성질이 생기고 길이가 자유롭다.</p>
+    <p><span class="lab">[BPTT]</span>학습은 펼친 그물 위에서 역전파를 하는 <b>시간 역전파(BPTT)</b>로 한다. 손실의 기울기가 마지막 시점에서 첫 시점 쪽으로 거슬러 가는데, 한 칸 갈 때마다 W<sub>h</sub>와 tanh의 미분이 곱해진다. 그래서 먼 과거로 갈수록 <b>같은 수를 여러 번 곱한 것</b>이 된다. 그 크기가 1보다 작으면 0.9<sup>50</sup> ≈ 0.005처럼 <b>기울기가 사라져</b> 앞쪽 단어에서 배울 신호가 없어지고, 1보다 크면 1.1<sup>50</sup> ≈ 117처럼 <b>폭주해</b> 가중치가 발산한다. 문장이 길면 계산 비용도 크므로 일정 길이로 잘라 역전파하는 <b>잘라낸 BPTT</b>를 쓰기도 한다.</p>
+    <p><span class="lab">[대책]</span><b>폭주</b>는 기울기의 크기가 임계값을 넘으면 잘라 내는 <b>기울기 클리핑</b>으로 막는다. 큰 기울기만 줄이고 작은 것은 그대로 두므로 소실에는 소용이 없다. <b>소실</b>은 구조를 바꿔야 풀린다. 게이트와 덧셈 갱신으로 기울기가 흐를 통로를 만든 <b>LSTM · GRU</b>가 그 대책이다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-2" data-k="12-2" data-w="12" data-star="1">
+  <div class="q-h"><span class="q-no">12-2</span><span class="q-wk">12주차 12.1.5절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. LSTM의 <b>셀 상태와 세 게이트</b>(망각 · 입력 · 출력)가 하는 일을 순서대로 설명하고, LSTM이 <b>기울기 소실을 완화하는 이유</b>를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 망각 게이트의 편향 b<sub>f</sub>를 크게 초기화하면 어떤 효과가 있는가?</li><li>Q. LSTM의 파라미터 수가 SimpleRNN의 약 4배인 이유는?</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week12.html#s15">12.1.5 게이트와 LSTM</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[두 상태]</span>LSTM은 은닉 상태 h 말고 <b>셀 상태 C</b>라는 기억 통로를 하나 더 둔다. 셀 상태는 긴 기억을 실어 나르는 컨베이어 벨트이고, h는 그중 지금 내보낼 부분이다. 게이트는 시그모이드로 0~1 사이 값을 내어 <b>정보를 얼마나 통과시킬지</b> 정하는 밸브이며, 그 열림 정도도 학습된다.</p>
+    <p><span class="lab">[① 망각 게이트]</span>f<sub>t</sub> = σ(W<sub>f</sub>[h<sub>t−1</sub>, x<sub>t</sub>] + b<sub>f</sub>)는 지난 기억 C<sub>t−1</sub>에서 <b>무엇을 지울지</b> 정한다. 1이면 그대로 두고 0이면 지운다. 새 문장의 주어가 나오면 앞 주어의 성별 정보를 지우는 식이다.</p>
+    <p><span class="lab">[② 입력 게이트와 후보값]</span>i<sub>t</sub> = σ(…)는 <b>새 정보를 얼마나 쓸지</b>, C̃<sub>t</sub> = tanh(…)는 <b>쓸 후보 내용</b>을 정한다.</p>
+    <p><span class="lab">[③ 셀 상태 갱신]</span><b>C<sub>t</sub> = f<sub>t</sub> ⊙ C<sub>t−1</sub> + i<sub>t</sub> ⊙ C̃<sub>t</sub></b>. 지울 만큼 지우고 쓸 만큼 더한다. 핵심은 이 갱신이 <b>덧셈</b>이라는 점이다.</p>
+    <p><span class="lab">[④ 출력 게이트]</span>o<sub>t</sub> = σ(…)가 셀 상태 중 <b>무엇을 내보낼지</b> 정하고, h<sub>t</sub> = o<sub>t</sub> ⊙ tanh(C<sub>t</sub>)가 이번 시점의 출력이자 다음 시점의 입력이 된다.</p>
+    <p><span class="lab">[소실을 완화하는 이유]</span>SimpleRNN에서는 기울기가 한 시점을 거슬러 갈 때마다 W<sub>h</sub>와 tanh 미분을 곱해 줄어들었다. LSTM의 셀 상태는 덧셈으로 이어져 있어, C<sub>t</sub>에서 C<sub>t−1</sub>로 가는 기울기는 <b>망각 게이트 값 f<sub>t</sub>만 곱해진다</b>. f가 1에 가까우면 기울기가 거의 줄지 않고 먼 과거까지 흐른다. 그래서 망각 게이트 편향을 크게 초기화해 처음부터 f ≈ 1로 시작하면 긴 기억을 배우기 쉽다. 대신 게이트 셋과 후보값이 각각 가중치를 가지므로 파라미터는 SimpleRNN의 <b>약 4배</b>다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-3" data-k="12-3" data-w="12">
+  <div class="q-h"><span class="q-no">12-3</span><span class="q-wk">12주차 12.1.6절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. GRU를 LSTM과 비교하고, RNN의 확장인 <b>심층 RNN</b>과 <b>양방향 RNN</b>의 구조와 쓰임, 한계를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. SimpleRNN · LSTM · GRU를 게이트 수 · 상태 · 파라미터 · 장기 의존성으로 비교하시오.</li><li>Q. 양방향 LSTM을 실시간 음성 인식에 쓸 수 없는 이유는?</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week12.html#s16">12.1.6 GRU · 확장</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[GRU]</span><b>GRU</b>(Cho et al., 2014)는 LSTM을 가볍게 만든 구조다. 셀 상태를 없애고 <b>은닉 상태 h 하나만</b> 유지하며, 게이트를 <b>리셋 · 업데이트 두 개</b>로 줄였다. 업데이트 게이트 z는 h<sub>t</sub> = (1 − z) ⊙ h<sub>t−1</sub> + z ⊙ h̃<sub>t</sub>처럼 <b>z와 1 − z를 짝으로</b> 써서, LSTM에서 망각과 입력 두 게이트가 나눠 하던 ‘지우기와 쓰기’를 한 게이트로 한다. 리셋 게이트는 후보 h̃를 만들 때 과거를 얼마나 참고할지 정한다. 파라미터는 SimpleRNN의 약 3배로 LSTM(약 4배)보다 적어 빠르고, 성능은 데이터에 따라 LSTM과 비슷하거나 엇갈린다. 그래서 보통 둘 다 시도해 본다. 둘 다 SimpleRNN보다는 긴 문맥에 강하다. 참고로 SimpleRNN은 경량판이 아니라 <b>가장 먼저 나온 원조(Elman RNN)</b>다.</p>
+    <p><span class="lab">[심층 RNN]</span>은닉층을 위로 여러 층 쌓아 표현력을 높인다. 아래층이 매 시점의 출력을 위층에 넘겨야 하므로 Keras에서는 아래층에 <b>return_sequences = True</b>를 준다. 층을 쌓을수록 과적합과 학습 시간이 늘어난다.</p>
+    <p><span class="lab">[양방향 RNN]</span>정방향 RNN은 왼쪽 문맥만, 역방향 RNN은 오른쪽 문맥만 본다. 둘을 함께 돌려 각 시점의 두 은닉 상태를 이어 붙이면 <b>앞뒤 문맥을 모두 반영한 표현</b>이 된다. ‘배를 먹었다’의 ‘배’는 뒤의 ‘먹었다’를 봐야 과일인 줄 알 수 있다. 그래서 문장 전체가 이미 주어진 <b>품사 태깅 · 개체명 인식</b>에 유리하다(13주차 Bi-LSTM-CRF). 대신 역방향 RNN은 <b>아직 들어오지 않은 미래 입력</b>이 필요하므로, 실시간 음성 인식이나 다음 단어를 생성하는 언어 모델 · 번역 디코더에는 쓸 수 없다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-4" data-k="12-4" data-w="12">
+  <div class="q-h"><span class="q-no">12-4</span><span class="q-wk">12주차 12.2.1 ~ 12.2.3절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. Seq2Seq의 <b>인코더-디코더 구조</b>를 설명하고, 학습 때의 <b>교사 강요(teacher forcing)</b>와 그로 인한 노출 편향, 추론 때의 <b>그리디 · 빔 서치</b>를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 빔 크기를 키울 때의 장단점을 쓰시오.</li><li>Q. 디코더의 첫 입력과 생성 종료 조건을 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week12.html#s21">12.2.1 Seq2Seq</a><a class="go-a" href="nlp-week12.html#s22">12.2.2 인코더-디코더</a><a class="go-a" href="nlp-week12.html#s23">12.2.3 학습 · 디코딩</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[구조]</span>Seq2Seq는 <b>길이가 다른 두 순차열을 잇는</b> 모델이다. <b>인코더 RNN</b>이 입력 문장 ‘나는 학교에 갔다’를 끝까지 읽고 마지막 은닉 상태를 <b>문맥 벡터 c</b>로 넘긴다. <b>디코더 RNN</b>은 c를 초기 상태로 받아 시작 토큰 &lt;sos&gt;에서 출발해, 매 시점 직전 출력 단어를 입력으로 받아 다음 단어를 소프트맥스로 예측한다. ‘I → went → to → school’을 내고 종료 토큰 &lt;eos&gt;가 나오면 멈춘다. 번역 · 요약 · 대화처럼 입력과 출력 길이가 다른 과제에 쓰인다.</p>
+    <p><span class="lab">[교사 강요]</span>학습 초기 디코더는 엉뚱한 단어를 내기 쉽다. 그 틀린 단어를 다음 입력으로 넣으면 오류가 꼬리를 물어 학습이 잘 안 된다. 그래서 학습 때는 디코더의 예측 대신 <b>정답 단어를 다음 입력으로</b> 넣는다. 이것이 교사 강요이고, 학습이 빠르고 안정된다.</p>
+    <p><span class="lab">[노출 편향]</span>하지만 추론 때는 정답이 없으니 <b>자기가 낸 단어</b>를 다음 입력으로 써야 한다. 학습 때 한 번도 자기 실수를 입력으로 받아 본 적이 없으니, 한 번 틀리면 처음 보는 상황이 되어 오류가 누적된다. 학습과 추론의 입력 분포가 다른 이 문제가 <b>노출 편향</b>이다. 일정 확률로 자기 예측을 섞어 넣는 scheduled sampling 같은 방법으로 줄인다.</p>
+    <p><span class="lab">[그리디와 빔]</span>추론에서 매 시점 <b>가장 확률이 높은 단어 하나만</b> 고르는 것이 그리디 디코딩이다. 빠르지만 지금 최선이 문장 전체로는 최선이 아닐 수 있고, 한 번 고르면 되돌릴 수 없다. <b>빔 서치</b>는 매 시점 누적 확률이 높은 <b>후보 문장 k개를 유지</b>하며 넓혀 나가 마지막에 가장 좋은 것을 고른다. k를 키우면 더 좋은 문장을 찾을 가능성이 커지지만 계산이 늘고, 너무 크면 짧고 무난한 문장을 선호하는 경향이 생겨 길이 정규화를 함께 쓴다.</p>
+  </details>
+</article>
+<article class="q" id="q-12-5" data-k="12-5" data-w="12" data-star="1">
+  <div class="q-h"><span class="q-no">12-5</span><span class="q-wk">12주차 12.2.4 ~ 12.2.6절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. Seq2Seq의 <b>고정 길이 문맥 벡터 병목</b>을 설명하고, <b>어텐션</b>의 계산 단계(스코어 → 정렬 가중치 → 문맥 벡터)와 스코어 함수, Query · Key · Value 관점을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 인코더 상태 (1, 0) · (0, 1) · (1, 1)과 스코어 (2, 0, 2)로 정렬 가중치와 문맥 벡터를 구하시오.</li><li>Q. Bahdanau 어텐션과 Luong 어텐션을 비교하시오.</li><li>Q. 정렬 행렬 히트맵을 어떻게 읽는지 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week12.html#s24">12.2.4 병목</a><a class="go-a" href="nlp-week12.html#s25">12.2.5 어텐션</a><a class="go-a" href="nlp-week12.html#s26">12.2.6 정렬 · QKV</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[병목]</span>기존 Seq2Seq는 입력 문장이 아무리 길어도 <b>같은 크기의 벡터 하나</b>에 담아야 한다. 문장이 길수록 앞쪽 정보가 희석되어 BLEU가 급격히 떨어진다. 또 디코더는 ‘school’을 낼 때도 ‘went’를 낼 때도 <b>늘 같은 c</b>만 본다. 실제로는 출력 단어마다 봐야 할 입력 위치가 다른데도 말이다.</p>
+    <p><span class="lab">[해결 아이디어]</span><b>어텐션</b>(Bahdanau et al., 2015)은 인코더의 <b>모든 시점 은닉 상태 h<sub>1</sub> … h<sub>n</sub>을 남겨 두고</b>, 디코더가 단어를 하나 낼 때마다 그중 관련 있는 것을 골라 쓴다.</p>
+    <p><span class="lab">[계산 단계]</span>① <b>스코어</b> — 현재 디코더 상태 s<sub>t</sub>와 각 인코더 상태 h<sub>i</sub>의 관련도 e<sub>t,i</sub> = score(s<sub>t</sub>, h<sub>i</sub>)를 구한다. ② <b>정렬 가중치</b> — 스코어를 소프트맥스해 a<sub>t,i</sub>로 만든다. 모두 양수이고 합이 1이다. ③ <b>문맥 벡터</b> — c<sub>t</sub> = Σ a<sub>t,i</sub>h<sub>i</sub>, 곧 인코더 상태의 가중합이다. 시점 t마다 다르다. ④ c<sub>t</sub>와 s<sub>t</sub>를 이어 붙여 tanh를 거친 뒤 ⑤ 소프트맥스로 다음 단어를 예측한다.</p>
+    <p><span class="lab">[계산 예]</span>인코더 상태가 (1, 0) · (0, 1) · (1, 1)이고 스코어가 (2, 0, 2)이면, exp 값 7.389 · 1 · 7.389를 합 15.778로 나눠 가중치는 (0.468, 0.063, 0.468)이다. 문맥 벡터는 0.468(1, 0) + 0.063(0, 1) + 0.468(1, 1) = (0.937, 0.532)다. 스코어가 0인 위치도 가중치가 0은 아니다.</p>
+    <p><span class="lab">[스코어 함수]</span><b>dot</b>(sᵀh, 파라미터 없음), <b>general</b>(sᵀWh, 차원이 달라도 됨) — 이 둘이 Luong 방식이고, <b>concat</b>(vᵀtanh(W[s; h]), 작은 신경망) — 이것이 Bahdanau의 additive 방식이다.</p>
+    <p><span class="lab">[QKV 관점]</span>어텐션은 <b>질의(Query)</b>로 <b>열쇠(Key)</b>들과의 유사도를 재고, 그 가중치로 <b>값(Value)</b>을 섞는 검색으로 볼 수 있다. Seq2Seq에서는 디코더 상태가 Query, 인코더 상태가 Key이자 Value다. 내적을 √d<sub>k</sub>로 나눈 <b>scaled dot-product</b> softmax(QKᵀ/√d<sub>k</sub>)V가 트랜스포머의 핵심 연산이 된다. 학습된 가중치 a<sub>t,i</sub>를 히트맵으로 그리면 출력 단어가 입력의 어디를 봤는지, 곧 <b>정렬</b>이 드러나 해석에도 쓸모 있다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 13주차 ===================== -->
+<section class="sec pb" id="w13">
+  <div class="sec-head"><span class="sec-badge">W13</span><h2 class="sec-title">13주차 · 딥러닝 기반 형태소 분석 · 의미 분석 · 개체명 인식<small>교착어 · HMM · CRF · Bi-LSTM-CRF · Viterbi · 의미역 · 중의성 해소 · BIO · BIOES · 개체 F1</small></h2></div>
+<article class="q" id="q-13-0" data-k="13-0" data-w="13" data-star="1">
+  <div class="q-h"><span class="q-no">13-0</span><span class="q-wk">13주차 전체 흐름</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 한국어 형태소 분석이 어려운 이유에서 출발해, 형태소 분석 · 품사 태깅 방법이 <b>사전 · 규칙 → HMM · CRF → 딥러닝(Bi-LSTM-CRF) → 사전학습 모델</b>로 발전한 흐름을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 한국어를 어절 단위로 처리하면 안 되는 이유를 예를 들어 설명하시오.</li><li>Q. 딥러닝 이전 형태소 분석 방법의 한계를 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week13.html#s1">13.1 발전 흐름</a><a class="go-a" href="nlp-week13.html#s2">13.2 형태소 분석 개요</a><a class="go-a" href="nlp-week13.html#s4">13.4 HMM · CRF</a><a class="go-a" href="nlp-week13.html#s5">13.5 Bi-LSTM-CRF</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p>영어는 띄어쓰기 단위가 거의 단어 단위라 공백으로 자르면 대체로 단어가 나온다. 한국어는 다르다. ‘학교에서는’ 한 어절 안에 명사 ‘학교’, 조사 ‘에서’, 보조사 ‘는’이 붙어 있다. 한국어는 어근에 조사와 어미가 겹겹이 붙는 <b>교착어</b>라, 어절로 자르면 ‘학교가 · 학교를 · 학교에서’가 모두 다른 단어가 되어 어휘가 폭발하고 같은 뜻이 흩어진다. 그래서 의미를 가진 가장 작은 단위인 <b>형태소</b>로 쪼개고, 각 형태소에 <b>품사 태그</b>(세종 태그의 NNG · JKS · VV · EF …)를 붙이는 일이 한국어 처리의 첫 단계가 된다. 게다가 ‘감기는’이 ‘감기(명사) + 는’인지 ‘감(동사) + 기 + 는’인지처럼 <b>같은 어절이 여러 방식으로 분석될 수 있어</b> 문맥으로 골라야 한다.</p>
+    <p>처음에는 <b>사전과 규칙</b>으로 풀었다. 형태소 사전에서 가능한 분석 후보를 모두 만들고 접속 규칙으로 걸렀다. 정확하지만 사전에 없는 신조어에 약하고 규칙을 손으로 관리해야 했다.</p>
+    <p>다음은 <b>통계 모델</b>이다. <b>HMM</b>은 품사를 숨은 상태, 형태소를 관측값으로 보고 ‘이 품사 다음에 저 품사가 올 확률(전이)’과 ‘이 품사에서 이 형태소가 나올 확률(방출)’을 말뭉치에서 세어, 가장 그럴듯한 품사열을 Viterbi로 찾았다. 그러나 HMM은 현재 형태소가 현재 품사에만 의존한다고 가정해 주변 문맥을 자질로 쓰기 어렵다. <b>CRF</b>는 문장 전체를 보고 태그열의 조건부 확률을 직접 모델링해, 앞뒤 단어 · 접사 같은 <b>다양한 자질을 자유롭게</b> 넣을 수 있다. 다만 그 자질은 여전히 <b>사람이 설계</b>해야 했다.</p>
+    <p><b>딥러닝</b>은 그 자질 설계를 모델에 넘겼다. 세종 말뭉치의 형태 분석 말뭉치로 학습하며, FFNN · Seq2seq · CNN을 거쳐 대표 구조인 <b>Bi-LSTM-CRF</b>에 이르렀다. 임베딩이 음절 · 형태소를 벡터로 바꾸고, <b>Bi-LSTM</b>이 앞뒤 문맥을 모두 읽어 위치마다 태그 점수를 내고, <b>CRF 층</b>이 ‘B 다음에만 I가 온다’ 같은 태그 사이의 순서 규칙을 반영해 문장 전체의 최적 태그열을 Viterbi로 고른다. 음절 단위로 입력하면 띄어쓰기가 틀렸거나 모양이 바뀐 형태소에도 강하다.</p>
+    <p>지금은 <b>KoBERT · KoELECTRA 같은 사전학습 언어 모델에 토큰 분류 층을 얹어 미세조정</b>하는 것이 표준이다. 대규모 말뭉치에서 배운 문맥 표현을 그대로 가져오므로 적은 데이터로도 성능이 높다. 같은 틀이 개체명 인식과 의미역 분석에도 그대로 쓰인다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-1" data-k="13-1" data-w="13">
+  <div class="q-h"><span class="q-no">13-1</span><span class="q-wk">13주차 13.4절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. HMM과 CRF를 <b>모델링 대상 · 가정 · 자질 · 한계</b>로 비교하고, 두 모델 모두에 쓰이는 Viterbi 알고리즘의 역할을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. HMM의 전이 확률과 방출 확률을 품사 태깅 예로 설명하시오.</li><li>Q. 생성 모델과 판별 모델의 관점에서 HMM과 CRF를 구분하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week13.html#s4">13.4 HMM · CRF</a><a class="go-a" href="nlp-week13.html#s5">13.5 Viterbi</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[HMM]</span><b>은닉 마르코프 모델</b>은 품사를 겉으로 보이지 않는 <b>숨은 상태</b>, 형태소를 <b>관측값</b>으로 본다. 두 확률로 문장을 설명한다. <b>전이 확률</b> P(다음 품사 | 현재 품사)는 ‘명사 다음에 조사가 올 확률’, <b>방출 확률</b> P(형태소 | 품사)는 ‘조사 상태에서 ‘가’가 나올 확률’이다. 이 둘로 문장과 태그열이 함께 나올 확률 P(x, y)를 모델링하므로 <b>생성 모델</b>이다. 계산이 간단하지만, 형태소는 오직 자기 품사에만 의존하고 품사는 직전 품사에만 의존한다는 <b>강한 독립 가정</b> 때문에 앞뒤 단어, 접사 같은 풍부한 문맥을 자질로 쓰기 어렵다.</p>
+    <p><span class="lab">[CRF]</span><b>조건부 랜덤 필드</b>는 문장 x가 주어졌을 때 태그열 y의 확률 P(y | x)를 <b>직접</b> 모델링하는 <b>판별 모델</b>이다. 독립 가정이 없어 ‘앞 단어가 무엇인가’, ‘이 형태소가 ‘-다’로 끝나는가’ 같은 <b>겹치는 자질을 마음껏</b> 넣을 수 있고, 문장 전체를 보고 태그열을 한꺼번에 정규화하므로 HMM보다 정확하다. 한계는 그 자질을 <b>사람이 설계</b>해야 한다는 점이다. 딥러닝 이전 방법의 공통 한계가 이것이고, 그래서 Bi-LSTM이 자질을 학습하고 CRF가 순서를 맞추는 Bi-LSTM-CRF로 이어졌다.</p>
+    <p><span class="lab">[Viterbi]</span>태그가 T개, 문장 길이가 L이면 가능한 태그열은 T<sup>L</sup>개라 모두 따져 볼 수 없다. <b>Viterbi 알고리즘</b>은 동적 계획법으로 ‘각 위치에서 각 태그로 끝나는 최고 점수 경로’만 기억하며 앞으로 나아가고, 마지막에 거꾸로 따라가 최적 태그열을 꺼낸다. 계산량은 <b>O(L · T²)</b>로 줄어든다. HMM에서도 CRF에서도 학습한 점수로 최적의 태그열을 고르는 디코딩 단계에 쓰인다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-2" data-k="13-2" data-w="13" data-star="1">
+  <div class="q-h"><span class="q-no">13-2</span><span class="q-wk">13주차 13.5절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. Bi-LSTM-CRF의 <b>세 층 구조</b>를 설명하고, Bi-LSTM 위에 softmax 대신 <b>CRF 층</b>을 두는 이유를 예를 들어 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. CRF의 점수 함수 s(x, y)를 쓰고 전이 점수와 방출 점수의 의미를 설명하시오.</li><li>Q. ‘이 순 신’을 softmax로 태깅할 때 생길 수 있는 오류를 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week13.html#s5">13.5 Bi-LSTM-CRF</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[① 임베딩]</span>입력 음절이나 형태소를 밀집 벡터로 바꾼다. 음절 단위로 넣으면 사전에 없는 단어나 띄어쓰기가 틀린 문장에도 강하다.</p>
+    <p><span class="lab">[② Bi-LSTM]</span>정방향 LSTM이 왼쪽부터, 역방향 LSTM이 오른쪽부터 읽고, 각 위치의 두 은닉 상태를 이어 붙여 <b>앞뒤 문맥을 모두 담은 표현</b> h<sub>i</sub>를 만든다. 여기에 선형 층을 얹으면 위치마다 태그별 점수 P(i, y), 곧 <b>방출 점수</b>가 나온다.</p>
+    <p><span class="lab">[③ CRF]</span>위치마다 점수가 가장 큰 태그를 따로따로 고르지 않고, <b>문장 전체에서 가장 좋은 태그열</b>을 고른다.</p>
+    <p><span class="lab">[CRF가 필요한 이유]</span>softmax는 토큰마다 <b>독립적으로</b> 예측한다. 그래서 개체명 ‘이 순 신’에서 첫 음절의 점수가 O로 조금 높게 나오면 ‘O, I-PER, I-PER’처럼 <b>O 다음에 I-PER가 오는, 규칙상 불가능한 태그열</b>이 나올 수 있다. 개체의 시작(B)이 없으니 개체 경계가 깨지고, 개체 단위로 채점하면 통째로 틀린다. CRF는 태그 y′ 다음에 y가 올 점수 A(y′, y), 곧 <b>전이 점수</b>를 학습해 ‘O → I-X는 매우 낮게’ 같은 순서 규칙을 반영한다. 문장 점수는 <b>s(x, y) = Σ A(y<sub>i−1</sub>, y<sub>i</sub>) + Σ P(i, y<sub>i</sub>)</b>, 전이 점수와 방출 점수의 합이다. 이렇게 하면 ‘B-PER, I-PER, I-PER’가 이기고 <b>경계 오류가 줄어 개체 단위 F1이 오른다</b>.</p>
+    <p><span class="lab">[학습과 추론]</span>학습은 정답 태그열의 점수를 높이고 가능한 모든 태그열 점수의 합(log-sum-exp)을 낮춰, 정답 경로의 확률을 키운다. 추론은 <b>Viterbi</b>로 최대 점수 경로를 O(L · T²)에 찾는다. 한 줄로, <b>Bi-LSTM은 각 위치의 앞뒤 문맥을, CRF는 태그끼리의 순서 규칙을</b> 맡는다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-3" data-k="13-3" data-w="13">
+  <div class="q-h"><span class="q-no">13-3</span><span class="q-wk">13주차 13.7 · 13.8절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. <b>단어 중의성 해소(WSD)</b>와 <b>의미역 분석(SRL)</b>이 각각 무엇을 하는지 설명하고, 심층학습 · BERT가 이 과제들에 어떻게 쓰이는지 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. BERT-kNN으로 중의어 ‘배’의 의미를 고르는 과정을 설명하시오.</li><li>Q. 지식 상호 보완 모델이 레이블 데이터 방식의 어떤 한계를 보완하는가?</li><li>Q. 의미역 분석에서 술어와 논항을 예문으로 표시하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week13.html#s7">13.7 의미역 분석</a><a class="go-a" href="nlp-week13.html#s8">13.8 중의성 해소</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[중의성 해소]</span>‘배를 먹었다’, ‘배를 탔다’, ‘배가 아프다’의 ‘배’는 각각 과일 · 선박 · 신체다. <b>단어 중의성 해소</b>는 문맥을 보고 다의어가 이 문장에서 <b>어느 뜻으로 쓰였는지</b> 고르는 과제다. 정적 임베딩(word2vec)은 ‘배’에 벡터 하나만 주므로 이 차이를 담지 못한다. BERT는 문장 전체를 보고 <b>같은 단어도 문맥마다 다른 벡터</b>를 만든다.</p>
+    <p><span class="lab">[BERT-kNN]</span>뜻이 표시된 예문(레이블 데이터)을 BERT에 넣어 ‘배(과일)’, ‘배(선박)’의 문맥 벡터들을 모아 둔다. 새 문장의 ‘배’ 벡터를 구해 <b>가장 가까운 k개 예문의 뜻으로 투표</b>한다. 간단하고 효과적이지만 뜻마다 레이블된 예문이 충분해야 하고, 예문이 없는 드문 뜻은 고를 수 없다.</p>
+    <p><span class="lab">[지식 상호 보완]</span>그래서 사전의 <b>뜻풀이(gloss) 같은 지식</b>을 함께 쓰는 모델이 나왔다. 문맥 벡터와 각 뜻풀이의 벡터를 비교해, 레이블 데이터가 적은 뜻도 사전 설명을 통해 고를 수 있게 한다. 데이터와 지식이 서로의 빈 곳을 메운다.</p>
+    <p><span class="lab">[의미역 분석]</span><b>의미역 분석</b>은 문장에서 <b>‘누가 · 무엇을 · 어디서 · 언제 했는가’</b>를 찾는다. 술어(동사)를 중심으로 그 술어에 딸린 논항이 어떤 역할을 하는지 표시한다. ‘철수가 도서관에서 책을 빌렸다’에서 술어는 ‘빌렸다’, ‘철수가’는 행위자(ARG0), ‘책을’은 대상(ARG1), ‘도서관에서’는 장소(ARGM-LOC)다. 형태소 · 구문 분석이 문장의 <b>형식</b>을 본다면, 의미역 분석은 <b>의미 구조</b>를 본다. 같은 일이 ‘책이 철수에게 빌려졌다’처럼 형식이 바뀌어도 역할은 같게 표시되어 질의응답 · 정보 추출에 쓸모 있다.</p>
+    <p><span class="lab">[BERT로 의미역]</span>술어 위치를 표시해 문장과 함께 BERT에 넣고, 각 토큰에 의미역 태그를 붙이는 <b>토큰 분류(시퀀스 라벨링)</b>로 푼다. 사람이 만든 구문 자질 없이도 문맥 표현만으로 높은 성능을 낸다.</p>
+  </details>
+</article>
+<article class="q" id="q-13-4" data-k="13-4" data-w="13" data-star="1">
+  <div class="q-h"><span class="q-no">13-4</span><span class="q-wk">13주차 13.9 · 13.10 · 13.13절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 신경망 개체명 인식(NER)에서 <b>BIO · BIOES 태깅</b>, <b>개체 단위 F1</b> 평가, 입력 단위에 따른 <b>단어 · 문자 · 단어 + 문자 구조</b>를 설명하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 토큰 정확도가 높아도 개체 F1이 낮을 수 있는 이유는?</li><li>Q. “이순신 장군은 한산도에서”를 음절 단위 BIO로 태깅하시오.</li><li>Q. 사전학습 언어 모델로 NER을 할 때 서브워드와 태그를 맞추는 방법은?</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week13.html#s9">13.9 NER · BIO · 평가</a><a class="go-a" href="nlp-week13.html#s10">13.10 NER 구조</a><a class="go-a" href="nlp-week13.html#s15">13.13 사전학습 모델</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[BIO]</span>개체명은 ‘이순신’처럼 여러 토큰에 걸치고, ‘서울 부산’처럼 같은 유형이 붙어 나오기도 한다. 그래서 토큰마다 <b>B(개체의 시작) · I(개체의 안쪽) · O(개체 아님)</b>와 유형을 함께 붙인다. 음절 단위라면 ‘이/B-PER 순/I-PER 신/I-PER 장/O 군/O 은/O 한/B-LOC 산/I-LOC 도/I-LOC 에/O 서/O’다. 조사가 붙어도 경계를 정확히 끊을 수 있다. 유형이 N개면 태그는 2N + 1개다. <b>BIOES</b>는 개체의 끝(E)과 한 토큰짜리 개체(S)를 따로 표시해 경계 정보를 더 준다.</p>
+    <p><span class="lab">[개체 단위 F1]</span>NER은 <b>개체를 통째로 맞혔는지</b>로 채점한다. 태그열에서 B로 열고 O나 다른 유형에서 닫아 (유형, 시작, 끝) 개체 집합을 만들고, 정답 집합과 비교해 정밀도 · 재현율 · F1을 구한다. 대부분의 토큰은 O라서 모두 O로만 찍어도 <b>토큰 정확도는 90%를 넘지만</b> 찾은 개체는 0개다. 또 ‘이순신’ 중 ‘신’ 하나만 틀려도 개체는 틀린 것이다. 그래서 토큰 정확도는 착시를 주고 개체 F1이 기준이다.</p>
+    <p><span class="lab">[단어 단위 구조]</span>단어 임베딩 → Bi-LSTM → 태그. 단어 의미를 잘 담지만 <b>사전에 없는 단어(OOV)</b>는 모두 같은 &lt;UNK&gt;가 되어 처음 보는 인명 · 지명에 약하다.</p>
+    <p><span class="lab">[문자 단위 구조]</span>음절 · 글자를 입력으로 쓴다. 어휘가 작고 OOV가 거의 없으며 ‘-씨’, ‘-시’, ‘-대학교’ 같은 <b>접사 패턴</b>을 잡는다. 대신 단어 전체의 의미를 직접 담지 못하고 시퀀스가 길어진다.</p>
+    <p><span class="lab">[단어 + 문자 구조]</span>두 장점을 합친다. 단어마다 그 글자들을 CNN이나 Bi-LSTM으로 읽어 <b>문자 기반 단어 벡터</b>를 만들고, 단어 임베딩과 <b>이어 붙여</b> Bi-LSTM-CRF에 넣는다. 아는 단어는 의미로, 모르는 단어는 철자 패턴으로 판단한다(Lample et al., 2016).</p>
+    <p><span class="lab">[사전학습 모델]</span>지금은 BERT 계열에 토큰 분류 층을 얹어 미세조정하는 것이 표준이다. 서브워드로 쪼개진 단어는 <b>첫 서브워드에만 태그를 주고 나머지는 손실에서 제외</b>하거나, 음절 위치와 다시 짝지어 태그를 맞춘다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 14주차 ===================== -->
+<section class="sec pb" id="w14">
+  <div class="sec-head"><span class="sec-badge">W14</span><h2 class="sec-title">14주차 · 딥러닝 기반 질의 응답 · 기계 번역 · 문장 생성<small>샴 · 어텐션 · Compare-Aggregate · BERT 스팬 · EM · F1 · VQA · Seq2Seq · 트랜스포머 · √dk · 디코딩 전략 · GPT</small></h2></div>
+<details class="viz" open><summary>14주차 교안 요약 정리 <small>2장</small></summary><div class="qf-g"><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-43.jpg" alt="14주차 교안 43p — 요약 정리 (1)"><figcaption><b>14주차 교안 43p </b>— 요약 정리 (1)</figcaption></figure><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-44.jpg" alt="14주차 교안 44p — 요약 정리 (2)"><figcaption><b>14주차 교안 44p </b>— 요약 정리 (2)</figcaption></figure></div></details>
+<article class="q" id="q-14-0" data-k="14-0" data-w="14" data-star="1">
+  <div class="q-h"><span class="q-no">14-0</span><span class="q-wk">14주차 전체 흐름</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 딥러닝 기반 <b>질의 응답 · 기계 번역 · 문장 생성</b>의 공통 구조를 설명하고, 세 과제에서 어텐션과 사전학습 언어 모델이 각각 어떤 역할을 하는지 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 14주차 세 과제를 인코더 · 디코더의 관점에서 비교하시오.</li><li>Q. 기존 파이프라인 방식과 end-to-end 딥러닝 방식을 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week14.html#s8">14.8 세 과제의 공통 구조</a><a class="go-a" href="nlp-week14.html#s9">14.9 핵심 질문</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-42.jpg" alt="14주차 교안 42p — 세 과제의 공통 구조"><figcaption><b>14주차 교안 42p </b>— 세 과제의 공통 구조</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p>14주차는 9주차에서 다룬 질의응답 · 기계번역을 다시 만난다. 다른 점은 이번에는 <b>모든 단계를 신경망 하나로 끝까지(end-to-end) 학습</b>한다는 것이다. 9주차의 질의응답은 질문 처리 → 문서 처리 → 정답 처리로 나뉘어 있었고, 앞 단계가 틀리면 뒤가 모두 틀렸다. 단계마다 형태소 분석기나 사전 같은 외부 리소스도 필요했다. 딥러닝은 질문과 문서를 <b>같은 벡터 공간에 넣고</b>, 정답 예측까지 <b>손실 함수 하나로</b> 학습해 오류 누적을 줄였다.</p>
+    <p>세 과제를 나란히 놓으면 같은 뼈대가 보인다. 입력 텍스트를 <b>임베딩</b>해 벡터로 바꾸고, <b>인코더</b>가 문맥을 읽어 표현을 만들고, <b>출력부</b>가 과제에 맞는 답을 낸다. 질의 응답에서 출력부는 <b>정답 구간의 시작과 끝을 고르는 분류기</b>이고, 번역에서는 목표 언어 문장을 한 단어씩 쓰는 <b>디코더</b>, 문장 생성에서는 앞 단어들로 다음 단어를 예측하는 <b>언어 모델</b>이다. 즉 질의 응답은 ‘이해해서 고르기’, 번역은 ‘이해해서 다시 쓰기’, 생성은 ‘이어서 쓰기’다.</p>
+    <p>이 셋을 하나로 묶어 준 것이 <b>어텐션</b>이다. 질의 응답에서는 질문이 지문의 어느 단어를 봐야 할지 정하고(어텐션 기반 QA, Compare-Aggregate), 번역에서는 디코더가 단어를 하나 낼 때마다 원문의 어느 위치를 볼지 정한다. 이 생각을 끝까지 밀어 순환 구조를 없애고 어텐션만으로 만든 것이 <b>트랜스포머</b>이고, 병렬 계산이 가능해 대규모 학습의 문을 열었다.</p>
+    <p>트랜스포머 위에서 <b>사전학습 언어 모델</b>이 나왔다. 트랜스포머의 <b>인코더</b>를 쌓아 양방향 문맥을 배운 <b>BERT</b>는 질의 응답처럼 ‘이해’가 중심인 과제에, <b>디코더</b>를 쌓아 다음 단어 예측을 배운 <b>GPT</b>는 생성처럼 ‘쓰기’가 중심인 과제에 강하다. 대규모 말뭉치로 언어 일반을 먼저 배우고 과제별로 조금만 미세조정하면 되므로, 과제마다 모델을 처음부터 만들던 방식이 바뀌었다.</p>
+    <p>평가도 과제에 따라 다르다. 정답이 짧고 분명한 질의 응답은 <b>EM · F1</b>, 정답 문장이 여러 가지일 수 있는 번역은 <b>BLEU</b>, 자연스러움이 중요한 생성은 퍼플렉서티와 사람 평가를 쓴다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-1" data-k="14-1" data-w="14">
+  <div class="q-h"><span class="q-no">14-1</span><span class="q-wk">14주차 14.1 · 14.2절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 질의 응답 딥러닝 모델인 <b>샴 네트워크 · 어텐션 기반 모델 · Compare-Aggregate(BiMPM)</b>의 공통 아이디어와 차이를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 샴 네트워크에서 두 인코더가 가중치를 공유하는 이유는?</li><li>Q. BiMPM의 다섯 층을 순서대로 쓰시오.</li><li>Q. 딥러닝 질의 응답의 장점과 한계를 쓰시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week14.html#s1">14.1 딥러닝 QA</a><a class="go-a" href="nlp-week14.html#s2">14.2 샴 · 어텐션 · BiMPM</a></div>
+  <details class="viz" open><summary>교안 그림 <small>2장</small></summary><div class="qf-g"><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-07.jpg" alt="14주차 교안 7p — 기존 처리 과정 vs 딥러닝"><figcaption><b>14주차 교안 7p </b>— 기존 처리 과정 vs 딥러닝</figcaption></figure><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-12.jpg" alt="14주차 교안 12p — Compare-Aggregate · BiMPM 5층"><figcaption><b>14주차 교안 12p </b>— Compare-Aggregate · BiMPM 5층</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[공통 아이디어]</span>세 모델은 모두 <b>답 고르기(랭킹)</b> 문제로 질의 응답을 푼다. 질문과 정답 후보 문장을 각각 벡터로 인코딩하고, <b>두 표현의 연관성 점수</b>를 계산해 점수가 가장 높은 후보를 고른다. 다른 것은 <b>언제, 얼마나 세밀하게 비교하느냐</b>다.</p>
+    <p><span class="lab">[샴 네트워크]</span>질문과 후보가 <b>가중치를 공유하는 같은 인코더</b>를 통과해 각각 벡터 하나가 되고, 그 두 벡터를 코사인 유사도 등으로 <b>마지막에 한 번</b> 비교한다. 같은 잣대로 재야 비교가 공정하기 때문에 가중치를 공유한다. 구조가 단순하고 후보 벡터를 미리 계산해 둘 수 있어 빠르지만, 문장을 통째로 요약한 뒤 비교하므로 단어 수준의 세밀한 대응을 놓친다. 두 사람이 각자 요약문을 써서 요약끼리 비교하는 셈이다.</p>
+    <p><span class="lab">[어텐션 기반 모델]</span>Bi-LSTM과 풀링으로 <b>질문 표현</b>을 먼저 만들고, 그 질문 표현을 기준으로 정답 후보의 단어들에 <b>어텐션</b>을 건다. ‘수도는 어디인가’라는 질문이면 후보 ‘대한민국의 수도는 인구가 많은 서울이다’에서 ‘수도’, ‘서울’에 무게를 싣고 ‘인구가 많은’은 덜 본다. 질문과 답이 비교 전에 <b>상호작용</b>한다는 점이 샴과 다르다.</p>
+    <p><span class="lab">[Compare-Aggregate]</span>문장을 하나로 요약하기 전에 <b>단어(시점)마다 먼저 비교하고, 그 비교 결과를 모은다</b>. 대표 모델 <b>BiMPM</b>은 ① Word Representation(단어 + 문자 임베딩) → ② Context Representation(Bi-LSTM) → ③ <b>Matching</b>(질문 → 후보, 후보 → 질문 <b>양방향</b>으로, 학습되는 가중치로 차원마다 무게를 달리한 <b>다관점</b> 코사인으로 비교) → ④ Aggregation(비교 결과를 Bi-LSTM으로 고정 길이 벡터로 집계) → ⑤ Prediction의 다섯 층이다. 가장 세밀하고 정확하지만 계산이 무겁다.</p>
+    <p><span class="lab">[장점과 한계]</span>이런 딥러닝 질의 응답은 형태소 분석 같은 외부 리소스 없이 <b>end-to-end</b>로 학습해 오류 누적이 줄고, 같은 벡터 공간에서 의미를 비교한다. 대신 <b>대량의 학습 데이터</b>가 필요하고 판단 근거를 해석하기 어렵다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-2" data-k="14-2" data-w="14" data-star="1">
+  <div class="q-h"><span class="q-no">14-2</span><span class="q-wk">14주차 14.3절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. BERT로 추출형 질의 응답을 푸는 과정을 설명하고, 정답 구간을 고르는 규칙(<b>s(i) + e(j)가 최대인 i ≤ j</b>)과 <b>EM · F1</b> 평가를 예를 들어 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 시작 점수와 끝 점수가 주어졌을 때 정답 구간을 고르시오.</li><li>Q. 정답 ‘서울특별시’에 예측 ‘서울’의 EM과 F1을 구하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week14.html#s3">14.3 BERT QA · EM · F1</a><a class="go-a" href="nlp-week10.html#mrc-bert">10주차 BERT 기계 독해</a></div>
+  <details class="viz" open><summary>교안 그림 <small>2장</small></summary><div class="qf-g"><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-15.jpg" alt="14주차 교안 15p — 정답 구간 예측"><figcaption><b>14주차 교안 15p </b>— 정답 구간 예측</figcaption></figure><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-16.jpg" alt="14주차 교안 16p — EM · F1 표"><figcaption><b>14주차 교안 16p </b>— EM · F1 표</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[입력]</span>질문과 지문을 <b>[CLS] 질문 [SEP] 지문 [SEP]</b>으로 이어 BERT에 넣는다. BERT는 셀프 어텐션으로 질문과 지문의 모든 토큰을 서로 비교하며, 토큰마다 질문까지 고려한 문맥 벡터를 만든다. 사전학습된 BERT 위에 <b>시작 · 끝 위치를 예측하는 출력 층만 새로 얹어</b> SQuAD · KorQuAD로 미세조정한다.</p>
+    <p><span class="lab">[시작 · 끝 점수]</span>지문의 각 토큰 i에 대해 ‘여기가 답의 시작일 점수’ s(i)와 ‘끝일 점수’ e(i)를 낸다. 소프트맥스를 하면 각각 시작 · 끝 확률이 된다.</p>
+    <p><span class="lab">[구간 고르기]</span>시작과 끝을 따로 최댓값으로 고르면 끝이 시작보다 앞에 오는 말이 안 되는 구간이 나올 수 있다. 그래서 <b>i ≤ j</b>(그리고 보통 최대 길이 제한)를 지키는 모든 (i, j) 쌍 중 <b>s(i) + e(j)가 가장 큰 쌍</b>을 답으로 고른다. 예를 들어 시작 점수가 3번 토큰에서 가장 크고 끝 점수가 1번 토큰에서 가장 크더라도, i ≤ j 조건을 지키는 쌍 중 합이 가장 큰 (3, 5) 같은 구간을 고르는 식이다. 지문에 답이 없으면 [CLS]를 가리키게 해 ‘답 없음’을 낸다.</p>
+    <p><span class="lab">[EM]</span>예측이 정답과 <b>완전히 같으면 1, 아니면 0</b>이다. 정답 ‘서울특별시’에 예측 ‘서울’이면 EM = 0이다.</p>
+    <p><span class="lab">[F1]</span>예측과 정답을 토큰으로 나눠 <b>겹치는 토큰</b>으로 정밀도(예측 중 맞은 비율)와 재현율(정답 중 맞힌 비율)을 구하고 조화평균한다. 정답 ‘서울특별시 중구’(2토큰), 예측 ‘서울특별시’(1토큰)라면 정밀도 1/1, 재현율 1/2, F1 = 2 · 1 · 0.5 / 1.5 ≈ 0.67이다. EM은 엄격하고 F1은 부분 점수를 주므로, 둘을 함께 보고 F1은 EM보다 같거나 높다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-3" data-k="14-3" data-w="14">
+  <div class="q-h"><span class="q-no">14-3</span><span class="q-wk">14주차 14.4절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 시각 질의 응답(VQA)을 이미지 캡셔닝과 비교해 정의하고, VQA 데이터의 질문 유형과 기본 모델 구조를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. “이 피자는 채식주의자용인가요?”와 “저 사람의 시력은 1.0인가요?”가 요구하는 능력의 차이를 설명하시오.</li><li>Q. 다지선다형 VQA 모델의 동작을 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week14.html#s4">14.4 VQA</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-19.jpg" alt="14주차 교안 19p — VQA 기본 모델"><figcaption><b>14주차 교안 19p </b>— VQA 기본 모델</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[정의]</span><b>VQA</b>는 이미지와 그 이미지에 대한 자유로운 질문이 주어지면 올바른 답을 내는 과제다. <b>이미지 캡셔닝</b>이 사진 전체를 한 문장으로 묘사한다면, VQA는 질문이 가리키는 <b>대상 · 속성 · 관계에 선택적으로 집중</b>해 답한다. ‘who is wearing glasses?’라는 같은 질문도 사진마다 답이 man, woman으로 달라지므로, 이미지 이해와 <b>질문에 대한 추론을 함께</b> 해야 한다.</p>
+    <p><span class="lab">[질문 유형]</span>개방형 질문은 필요한 능력에 따라 나뉜다. ‘피자 위 치즈 종류는?’은 비슷한 것들의 미세한 차이를 보는 <b>세밀한 인식</b>, ‘자전거가 몇 대인가?’는 물체를 찾아 세는 <b>물체 인식</b>, ‘남자가 웃고 있나?’는 <b>행동 인식</b>이다. ‘이 피자는 채식주의자용인가?’는 고기 토핑이 비채식이라는 <b>사진 밖의 지식</b>이 필요한 지식 기반 추론이고, ‘저 사람의 시력은 1.0인가?’는 안경을 보고 시력이 나쁠 것이라 짐작하는 <b>상식 추론</b>이다. 이 밖에 보기 중 고르는 <b>다지선다형</b>이 있다.</p>
+    <p><span class="lab">[기본 모델]</span>이미지는 VGG 같은 <b>CNN</b>으로 벡터를 만들고, 질문은 word2vec 임베딩의 평균이나 <b>LSTM</b>으로 벡터를 만든다. 두 벡터를 완전연결층으로 같은 차원에 맞춘 뒤 <b>원소별 곱(또는 덧셈 · 이어 붙이기)</b>으로 결합한다. 원소별 곱은 둘 다 큰 칸만 살아남아 ‘질문이 묻는 것이면서 사진에 있는 것’을 강조한다. 결합 벡터를 MLP + 소프트맥스에 넣어 <b>자주 나오는 정답 K개 중 하나를 고르는 분류</b>로 학습한다. 다지선다형은 보기마다 맞는지 이진 분류를 해 확률이 가장 큰 것을 고른다. 최근에는 질문의 단어와 사진의 영역이 서로를 참고하는 <b>co-attention</b>을 쓴다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-4" data-k="14-4" data-w="14" data-star="1">
+  <div class="q-h"><span class="q-no">14-4</span><span class="q-wk">14주차 14.5 ~ 14.7절</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. RNN 기반 신경망 번역(NMT)의 문제점에서 출발해 <b>어텐션</b>과 <b>트랜스포머</b>가 이를 어떻게 해결했는지 설명하고, Scaled Dot-Product Attention에서 <b>√d<sub>k</sub>로 나누는 이유</b>를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 어텐션 계산 4단계를 쓰시오.</li><li>Q. 트랜스포머의 구성 요소(셀프 어텐션 · 멀티헤드 · 위치 인코딩 · FFN · 잔차 연결)를 설명하시오.</li><li>Q. 멀티헤드 어텐션을 쓰는 이유는?</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week14.html#s5">14.5 번역의 발전</a><a class="go-a" href="nlp-week14.html#s6">14.6 Seq2Seq</a><a class="go-a" href="nlp-week14.html#s7">14.7 어텐션 · 트랜스포머</a><a class="go-a" href="nlp-week12.html#s25">12주차 어텐션</a></div>
+  <details class="viz" open><summary>교안 그림 <small>2장</small></summary><div class="qf-g"><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-28.jpg" alt="14주차 교안 28p — RNN 기반 NMT의 문제점"><figcaption><b>14주차 교안 28p </b>— RNN 기반 NMT의 문제점</figcaption></figure><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-33.jpg" alt="14주차 교안 33p — Scaled Dot-Product · 멀티헤드"><figcaption><b>14주차 교안 33p </b>— Scaled Dot-Product · 멀티헤드</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p>기계 번역은 규칙 기반(RBMT)에서 통계 기반(SMT)을 거쳐 신경망 기반(NMT)으로 왔다. NMT의 첫 모습은 <b>Seq2Seq</b>였다. 인코더 RNN이 ‘나는 학교에 갔다’를 읽어 문맥 벡터 하나로 압축하고, 디코더 RNN이 그것으로 ‘I went to school’을 한 단어씩 만든다. 그런데 이 구조에는 문제가 셋 있었다. 긴 문장도 <b>고정 길이 벡터 하나</b>에 담아야 해 정보가 손실되고, RNN이라 <b>앞쪽 단어의 정보가 희석</b>되며(장기 의존성), 단어를 하나씩 순서대로 처리해야 해 <b>병렬 계산이 안 되어</b> 느렸다.</p>
+    <p><b>어텐션</b>은 앞의 두 문제를 풀었다. 디코더가 단어를 낼 때마다 ① 현재 디코더 상태와 인코더의 모든 은닉 상태 사이의 <b>유사도 점수</b>를 구하고, ② 소프트맥스로 <b>가중치</b>를 만들고, ③ 인코더 상태를 그 가중치로 <b>가중합해 문맥 벡터</b>를 얻고, ④ 그 문맥 벡터와 디코더 상태로 다음 단어를 예측한다. 출력 단어마다 원문의 다른 곳을 직접 볼 수 있으니 압축 병목도 장기 의존성도 크게 줄었다. 가중치를 그림으로 그리면 ‘school’이 ‘학교’에 진하게 대응하는 정렬이 보인다.</p>
+    <p><b>트랜스포머</b>(Vaswani et al., 2017)는 마지막 문제까지 풀었다. <b>순환 구조를 아예 없애고 어텐션만으로</b> 인코더와 디코더를 만들었다. 문장 안의 모든 단어가 서로를 한 번에 보는 <b>셀프 어텐션</b>은 단어 사이의 거리와 상관없이 관계를 한 단계에 잡고, 모든 위치를 <b>동시에 계산</b>할 수 있다. 순서 정보가 사라지므로 <b>위치 인코딩</b>을 더해 주고, 여러 관점의 관계를 동시에 보도록 어텐션을 여러 개 병렬로 두는 <b>멀티헤드 어텐션</b>, 위치마다의 <b>피드포워드 층</b>, 깊이 쌓아도 학습되도록 <b>잔차 연결과 층 정규화</b>를 쓴다. 디코더는 아직 생성하지 않은 미래 단어를 보지 못하게 <b>마스킹</b>하고, 인코더 출력을 보는 인코더-디코더 어텐션을 둔다.</p>
+    <p>핵심 연산은 <b>Attention(Q, K, V) = softmax(QKᵀ / √d<sub>k</sub>) V</b>다. Query와 Key의 내적으로 관련도를 재는데, 벡터 차원 d<sub>k</sub>가 커질수록 내적 값의 분산이 d<sub>k</sub>에 비례해 커진다. 값이 너무 크면 소프트맥스가 한 칸에 거의 1을 몰아주는 <b>포화 상태</b>가 되어 나머지 칸의 기울기가 0에 가까워지고 학습이 안 된다. 그래서 <b>√d<sub>k</sub>로 나눠 분산을 1 정도로 맞춰</b> 소프트맥스가 고르게 기울기를 흘리도록 한다. 번역 품질은 BLEU로 잰다.</p>
+  </details>
+</article>
+<article class="q" id="q-14-5" data-k="14-5" data-w="14">
+  <div class="q-h"><span class="q-no">14-5</span><span class="q-wk">14주차 14.8절</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 딥러닝 기반 문장 생성에서 <b>디코딩 전략</b>(그리디 · 빔 서치 · 온도 · top-k · top-p 샘플링)을 비교하고, 셀프 어텐션 언어 모델 GPT의 특징을 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 통계 언어 모델(n-gram)의 한계와 RNN · LSTM 언어 모델이 이를 어떻게 넘었는지 설명하시오.</li><li>Q. 온도(temperature)를 낮추거나 높이면 생성 문장이 어떻게 달라지는가?</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week14.html#s8">14.8 문장 생성 · 디코딩</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-39.jpg" alt="14주차 교안 39p — 디코딩 전략"><figcaption><b>14주차 교안 39p </b>— 디코딩 전략</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[언어 모델의 발전]</span>문장 생성은 앞 단어들이 주어졌을 때 <b>다음 단어의 확률</b>을 예측하는 언어 모델로 한다. n-gram 같은 통계 언어 모델은 앞의 n − 1개 단어만 보므로 <b>긴 문맥을 반영하지 못하고</b>, 본 적 없는 조합은 확률이 0이 되는 <b>희소성</b> 문제가 있었다. RNN · LSTM 언어 모델은 은닉 상태로 앞 문맥 전체를 요약하고, 단어를 임베딩으로 다뤄 비슷한 단어끼리 일반화한다. 이후 셀프 어텐션 언어 모델 <b>GPT</b>가 나왔다.</p>
+    <p><span class="lab">[같은 모델, 다른 문장]</span>언어 모델은 다음 단어의 <b>확률 분포</b>만 준다. 그 분포에서 실제로 어떤 단어를 고를지가 <b>디코딩 전략</b>이고, 같은 모델이라도 전략에 따라 전혀 다른 문장이 나온다.</p>
+    <p><span class="lab">[그리디]</span>매번 확률이 가장 높은 단어를 고른다. 빠르고 결정적이지만, 같은 구절을 반복하거나 밋밋한 문장이 되기 쉽고 한 번 고른 것을 되돌릴 수 없다.</p>
+    <p><span class="lab">[빔 서치]</span>누적 확률이 높은 후보 문장 k개를 유지하며 넓혀 간다. 번역처럼 <b>정답에 가까운 하나</b>를 찾는 과제에 좋지만, 열린 생성에서는 여전히 무난하고 반복적인 문장이 나온다.</p>
+    <p><span class="lab">[샘플링 계열]</span>확률에 비례해 <b>무작위로 뽑으면</b> 다양해지지만 엉뚱한 단어가 나올 수 있다. 그래서 조절 장치를 단다. <b>온도</b>는 소프트맥스 전에 점수를 T로 나눠 분포의 날카로움을 조절한다. T < 1이면 분포가 뾰족해져 안전하고 보수적인 문장이, T > 1이면 평평해져 다양하지만 엉뚱한 문장이 나온다. <b>top-k</b>는 확률 상위 k개 단어 안에서만 뽑고, <b>top-p(nucleus)</b>는 누적 확률이 p가 될 때까지의 단어 집합 안에서만 뽑아, 분포 모양에 따라 후보 수가 저절로 바뀐다. 대화 · 창작처럼 다양성이 필요한 생성에 쓰인다.</p>
+    <p><span class="lab">[GPT]</span>GPT는 트랜스포머의 <b>디코더만 쌓은</b> 언어 모델이다. <b>마스크드 셀프 어텐션</b>으로 앞쪽 단어만 보며 다음 단어를 예측하도록 대규모 말뭉치에서 사전학습한다. GPT-2(최대 15억 파라미터)에서 보듯 모델과 데이터를 키울수록 성능이 올랐고, 미세조정이나 프롬프트만으로 여러 과제를 푼다. 남은 과제는 사실과 다른 내용을 그럴듯하게 만드는 <b>환각</b>, 편향, 막대한 계산 비용이다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 주차를 엮는 문제 ===================== -->
+<section class="sec pb" id="cross">
+  <div class="sec-head"><span class="sec-badge">MIX</span><h2 class="sec-title">주차를 엮는 문제<small>한 과제를 여러 주차의 방법으로 이어 쓰기 &mdash; 중간고사 범위와 이어지는 것도 포함</small></h2></div>
+<article class="q" id="q-X-1" data-k="X-1" data-w="X" data-star="1">
+  <div class="q-h"><span class="q-no">X-1</span><span class="q-wk">9 · 10 · 14주차</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 질의응답 시스템이 <b>IR 기반 → 기계 독해 → 딥러닝 랭킹 모델 → BERT · RAG</b>로 발전한 과정을 각 방식의 한계와 다음 방식의 해결로 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 오류 전파 문제가 질의응답 방법의 발전에 어떤 영향을 주었는지 설명하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#qa-ir">9주차 IR 기반 QA</a><a class="go-a" href="nlp-week10.html#mrc-bert">10주차 BERT 독해</a><a class="go-a" href="nlp-week14.html#s2">14주차 랭킹 모델</a><a class="go-a" href="nlp-week09.html#qa-neural">9주차 RAG</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[IR 기반 (9주차)]</span>질문 처리(질문 · 정답 유형 분류, 질의 재생성) → 문서 처리(TF-IDF · BM25 검색) → 정답 처리(개체명 후보 추출 · 순위화)의 파이프라인이다. 단계마다 형태소 분석기 · 개체명 인식기 같은 외부 도구가 필요하고, 앞 단계의 실수가 뒤로 그대로 흘러가는 <b>오류 전파</b>가 있으며, 단어가 겹쳐야 찾는 <b>어휘 불일치</b> 문제가 있다.</p>
+    <p><span class="lab">[기계 독해 (10주차)]</span>지문과 질문을 신경망이 함께 읽고 <b>정답 구간의 시작 · 끝을 직접 예측</b>한다(BiDAF · DrQA). 단계를 나누지 않으니 오류 전파가 줄었다. 다만 지문이 주어져야 하고, 모델을 과제마다 처음부터 학습해야 했다.</p>
+    <p><span class="lab">[딥러닝 랭킹 모델 (14주차)]</span>질문과 정답 후보를 같은 벡터 공간에 놓고 연관성 점수로 순위를 매긴다. 각자 요약한 뒤 비교하는 <b>샴</b>, 질문이 후보의 단어를 고르는 <b>어텐션 기반</b>, 단어마다 비교한 뒤 모으는 <b>Compare-Aggregate(BiMPM)</b>로 비교가 점점 세밀해졌다. 그러나 많은 학습 데이터가 필요했다.</p>
+    <p><span class="lab">[BERT (10 · 14주차)]</span>대규모 말뭉치로 <b>사전학습한 BERT를 미세조정</b>해, 질문과 지문을 한 시퀀스로 넣고 s(i) + e(j)가 최대인 구간을 고른다. 언어 일반의 지식을 미리 배워 적은 데이터로도 사람 수준에 가까워졌다.</p>
+    <p><span class="lab">[RAG (9주차)]</span>지문이 없는 열린 질문에는 <b>밀집 검색(DPR)</b>으로 근거 문서를 찾아 <b>LLM이 답을 생성</b>하는 검색 증강 생성을 쓴다. 최신 · 내부 지식을 다루고 환각을 줄이며 근거를 제시한다.</p>
+    <p><span class="lab">[흐름]</span>손으로 나눈 단계 → 한 모델로 읽기 → 의미 공간에서 비교 → 사전학습으로 일반 지식 갖추기 → 검색과 생성의 결합. 매 단계가 앞 방식의 <b>오류 전파 · 어휘 불일치 · 데이터 부족 · 지식 한계</b>를 하나씩 풀었다.</p>
+  </details>
+</article>
+<article class="q" id="q-X-2" data-k="X-2" data-w="X" data-star="1">
+  <div class="q-h"><span class="q-no">X-2</span><span class="q-wk">9 · 12 · 14주차</span><span class="star">★ 중요</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 기계번역이 <b>규칙 기반 → 통계 기반 → Seq2Seq → 어텐션 → 트랜스포머</b>로 발전한 과정을 서술하고, 각 시대의 평가 방법(BLEU)과 그 한계를 함께 쓰시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. SMT의 단어 정렬과 NMT의 어텐션을 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#mt-rule">9주차 RBMT</a><a class="go-a" href="nlp-week09.html#mt-smt">9주차 SMT</a><a class="go-a" href="nlp-week12.html#s25">12주차 어텐션</a><a class="go-a" href="nlp-week14.html#s7">14주차 트랜스포머</a></div>
+  <details class="viz" open><summary>교안 그림 <small>1장</small></summary><div class="qf-g one"><figure class="qf"><img width="1100" height="825" loading="lazy" src="../materials/%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC/figs/nlp14-24.jpg" alt="14주차 교안 24p — 번역의 발전 순서"><figcaption><b>14주차 교안 24p </b>— 번역의 발전 순서</figcaption></figure></div></details>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[규칙 기반]</span>언어학자가 사전과 문법 규칙을 직접 썼다. 단어를 바로 바꾸는 <b>직접 방식</b>, 구문 구조를 바꾸는 <b>변환 방식</b>, 언어에 독립적인 의미 표현을 거치는 <b>중간언어 방식</b>이 Vauquois 삼각형의 세 전략이다. 규칙이 맞으면 정확하고 설명 가능하지만, 규칙을 만들고 유지하는 비용이 크고 예외와 중의성에 약하다.</p>
+    <p><span class="lab">[통계 기반]</span>병렬 코퍼스에서 확률을 배운다. 베이즈 정리로 뒤집은 <b>잡음 통로 모델</b> argmax P(E|F) · P(F)로 번역 모델(충실성)과 언어 모델(유창성)을 나눠 학습하고, IBM Model이 EM으로 <b>단어 정렬</b>을 찾고, <b>구 기반 번역</b>과 빔 탐색으로 문장을 조립한다. 사람이 규칙을 쓰지 않아도 되지만, 정렬 · 구 표 · 재배열 모델 등 부품이 많고 긴 문맥을 반영하기 어렵다.</p>
+    <p><span class="lab">[Seq2Seq]</span>인코더-디코더 RNN 하나로 번역 전체를 <b>end-to-end</b>로 학습한다. 부품이 사라졌지만, 문장을 <b>고정 길이 문맥 벡터</b>에 압축하는 병목 때문에 긴 문장에서 품질이 급락했다.</p>
+    <p><span class="lab">[어텐션]</span>디코더가 단어마다 인코더의 모든 상태를 다시 보며 관련 위치에 가중치를 준다. SMT에서 따로 학습하던 <b>단어 정렬을 모델 안에서 부드럽게(확률로) 학습</b>하는 셈이고, 긴 문장에서도 품질이 유지되었다.</p>
+    <p><span class="lab">[트랜스포머]</span>순환 구조를 없애고 셀프 어텐션만으로 만들어 <b>병렬 학습</b>이 가능해졌고, 거리와 상관없이 단어 관계를 잡는다. 대규모 학습으로 오늘날 번역기의 기반이 되었다.</p>
+    <p><span class="lab">[평가]</span>이 모든 시대에 <b>BLEU</b>(n-gram 정밀도의 기하평균 × 길이 벌점)가 표준 지표였다. 빠르고 자동이지만 동의어 · 어순 변화를 반영하지 못하고 핵심 단어 하나로 뜻이 뒤집혀도 잡지 못해, chrF · COMET · BERTScore와 사람 평가로 보완한다.</p>
+  </details>
+</article>
+<article class="q" id="q-X-3" data-k="X-3" data-w="X">
+  <div class="q-h"><span class="q-no">X-3</span><span class="q-wk">5 · 10 · 11 · 13 · 14주차</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. 단어와 문장을 숫자로 표현하는 방법이 <b>BoW · TF-IDF → word2vec → 문맥 임베딩(BERT)</b>으로 어떻게 발전했는지, 각 방법이 쓰인 9~14주차 과제와 엮어 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 정적 임베딩과 문맥 임베딩을 다의어 처리 관점에서 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week10.html#tm-bow">10주차 BoW</a><a class="go-a" href="nlp-week11.html#s4">11주차 원핫 → 분산</a><a class="go-a" href="nlp-week13.html#s8">13주차 중의성 해소</a><a class="go-a" href="nlp-week14.html#s3">14주차 BERT</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[BoW · TF-IDF]</span>문서를 단어 등장 횟수의 벡터로 본다. 단어 순서를 버리지만 계산이 쉬워, 10주차 <b>토픽 모델링</b>(문서-단어 행렬 → LSA · LDA)과 <b>감성 분석</b>(TF-IDF + 로지스틱 회귀), 9주차 <b>문서 검색</b>(TF-IDF · BM25)에 쓰였다. 단어끼리는 원핫처럼 서로 무관하게 취급되어 ‘영화’와 ‘필름’이 전혀 다른 차원이고, 어휘가 크면 벡터가 희소해진다.</p>
+    <p><span class="lab">[word2vec]</span>11주차는 분포 가설에 따라 ‘맥락으로 단어 맞히기’를 학습해 <b>밀집 벡터</b>를 얻었다. 비슷한 문맥의 단어가 가까워지고 king − man + woman ≈ queen 같은 관계가 방향으로 표현된다. Text-CNN의 임베딩 층에 미리 학습한 벡터를 넣어 문장 분류에 썼다. 그러나 단어마다 벡터가 <b>하나로 고정(정적)</b>이라 ‘배(과일)’와 ‘배(선박)’가 같은 벡터가 된다.</p>
+    <p><span class="lab">[문맥 임베딩]</span>RNN · LSTM(12주차)은 문장을 읽으며 위치마다 다른 은닉 상태를 만들었고, 트랜스포머 기반 <b>BERT</b>는 셀프 어텐션으로 문장 전체를 양방향으로 보고 <b>같은 단어도 문맥마다 다른 벡터</b>를 만든다. 13주차 <b>중의성 해소(BERT-kNN)</b> · 의미역 분석 · NER 미세조정, 10 · 14주차 <b>기계 독해</b>가 이 표현 위에서 이루어졌다.</p>
+    <p><span class="lab">[흐름]</span>셈(빈도) → 예측으로 배운 고정 의미 → 문맥에 따라 바뀌는 의미. 표현이 풍부해질수록 사람이 설계하는 특징은 줄고, 사전학습한 표현을 가져다 미세조정하는 방식으로 바뀌었다.</p>
+  </details>
+</article>
+<article class="q" id="q-X-4" data-k="X-4" data-w="X">
+  <div class="q-h"><span class="q-no">X-4</span><span class="q-wk">9 · 12 · 13주차</span><button type="button" class="bm" aria-pressed="false" aria-label="북마크" title="북마크"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div>
+  <p class="q-txt">Q. <b>시퀀스 라벨링</b>(토큰마다 태그 붙이기)이 쓰이는 과제를 9~13주차에서 찾아 비교하고, 이를 푸는 모델이 HMM · CRF에서 Bi-LSTM-CRF, BERT로 바뀐 이유를 서술하시오.</p>
+  <div class="cand"><b>이렇게도 나올 수 있다</b><ul><li>Q. 문장 분류와 시퀀스 라벨링을 비교하시오.</li></ul></div>
+  <div class="go"><b>개념 바로가기</b><a class="go-a" href="nlp-week09.html#ds-arch">9주차 슬롯 채우기</a><a class="go-a" href="nlp-week12.html#s16">12주차 양방향 RNN</a><a class="go-a" href="nlp-week13.html#s5">13주차 Bi-LSTM-CRF</a><a class="go-a" href="nlp-week13.html#s9">13주차 NER</a></div>
+  <details class="ans" open><summary>답</summary>
+    <p><span class="lab">[과제]</span>문장 전체에 범주 하나를 붙이는 <b>문장 분류</b>(감성 분석 · 의도 분류)와 달리, <b>시퀀스 라벨링</b>은 입력 토큰마다 태그를 하나씩 붙인다. 9주차 대화 시스템의 <b>슬롯 채우기</b>(저녁/B-time 7시/I-time), 13주차 <b>품사 태깅</b>(학교/NNG 에서/JKB), <b>개체명 인식</b>(이/B-PER 순/I-PER 신/I-PER), BERT로 푸는 <b>의미역 분석</b>이 모두 이 틀이다. 앞뒤 문맥을 봐야 하고, 태그 사이에 ‘I는 B 뒤에만 온다’ 같은 순서 규칙이 있다는 공통점이 있다.</p>
+    <p><span class="lab">[HMM · CRF]</span>통계 시대에는 전이 · 방출 확률로 태그열을 모델링하는 HMM, 문장 전체를 보고 다양한 자질을 쓰는 CRF를 썼다. CRF는 태그 순서를 잘 맞추지만 자질을 <b>사람이 설계</b>해야 했다.</p>
+    <p><span class="lab">[Bi-LSTM-CRF]</span>12주차 <b>양방향 RNN</b>이 앞뒤 문맥을 모두 반영한 표현을 스스로 배우게 되자, 그 위에 CRF를 얹어 <b>Bi-LSTM이 문맥 자질을, CRF가 태그 순서를</b> 맡는 구조가 표준이 되었다. softmax만 쓰면 O 다음 I-PER 같은 불가능한 태그열이 나와 개체 경계가 깨지기 때문이다.</p>
+    <p><span class="lab">[BERT]</span>사전학습 언어 모델에 토큰 분류 층을 얹어 미세조정하면, 대규모 말뭉치에서 배운 문맥 표현을 그대로 가져와 적은 데이터로도 높은 성능을 낸다. 필요하면 위에 CRF를 그대로 얹는다. 평가는 토큰 정확도가 아니라 <b>개체(슬롯) 단위 F1</b> 또는 Slot Error Rate로 한다.</p>
+  </details>
+</article>
+</section>
+<!-- ===================== 헷갈리는 짝 ===================== -->
+<section class="sec pb" id="pairs">
+  <div class="sec-head"><span class="sec-badge">PAIR</span><h2 class="sec-title">헷갈리는 짝 비교표<small>&ldquo;A와 B를 비교하시오&rdquo; 유형 대비 &mdash; 주차를 함께 적었다</small></h2></div>
+<div class="tbl-wrap"><table>
+  <tr><th>짝</th><th>주차</th><th>A</th><th>B</th></tr>
+  <tr><td>IR vs QA</td><td>9</td><td>관련 문서 목록을 준다</td><td>정답 그 자체를 준다</td></tr>
+  <tr><td>질문 유형 vs 정답 유형</td><td>9</td><td>의문사로 분류 (누가 · 언제 …)</td><td>기대되는 답의 범주 (인물 · 날짜 …) · 의문사가 제약</td></tr>
+  <tr><td>번역 모델 vs 언어 모델 (잡음 통로)</td><td>9</td><td>P(E|F) · 충실성 · 병렬 코퍼스</td><td>P(F) · 유창성 · 단일 언어 코퍼스</td></tr>
+  <tr><td>clipping vs 길이 벌점 (BLEU)</td><td>9</td><td>같은 n-gram 반복을 참조 횟수까지만 인정</td><td>c ≤ r이면 e<sup>1−r/c</sup> · 짧은 번역 벌점</td></tr>
+  <tr><td>의도 분류 vs 슬롯 채우기</td><td>9</td><td>문장 분류 · 범주 하나</td><td>시퀀스 라벨링 · 토큰마다 BIO</td></tr>
+  <tr><td>FSA vs Frame 대화 관리</td><td>9</td><td>정해진 순서대로 묻기 · 경직</td><td>빈 슬롯만 묻기 · 한 번에 여러 슬롯</td></tr>
+  <tr><td>기능대화 vs 일상대화 평가</td><td>9</td><td>Slot Error Rate · 작업 완료율</td><td>perplexity · 사람 평가 (정답이 여럿)</td></tr>
+  <tr><td>LSA vs LDA</td><td>10</td><td>SVD · 실수(음수 포함) · TF-IDF 입력 · 빠름</td><td>디리클레 확률 모형 · 확률(합 1) · Count 입력 · 해석 쉬움</td></tr>
+  <tr><td>α vs β (LDA)</td><td>10</td><td>문서-토픽 분포 · 작으면 문서가 소수 토픽에</td><td>토픽-단어 분포 · 작으면 토픽이 소수 단어에</td></tr>
+  <tr><td>혼란도 vs 응집도</td><td>10</td><td>새 문서 예측력 · 낮을수록 좋음</td><td>상위 단어 공기 · 높을수록 좋음 · 사람 해석에 가까움</td></tr>
+  <tr><td>극성 vs 강도</td><td>10</td><td>긍정 · 부정 · 중립의 방향</td><td>얼마나 강한가 (조금 좋다 vs 최고다)</td></tr>
+  <tr><td>EM vs F1</td><td>9 · 10 · 14</td><td>완전 일치만 1 · 엄격</td><td>토큰 겹침 조화평균 · 부분 점수</td></tr>
+  <tr><td>CBOW vs Skip-gram</td><td>11</td><td>맥락 → 타깃 · 빠름 · 고빈도에 강함</td><td>타깃 → 맥락 · 느림 · 저빈도 · 유추에 강함</td></tr>
+  <tr><td>통계 기반 vs 추론 기반</td><td>11</td><td>동시발생 행렬 + SVD · 한 번에 · 대규모 불가</td><td>예측 문제 · 미니배치 · 대규모 · 이어서 학습</td></tr>
+  <tr><td>Embedding 계층 vs 네거티브 샘플링</td><td>11</td><td>입력층 병목 · 행 꺼내기</td><td>출력층 병목 · 다중 분류 → 이진 분류 k+1개</td></tr>
+  <tr><td>합성곱 vs 전역 최대 풀링 (Text-CNN)</td><td>11</td><td>n-gram 패턴 탐지 · 가중치 공유</td><td>위치 무관 최댓값 · 고정 길이 벡터</td></tr>
+  <tr><td>기울기 소실 vs 폭주</td><td>12</td><td>1보다 작은 수의 반복 곱 · LSTM · GRU로</td><td>1보다 큰 수의 반복 곱 · 기울기 클리핑으로</td></tr>
+  <tr><td>LSTM vs GRU</td><td>12</td><td>h, C · 게이트 3 · 약 4배</td><td>h만 · 게이트 2 (리셋 · 업데이트) · 약 3배</td></tr>
+  <tr><td>RNN vs SimpleRNN</td><td>12</td><td>순환 신경망 전체의 이름</td><td>그중 원조 기본형 (Elman · Vanilla)</td></tr>
+  <tr><td>교사 강요 vs 노출 편향</td><td>12</td><td>학습 때 정답을 다음 입력으로</td><td>추론 때 자기 예측만 써서 생기는 분포 차이</td></tr>
+  <tr><td>그리디 vs 빔 서치</td><td>12 · 14</td><td>매번 최고 확률 하나 · 빠름</td><td>후보 k개 유지 · 더 좋은 문장 · 계산 ↑</td></tr>
+  <tr><td>Bahdanau vs Luong 어텐션</td><td>12</td><td>concat(additive) 스코어 · 작은 신경망</td><td>dot · general 스코어 · 곱셈</td></tr>
+  <tr><td>HMM vs CRF</td><td>13</td><td>P(x, y) 생성 모델 · 강한 독립 가정</td><td>P(y|x) 판별 모델 · 겹치는 자질 자유</td></tr>
+  <tr><td>softmax vs CRF 층</td><td>13</td><td>토큰마다 독립 예측 · O 다음 I 가능</td><td>전이 점수로 태그 순서 반영 · Viterbi</td></tr>
+  <tr><td>BIO vs BIOES</td><td>13</td><td>시작 · 안쪽 · 바깥</td><td>끝(E)과 한 토큰 개체(S)까지 구분</td></tr>
+  <tr><td>토큰 정확도 vs 개체 F1</td><td>13</td><td>O가 많아 착시 · 부분만 맞아도 점수</td><td>개체를 통째로 맞혀야 점수</td></tr>
+  <tr><td>단어 단위 vs 문자 단위 NER</td><td>13</td><td>의미 풍부 · OOV에 약함</td><td>OOV에 강함 · 접사 패턴 · 시퀀스 김</td></tr>
+  <tr><td>중의성 해소 vs 의미역 분석</td><td>13</td><td>다의어의 뜻 고르기 (배 = 과일)</td><td>술어 중심 역할 찾기 (누가 · 무엇을)</td></tr>
+  <tr><td>샴 vs Compare-Aggregate</td><td>14</td><td>각자 요약 후 한 번 비교 · 빠름</td><td>단어마다 비교 후 집계 · 세밀 · 무거움</td></tr>
+  <tr><td>VQA vs 이미지 캡셔닝</td><td>14</td><td>질문이 지정한 대상에 집중한 답</td><td>이미지 전체 묘사 문장</td></tr>
+  <tr><td>지식 기반 추론 vs 상식 추론 (VQA)</td><td>14</td><td>사진 밖 지식 (채식 피자)</td><td>보이는 것에서 짐작 (안경 → 시력)</td></tr>
+  <tr><td>RNN NMT vs 트랜스포머</td><td>12 · 14</td><td>순차 처리 · 병렬 불가 · 장기 의존성</td><td>셀프 어텐션 · 병렬 · 위치 인코딩 필요</td></tr>
+  <tr><td>BERT vs GPT</td><td>14</td><td>트랜스포머 인코더 · 양방향 · 이해 과제</td><td>트랜스포머 디코더 · 왼쪽→오른쪽 · 생성 과제</td></tr>
+  <tr><td>온도 낮음 vs 높음</td><td>14</td><td>분포 뾰족 · 보수적 · 반복</td><td>분포 평평 · 다양 · 엉뚱</td></tr>
+  <tr><td>top-k vs top-p</td><td>14</td><td>상위 k개 고정</td><td>누적 확률 p까지 · 후보 수 가변</td></tr>
+</table></div>
+</section>
+
+<p class="src">출처 — 자연어처리 9~14주차 교안(2026-2학기)과 이 사이트의 주차별 정리 페이지 · 각 주차 100문제<br>
+문항은 각 주차 페이지의 요약 · 확인 질문 · 생각해 볼 문제를 바탕으로 세운 <b>예상</b> 문제다. 실제 출제와 다를 수 있다. 14주차 그림은 교안 슬라이드, 나머지 주차는 교안 이미지가 없어 주차 페이지로 바로가기만 달았다.</p>
+
+</div>
+
+<a href="#top" class="top-btn" aria-label="맨 위로">↑</a>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var tabs = document.querySelectorAll('.tab-bar a');
+  var sections = document.querySelectorAll('.sec');
+  function setActive() {
+    var cur = '';
+    sections.forEach(function (s) { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+    tabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      setTimeout(function () {
+        var bar = document.getElementById('tabbar');
+        var active = bar.querySelector('.active');
+        if (active) bar.scrollLeft = active.offsetLeft - bar.clientWidth / 2 + active.clientWidth / 2;
+      }, 300);
+    });
+  });
+
+  /* ---- 개념 설명 말풍선 ---- */
+  var terms = document.querySelectorAll('.term');
+  if (!terms.length) return;
+  var tip = document.createElement('div');
+  tip.id = 'tipbox';
+  tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  var current = null;
+
+  function hide() {
+    tip.classList.remove('on');
+    if (current) { current.classList.remove('on'); current = null; }
+  }
+  function show(el) {
+    tip.textContent = el.getAttribute('data-tip') || '';
+    tip.classList.add('on');
+    if (current && current !== el) current.classList.remove('on');
+    current = el;
+    el.classList.add('on');
+    var pad = 8;
+    var r = el.getBoundingClientRect();
+    var t = tip.getBoundingClientRect();
+    var left = r.left + r.width / 2 - t.width / 2;
+    left = Math.max(pad, Math.min(left, window.innerWidth - t.width - pad));
+    var top = r.top - t.height - 10;
+    if (top < pad) top = r.bottom + 10;
+    top = Math.min(top, window.innerHeight - t.height - pad);
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+  }
+  terms.forEach(function (el) {
+    el.addEventListener('mouseenter', function () { show(el); });
+    el.addEventListener('mouseleave', function () { if (current === el) hide(); });
+    el.addEventListener('focus', function () { show(el); });
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (current === el && tip.classList.contains('on')) hide(); else show(el);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el); }
+      if (e.key === 'Escape') hide();
+    });
+  });
+  document.addEventListener('click', hide);
+  window.addEventListener('scroll', hide, { passive: true });
+  window.addEventListener('resize', hide);
+});
+</script>
+
+<script>
+/* 주차 슬라이서 · ★ 중요 · 북마크 (이 브라우저에 저장) · 답 접기 — 인쇄할 때는 모두 펴고 필터를 무시한다 */
+(function () {
+  var KEY = 'nlp-final-essay-v1';
+  var CLAUDE_URL = '';   /* 계정 동기화 버전(claude.ai) */
+  var st = { weeks: [], star: false, bmOnly: false, bm: {}, pending: false, ck: [] };
+  try { var sv = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (sv.bm) st.bm = sv.bm; if (Array.isArray(sv.weeks)) st.weeks = sv.weeks; st.pending = !!sv.pending; } catch (e) {}
+  function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify({ bm: st.bm, weeks: st.weeks, pending: st.pending })); } catch (e) {} }
+
+  /* ---- Claude 계정 저장소: claude.ai에서 열었을 때만 연결된다 ---- */
+  var ref = null, writing = false, again = false;
+  function syncMsg(cls, txt, link) {
+    var el = document.getElementById('sync'); el.className = 'sync ' + (cls || '');
+    var t = el.querySelector('span'); t.textContent = txt;
+    var old = el.querySelector('a'); if (old) old.remove();
+    if (link) { var a = document.createElement('a'); a.href = link[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = link[0]; el.appendChild(a); }
+  }
+  async function push() {
+    if (!ref) return;
+    if (writing) { again = true; return; }
+    writing = true; again = false; syncMsg('', '저장 중…');
+    try { await ref.set({ bm: st.bm, at: Date.now() }); st.pending = false; saveLocal();
+      syncMsg('on', 'Claude 계정에 저장됨 · 다른 기기에서도 같은 북마크'); }
+    catch (e) { syncMsg('err', '계정 저장 실패 · 이 브라우저에는 저장됨'); }
+    writing = false; if (again) push();
+  }
+  async function initCloud() {
+    var hasClaude = window.claude && typeof window.claude.use === 'function';
+    if (!hasClaude) {
+      if (CLAUDE_URL.indexOf('http') === 0) syncMsg('', '북마크는 이 브라우저에 저장됩니다 ·', ['기기 간 동기화 버전(Claude 로그인) 열기 ↗', CLAUDE_URL]);
+      return;
+    }
+    syncMsg('', 'Claude 계정에 연결하는 중…');
+    try {
+      var db = await window.claude.use('db'), user = await window.claude.use('user');
+      var id = user && await user.id();
+      if (!db || !id) { syncMsg('', 'Claude에 로그인하면 북마크가 계정에 저장됩니다 · 지금은 이 브라우저에만 저장'); return; }
+      ref = db.doc('data/users/' + id + '/bookmarks');
+      var snap = await ref.get(), d = snap.exists ? (snap.data() || {}) : {};
+      var cloudBm = d.bm || {};
+      /* 계정 기록이 기준. 이 브라우저에서 연결 전에 바꾼 것이 있으면 합친다 */
+      var merged = st.pending ? Object.assign({}, cloudBm, st.bm) : Object.assign({}, cloudBm);
+      var changed = JSON.stringify(merged) !== JSON.stringify(cloudBm);
+      st.bm = merged; saveLocal(); render(); apply();
+      if (changed || !snap.exists) push(); else syncMsg('on', 'Claude 계정에 저장됨 · 다른 기기에서도 같은 북마크');
+      ref.onSnapshot(function (s) {
+        if (!s.exists || s.metadata.hasPendingWrites || writing) return;
+        var bm = (s.data() || {}).bm || {};
+        if (JSON.stringify(bm) === JSON.stringify(st.bm)) return;
+        st.bm = Object.assign({}, bm); saveLocal(); render(); apply();
+      }, function () { syncMsg('err', '실시간 동기화가 끊김 · 새로고침하면 다시 연결됩니다'); });
+    } catch (e) { syncMsg('err', '계정 저장소에 연결하지 못함 · 이 브라우저에는 저장됨'); }
+  }
+  var cards = [].slice.call(document.querySelectorAll('article.q[data-k]'));
+  var WEEKS = [['9','9주차'],['10','10주차'],['11','11주차'],['12','12주차'],['13','13주차'],['14','14주차'],['X','엮는 문제']];
+  var bar = document.getElementById('fbar'), tab = document.getElementById('tabbar');
+  function place() { bar.style.top = window.innerWidth >= 720 ? (tab ? tab.offsetHeight : 0) + 'px' : ''; }
+  place(); window.addEventListener('resize', place);
+  function chip(label, n, on, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+    b.textContent = label; if (n != null) { var c = document.createElement('span'); c.className = 'c'; c.textContent = n; b.appendChild(c); }
+    b.setAttribute('aria-pressed', on); b.onclick = fn; return b;
+  }
+  function count(w) { return cards.filter(function (c) { return (!w || c.dataset.w === w) && (!st.star || c.dataset.star) && (!st.bmOnly || st.bm[c.dataset.k]); }).length; }
+  function render() {
+    var box = document.getElementById('wkchips'); box.innerHTML = '';
+    box.appendChild(chip('전체', count(null), st.weeks.length === 0, function () { st.weeks = []; update(); }));
+    WEEKS.forEach(function (w) {
+      box.appendChild(chip(w[1], count(w[0]), st.weeks.indexOf(w[0]) >= 0, function () {
+        var i = st.weeks.indexOf(w[0]); if (i >= 0) st.weeks.splice(i, 1); else st.weeks.push(w[0]); update(); }));
+    });
+    document.getElementById('fStar').setAttribute('aria-pressed', st.star);
+    document.getElementById('fBm').setAttribute('aria-pressed', st.bmOnly);
+    document.getElementById('fBm').textContent = '북마크 ' + Object.keys(st.bm).length;
+  }
+  function apply() {
+    var shown = 0, filtering = st.weeks.length || st.star || st.bmOnly || st.ck.length;
+    cards.forEach(function (c) {
+      var on = (!st.weeks.length || st.weeks.indexOf(c.dataset.w) >= 0) && (!st.star || c.dataset.star) && (!st.bmOnly || st.bm[c.dataset.k])
+        && (!st.ck.length || st.ck.some(function (k) { return c._ck && c._ck[k]; }));
+      c.hidden = !on; if (on) shown++;
+      var b = c.querySelector('.bm'), m = !!st.bm[c.dataset.k];
+      b.setAttribute('aria-pressed', m); b.title = m ? '북마크 해제' : '북마크'; b.setAttribute('aria-label', b.title);
+      c.classList.toggle('is-bm', m);
+    });
+    document.querySelectorAll('.sec').forEach(function (s) {
+      var qs = s.querySelectorAll('article.q[data-k]');
+      if (qs.length) s.hidden = ![].some.call(qs, function (c) { return !c.hidden; });
+      else s.hidden = !!filtering;           /* 안내 · 비교표는 필터를 쓰는 동안 숨긴다 */
+    });
+    document.getElementById('fstat').textContent = shown + ' / ' + cards.length + '문항 표시';
+    document.getElementById('fempty').hidden = !(st.bmOnly && !Object.keys(st.bm).length);
+    if (window._ckPaint) window._ckPaint();
+  }
+  function update() { saveLocal(); render(); apply(); }
+  /* 개념 슬라이서 — 개념을 고르면 그 개념이 나오는 문항만 보인다 */
+  var CK = [
+    ['9', [['IR 기반 QA', /IR 기반|정보 검색|질문 처리/], ['오류 전파', /오류 전파|오류 누적/], ['TF-IDF · BM25', /TF-IDF|BM25/], ['KBQA', /KBQA|지식 그래프/], ['RAG', /RAG|검색 증강/], ['DPR', /DPR|밀집 검색/], ['규칙 기반 번역', /RBMT|규칙 기반|Vauquois/], ['잡음 통로', /잡음 통로|베이즈/], ['단어 정렬', /정렬/], ['구 기반 번역', /구 기반/], ['BLEU', /BLEU/], ['대화 시스템', /대화 시스템|대화 관리|ASR|NLU/], ['슬롯 채우기', /슬롯/], ['강화학습 · POMDP', /강화학습|POMDP/]]],
+    ['10', [['토픽 모델링', /토픽/], ['BoW', /BoW|단어 모음|문서-단어/], ['LSA · SVD', /LSA|SVD|특이값/], ['LDA', /LDA|디리클레/], ['혼란도', /혼란도|퍼플렉서티|perplexity/i], ['응집도', /응집도|coherence/i], ['감성 분석', /감성/], ['N-gram', /N-gram|n-gram|not good/], ['VADER · TextBlob', /VADER|TextBlob/], ['기계 독해', /기계 독해|기계독해|MRC|SQuAD/], ['EM · F1', /\bEM\b|F1/], ['stride', /stride/]]],
+    ['11', [['표현 학습', /표현 학습|특징 공학/], ['역전파', /역전파|BPTT/], ['경사하강법', /경사하강|Adam|학습률/], ['과적합 · 규제', /과적합|드롭아웃|규제|조기 종료/], ['원핫', /원핫/], ['분포 가설', /분포 가설/], ['PPMI · SVD', /PPMI|동시발생/], ['CBOW', /CBOW/], ['Skip-gram', /Skip-gram/], ['word2vec', /word2vec/], ['네거티브 샘플링', /네거티브 샘플링/], ['Embedding 계층', /Embedding|임베딩 층|임베딩 계층/], ['Text-CNN', /Text-CNN|1차원 합성곱|합성곱/], ['전역 최대 풀링', /최대 풀링/]]],
+    ['12', [['순차 데이터', /순차 데이터|순차열/], ['RNN', /RNN/], ['가중치 공유', /가중치 공유|같은 가중치/], ['기울기 소실 · 폭주', /소실|폭주/], ['LSTM', /LSTM/], ['게이트', /게이트/], ['GRU', /GRU/], ['양방향', /양방향|Bi-LSTM/], ['Seq2Seq', /Seq2Seq|인코더-디코더|인코더|디코더/], ['교사 강요', /교사 강요|teacher forcing|노출 편향/i], ['빔 서치', /빔/], ['어텐션', /어텐션/], ['Query · Key · Value', /Query|QKV|QKᵀ/]]],
+    ['13', [['교착어', /교착어|어절/], ['형태소 분석', /형태소/], ['품사 태깅', /품사/], ['HMM', /HMM|은닉 마르코프/], ['CRF', /CRF/], ['Viterbi', /Viterbi/], ['Bi-LSTM-CRF', /Bi-LSTM-CRF/], ['중의성 해소', /중의성|중의어|다의어/], ['의미역', /의미역/], ['개체명 인식', /개체명|NER/], ['BIO', /BIO/], ['개체 F1', /개체 단위 F1|개체 F1|토큰 정확도/], ['OOV', /OOV|UNK/]]],
+    ['14', [['end-to-end', /end-to-end|파이프라인/], ['샴 네트워크', /샴/], ['Compare-Aggregate', /Compare-Aggregate|BiMPM/], ['BERT', /BERT/], ['정답 구간', /s\(i\)|시작 · 끝|시작과 끝/], ['VQA', /VQA|캡셔닝/], ['트랜스포머', /트랜스포머|Transformer/], ['셀프 어텐션', /셀프 어텐션/], ['√dk', /√d/], ['멀티헤드', /멀티헤드/], ['디코딩 전략', /디코딩|top-k|top-p|온도/], ['GPT', /GPT/], ['환각', /환각/]]]
+  ];
+  var CKRE = {};
+  CK.forEach(function (g) { g[1].forEach(function (c) { CKRE[c[0]] = c[1]; }); });
+  /* 문항마다 어떤 개념이 나오는지 미리 표시 (그림 설명 · 바로가기 링크 문구는 빼고 본문만 본다) */
+  function ckText(c) {
+    return [].map.call(c.querySelectorAll('.q-txt, .cand li, details.ans p'), function (e) { return e.textContent; }).join(' ');
+  }
+  cards.forEach(function (c) { var t = ckText(c); c._ck = {}; Object.keys(CKRE).forEach(function (k) { if (CKRE[k].test(t)) c._ck[k] = 1; }); });
+  var ckPanel = document.getElementById('ck-panel'), ckBtn = document.getElementById('ck-toggle'), ckSel = document.getElementById('ck-sel');
+  function ckToggle(k) { var i = st.ck.indexOf(k); if (i >= 0) st.ck.splice(i, 1); else st.ck.push(k); update(); }
+  CK.forEach(function (g) {
+    var row = document.createElement('div'); row.className = 'ck-row';
+    var lb = document.createElement('b'); lb.textContent = g[0] + '주차'; row.appendChild(lb);
+    g[1].forEach(function (c) {
+      var n = cards.filter(function (x) { return x._ck[c[0]]; }).length;
+      if (!n) return;
+      var b = chip(c[0], n, false, function () { ckToggle(c[0]); }); b.dataset.ck = c[0]; row.appendChild(b);
+    });
+    ckPanel.appendChild(row);
+  });
+  ckBtn.onclick = function () {
+    var open = ckPanel.hidden; ckPanel.hidden = !open;
+    ckBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    ckBtn.textContent = open ? '개념 슬라이서 접기 ▴' : '개념 슬라이서 펼치기 ▾';
+  };
+  function ckPaint() {
+    ckPanel.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', st.ck.indexOf(b.dataset.ck) >= 0 ? 'true' : 'false'); });
+    ckSel.innerHTML = '';
+    st.ck.forEach(function (k) { var b = chip(k, null, true, function () { ckToggle(k); }); b.title = '선택 해제'; ckSel.appendChild(b); });
+    if (st.ck.length) {
+      var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'ck-clear'; cl.textContent = '모두 해제';
+      cl.onclick = function () { st.ck = []; update(); }; ckSel.appendChild(cl);
+    }
+  }
+  window._ckPaint = ckPaint;
+  cards.forEach(function (c) {
+    c.querySelector('.bm').addEventListener('click', function (e) {
+      e.stopPropagation(); var k = c.dataset.k;
+      if (st.bm[k]) delete st.bm[k]; else st.bm[k] = 1;
+      if (!ref) st.pending = true; update(); push();
+    });
+  });
+  document.getElementById('fStar').onclick = function () { st.star = !st.star; update(); };
+  document.getElementById('fBm').onclick = function () { st.bmOnly = !st.bmOnly; update(); };
+  var all = document.querySelectorAll('details.ans');
+  function setAll(open) { all.forEach(function (d) { d.open = open; }); }
+  document.getElementById('fold-all').onclick = function () { setAll(false); };
+  document.getElementById('open-all').onclick = function () { setAll(true); };
+  /* 교안 그림 한꺼번에 펼치기 · 접기 — 이 기기에만 기억 (북마크 저장과 별개) */
+  var vizs = document.querySelectorAll('details.viz'), figBtn = document.getElementById('fig-toggle');
+  function setFigs(open) {
+    vizs.forEach(function (d) { d.open = open; });
+    figBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    figBtn.textContent = open ? '교안 그림 접기' : '교안 그림 펼치기';
+    try { localStorage.setItem('nlp-final-essay-v1-figs', open ? '1' : '0'); } catch (e) {}
+  }
+  figBtn.onclick = function () { setFigs(figBtn.getAttribute('aria-pressed') !== 'true'); };
+  try { if (localStorage.getItem('nlp-final-essay-v1-figs') === '0') setFigs(false); } catch (e) {}
+  window.addEventListener('beforeprint', function () {
+    setAll(true);
+    vizs.forEach(function (d) { d.open = true; });
+    document.querySelectorAll('.sec[hidden], article.q[hidden]').forEach(function (x) { x.hidden = false; });
+  });
+  window.addEventListener('afterprint', apply);
+  update();
+
+  /* 개념 바로가기: 떠나기 전에 지금 문항을 주소에 남겨, 뒤로가기로 돌아오면 그 문항으로 */
+  cards.forEach(function (c) {
+    c.querySelectorAll('.go-a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { history.replaceState(history.state, '', '#q-' + c.dataset.k); } catch (e) {}
+      });
+    });
+  });
+  function backToQuestion() {
+    var m = /^#q-([0-9XP]+-[0-9]+)$/.exec(location.hash); if (!m) return;
+    var c = document.getElementById('q-' + m[1]); if (!c) return;
+    if (c.hidden) { st.weeks = []; st.star = false; st.bmOnly = false; st.ck = []; update(); }
+    requestAnimationFrame(function () {
+      c.scrollIntoView({ block: 'start', behavior: 'instant' });
+      c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+    });
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) backToQuestion(); });
+  window.addEventListener('hashchange', backToQuestion);
+  backToQuestion();
+  initCloud();
+})();
+</script>
+
+<script>
+/* 교안 그림 확대 보기 — 좌우 이동 · 닫으면 보던 자리로 */
+(function () {
+  var allFigs = Array.prototype.slice.call(document.querySelectorAll('.qf'));
+  if (!allFigs.length) return;
+  /* 필터로 숨긴 문항·접힌 그림은 넘기기에서 뺀다 */
+  var slides = allFigs;
+  function visibleFigs() { return allFigs.filter(function (f) { return f.offsetParent !== null; }); }
+
+  var lb = document.createElement('div');
+  lb.id = 'lb';
+  lb.innerHTML =
+    '<button class="prev" type="button" aria-label="이전 슬라이드">&#10094;</button>' +
+    '<img alt="">' +
+    '<button class="next" type="button" aria-label="다음 슬라이드">&#10095;</button>' +
+    '<button class="x" type="button" aria-label="닫기">&#10005;</button>' +
+    '<p class="cap"></p>';
+  document.body.appendChild(lb);
+
+  var big = lb.querySelector('img'),
+      cap = lb.querySelector('.cap'),
+      bPrev = lb.querySelector('.prev'),
+      bNext = lb.querySelector('.next'),
+      bX = lb.querySelector('.x');
+
+  var idx = -1, openedIdx = -1, savedY = 0, pushed = false, prevRestore = null;
+
+  function lock() {
+    savedY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = (-savedY) + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+  /* html{scroll-behavior:smooth} 때문에 되돌아갈 때 화면이 흘러가지 않도록 잠깐 끈다 */
+  function instantly(fn) {
+    var de = document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto';
+    fn();
+    void de.offsetHeight;
+    de.style.scrollBehavior = prev;
+  }
+  function unlock() {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    var target = (idx >= 0 && idx !== openedIdx) ? slides[idx] : null;
+    function place() {
+      instantly(function () {
+        window.scrollTo(0, savedY);
+        /* 넘겨 본 슬라이드가 있으면 그 슬라이드 자리로, 아니면 보던 자리 그대로 */
+        if (target) target.scrollIntoView({ block: 'center' });
+      });
+    }
+    place();
+    /* 기기 뒤로가기로 닫을 때 브라우저가 옛 스크롤을 덮어쓰므로 한 프레임 뒤 한 번 더 */
+    if (window.requestAnimationFrame) window.requestAnimationFrame(place);
+    setTimeout(place, 0);
+  }
+
+  function preload(i) {
+    if (i < 0 || i >= slides.length) return;
+    var im = slides[i].querySelector('img');
+    if (im) { var p = new Image(); p.src = im.currentSrc || im.src; }
+  }
+
+  function render(i) {
+    idx = i;
+    var f = slides[i], im = f.querySelector('img'), fc = f.querySelector('figcaption');
+    big.src = im.currentSrc || im.src;
+    big.alt = im.alt || '';
+    cap.innerHTML = '';
+    cap.appendChild(document.createTextNode(fc ? fc.textContent : ''));
+    var num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = (i + 1) + ' / ' + slides.length + ' · ← → 로 넘기기';
+    cap.appendChild(num);
+    bPrev.disabled = (i === 0);
+    bNext.disabled = (i === slides.length - 1);
+    preload(i + 1); preload(i - 1);
+  }
+
+  function open(i) {
+    openedIdx = i;
+    lock();
+    render(i);
+    lb.classList.add('on');
+    if (!pushed && window.history && window.history.pushState) {
+      try {
+        if ('scrollRestoration' in window.history && prevRestore === null) {
+          prevRestore = window.history.scrollRestoration;
+          window.history.scrollRestoration = 'manual';
+        }
+        window.history.pushState({ lb: 1 }, '');
+        pushed = true;
+      } catch (e) { pushed = false; }
+    }
+  }
+  function closeNow() {
+    if (!lb.classList.contains('on')) return;
+    lb.classList.remove('on');
+    unlock();
+    idx = openedIdx = -1;
+    if (prevRestore !== null) {
+      try { window.history.scrollRestoration = prevRestore; } catch (e) {}
+      prevRestore = null;
+    }
+  }
+  function closeByUser() {
+    if (pushed) { pushed = false; window.history.back(); }  /* popstate 가 닫는다 */
+    else { closeNow(); }
+  }
+  function go(step) {
+    var n = idx + step;
+    if (n < 0 || n >= slides.length) return;
+    render(n);
+  }
+
+  allFigs.forEach(function (f) {
+    f.querySelector('img').addEventListener('click', function () {
+      slides = visibleFigs();
+      open(Math.max(0, slides.indexOf(f)));
+    });
+  });
+
+  bPrev.addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
+  bNext.addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+  bX.addEventListener('click', function (e) { e.stopPropagation(); closeByUser(); });
+  big.addEventListener('click', function (e) { e.stopPropagation(); });
+  cap.addEventListener('click', function (e) { e.stopPropagation(); });
+  lb.addEventListener('click', closeByUser);
+
+  window.addEventListener('popstate', function () {
+    if (lb.classList.contains('on')) { pushed = false; closeNow(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeByUser(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  });
+
+  /* 모바일 — 좌우로 쓸어 넘기기 */
+  var tx = 0, ty = 0;
+  lb.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+</script>
+
+</body>
+</html>
