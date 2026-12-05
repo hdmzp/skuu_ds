@@ -127,7 +127,6 @@ h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:-.02em;text-wrap:balan
 .bm[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 .bm[aria-pressed="true"] svg path{fill:currentColor}
 .tool.t-no[aria-pressed="true"]{color:var(--no);border-color:var(--no);background:var(--no-soft)}
-.tool.t-ok[aria-pressed="true"]{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
 .tool.t-star[aria-pressed="true"]{color:var(--star);border-color:var(--star);background:var(--star-soft)}
 .sync{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
 .sync a{color:var(--accent)}
@@ -207,8 +206,8 @@ h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:-.02em;text-wrap:balan
       <div class="row">
         <span class="lbl">보기</span>
         <button class="tool" id="fBm" aria-pressed="false">북마크</button>
+        <button class="tool" id="fNoBm" aria-pressed="false" title="북마크하지 않은 문제">북마크 X</button>
         <button class="tool t-no" id="fWrong" aria-pressed="false" title="지금 오답이거나, 한 번이라도 틀렸던 문제">틀린 문제</button>
-        <button class="tool t-ok" id="fRight" aria-pressed="false" title="지금 고른 답이 정답인 문제">맞은 문제</button>
         <button class="tool" id="fTodo" aria-pressed="false">안 푼 문제만</button>
         <button class="tool" id="fReveal" aria-pressed="false">정답 모두 보기</button>
       </div>
@@ -240,7 +239,7 @@ const qkey = q => q.w + "-" + q.id;
 const cxOf = q => (DATA.cx[q.w]||{})[q.c];
 
 // ans: 문제 → 고른 보기, bm: 북마크, wr: 한 번이라도 틀린 문제(다시 풀어 맞혀도 남는 오답 기록)
-const st = { weeks:new Set(), lv:new Set(), ck:new Set(), bmOnly:false, wrong:false, right:false, todo:false, reveal:false, ans:{}, bm:{}, wr:{}, memos:[], imp:{}, view:"quiz" };
+const st = { weeks:new Set(), lv:new Set(), ck:new Set(), bmOnly:false, noBm:false, wrong:false, todo:false, reveal:false, ans:{}, bm:{}, wr:{}, memos:[], imp:{}, view:"quiz" };
 
 /* ---------- storage: this browser (cache) + account store (all devices) ---------- */
 try{
@@ -352,7 +351,6 @@ function el(tag, cl, txt){ const e=document.createElement(tag); if(cl) e.classNa
 
 const isNo = q => { const a=st.ans[qkey(q)]; return a!=null && a!==q.a; };
 const isWrong = q => isNo(q) || !!st.wr[qkey(q)];
-const isRight = q => { const a=st.ans[qkey(q)]; return a!=null && a===q.a; };
 
 /* ---------- chips ---------- */
 function chip(label, count, pressed, onclick, extra){
@@ -401,8 +399,8 @@ function renderChips(){
   });
   $("#fBm").textContent = "북마크 "+base.filter(q=>st.bm[qkey(q)]).length;
   $("#fWrong").textContent = "틀린 문제 "+base.filter(isWrong).length;
-  $("#fRight").textContent = "맞은 문제 "+base.filter(isRight).length;
-  [["#fBm","bmOnly"],["#fWrong","wrong"],["#fRight","right"],["#fTodo","todo"],["#fReveal","reveal"]]
+  $("#fNoBm").textContent = "북마크 X "+base.filter(q=>!st.bm[qkey(q)]).length;
+  [["#fBm","bmOnly"],["#fNoBm","noBm"],["#fWrong","wrong"],["#fTodo","todo"],["#fReveal","reveal"]]
     .forEach(([id,k])=>$(id).setAttribute("aria-pressed", st[k]));
 }
 function pruneCk(){ if (st.weeks.size) [...st.ck].forEach(x=>{ if (!st.weeks.has(+x.split(":")[0])) st.ck.delete(x); }); }
@@ -415,9 +413,9 @@ function visible(){
     if (st.ck.size && !st.ck.has(q.w+":"+q.c)) return false;
     if (st.lv.size && !st.lv.has(cls(q))) return false;
     if (st.bmOnly && !st.bm[qkey(q)]) return false;
+    if (st.noBm && st.bm[qkey(q)]) return false;
     const a = st.ans[qkey(q)];
     if (st.wrong && !isWrong(q)) return false;
-    if (st.right && !isRight(q)) return false;
     if (st.todo && a!=null) return false;
     return true;
   });
@@ -565,7 +563,7 @@ function renderMini(list){
   if (st.lv.size) parts.push([...st.lv].join("·"));
   if (st.ck.size) parts.push("개념 "+st.ck.size+"개");
   if (st.bmOnly) parts.push("북마크");
-  if (st.wrong) parts.push("틀린 문제"); if (st.right) parts.push("맞은 문제"); if (st.todo) parts.push("안 푼 문제");
+  if (st.wrong) parts.push("틀린 문제"); if (st.todo) parts.push("안 푼 문제");
   const solv = list.filter(q=>!q.x), done = solv.filter(q=>st.ans[qkey(q)]!=null).length;
   const t = $("#miniTxt"); t.textContent = parts.join(" · ")+" — ";
   const b = el("b",null,list.length+"문제"); t.append(b, " · 풀이 "+done+"/"+solv.length);
@@ -659,7 +657,7 @@ function renderMemos(){
 function gotoQ(q){
   backTo = {y:0, key:qkey(q)};
   if (!document.getElementById("q"+qkey(q))){   // 지금 필터에 안 보이는 문제면 필터를 풀어서 보여 줌
-    st.weeks.clear(); st.lv.clear(); st.ck.clear(); st.bmOnly=st.wrong=st.right=st.todo=false; update();
+    st.weeks.clear(); st.lv.clear(); st.ck.clear(); st.bmOnly=st.noBm=st.wrong=st.todo=false; update();
   }
   if (history.state && history.state.memo){ try{ history.back(); return; }catch(e){} }
   backToQuiz();
@@ -669,10 +667,10 @@ $("#vMemo").onclick=()=>{ if (st.view!=="memo"){ goMemo(null); renderMemos(); } 
 $("#memoBack").onclick=()=>$("#vQuiz").onclick();
 $("#memoAdd").onclick=()=>newMemo(null);
 
-$("#fBm").onclick=()=>{ st.bmOnly=!st.bmOnly; update(); };
-$("#fWrong").onclick=()=>{ st.wrong=!st.wrong; if(st.wrong) st.todo=st.right=false; update(); };
-$("#fRight").onclick=()=>{ st.right=!st.right; if(st.right) st.todo=st.wrong=false; update(); };
-$("#fTodo").onclick=()=>{ st.todo=!st.todo; if(st.todo) st.wrong=st.right=false; update(); };
+$("#fBm").onclick=()=>{ st.bmOnly=!st.bmOnly; if(st.bmOnly) st.noBm=false; update(); };
+$("#fWrong").onclick=()=>{ st.wrong=!st.wrong; if(st.wrong) st.todo=false; update(); };
+$("#fTodo").onclick=()=>{ st.todo=!st.todo; if(st.todo) st.wrong=false; update(); };
+$("#fNoBm").onclick=()=>{ st.noBm=!st.noBm; if(st.noBm) st.bmOnly=false; update(); };
 $("#fReveal").onclick=()=>{ st.reveal=!st.reveal; update(); };
 $("#ckToggle").onclick=()=>{ ckOpen=!ckOpen; renderChips(); };
 $("#ckClear").onclick=()=>{ st.ck.clear(); update(); };
